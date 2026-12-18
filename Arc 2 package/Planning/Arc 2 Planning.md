@@ -8,7 +8,7 @@ Snapshot, success criteria, decisions and risks. Tick the checkboxes as criteria
 | Field | Value | Certainty | Source |
 | --- | --- | --- | --- |
 | Working title | Sudalis and The Back Door | Proposed | Design v3; this project |
-| Story source | Gameplay progression v1.5 (18 Dec 2026) is the current Arc 2 script and takes precedence over story and progression v4.0 (17 Dec 2026) where they differ. v4.0 stays the story-level outline where v1.5 is silent. Seven chapters (0 to 6). Items marked Draft or Awaiting OK in v1.5 are not settled. Not canon. | Proposed | Gameplay progression v1.5 (earlier versions archived); creator clarification, 18 Dec 2026 |
+| Story source | Gameplay progression v1.6 (18 Dec 2026) is the current Arc 2 script and takes precedence over story and progression v4.0 (17 Dec 2026) where they differ. v4.0 stays the story-level outline where v1.6 is silent. Seven chapters (0 to 6). Items marked Draft or Awaiting OK in v1.6 are not settled. Not canon. | Proposed | Gameplay progression v1.6 (earlier versions archived); creator clarification, 18 Dec 2026 |
 | Format | A companion environment that supports an ARG. Real puzzles live across the internet. Players bring findings back here. | Canon (your brief) | Chat, 16 Dec 2026 |
 | Core choice | Preservation/control vs autonomy: Help Sudalis or Fight. | Proposed | Story and progression v4.0 |
 | Underlying question | Can you trust what you remember? Changing the world can look like caring for it. | Proposed | Story and progression v4.0 |
@@ -109,7 +109,7 @@ Snapshot, success criteria, decisions and risks. Tick the checkboxes as criteria
 
 ## Follow-up decisions — gameplay progression v1.2 (18 Dec 2026)
 
-Status of the items v1.2 lists in its Appendix F and Part 11. Updated for v1.5 (18 Dec 2026). Items marked Confirmed were answered by the creator.
+Status of the items v1.2 lists in its Appendix F and Part 11. Updated for v1.6 (18 Dec 2026). Items marked Confirmed were answered by the creator.
 
 | Topic | Status | Notes |
 | --- | --- | --- |
@@ -126,7 +126,7 @@ Status of the items v1.2 lists in its Appendix F and Part 11. Updated for v1.5 (
 | Restoration tally and a wrong N (chapter 6) | Confirmed | See D-14. |
 | Lab ID card in place of the SILAS CANTOR acrostic | Confirmed (v1.5) | A card reading Dr. S. Cantor sits on the terminal-room desk; the name is assembled from five places (9.0, 9.5, OQ-24). |
 | Maker’s letter wording | Left as it is (v1.5) | Its first letters still spell SILAS CANTOR, as a quiet bonus (OQ-30). |
-| Ember’s two fill-in pages | Need replacing (v1.5) | The lyric audit says both lines are lyric-derived; waiting for the Arc 1 finale text (OQ-28). |
+| Ember’s two fill-in pages | Kept as they are (v1.6) | The lyric audit found both lines lyric-derived; the creator confirmed they come from N’s Arc 1 monologue and chose to keep them (OQ-28). |
 | Maker reveal `N-024` and the second hum | Confirmed (v1.4) | OQ-23. |
 | Colour clue names and the three epilogue characters | Confirmed (v1.3) | Droplet and Routine; Dill, Fen and Ember stay (OQ-18, OQ-19). |
 | Sound clues keyboard | Open | OQ-25. |
@@ -147,5 +147,5 @@ Status of the items v1.2 lists in its Appendix F and Part 11. Updated for v1.5 (
 | Real members are named in the in-jokes. | Low | Medium | All five agreed (OQ-16). Keep every gag affectionate and ask again before adding one. |
 | Memory-file watermarks do not survive the Discord upload path or light compression, and the far gate stalls. | Medium | High | Test the watermark through Discord and light compression before build. The UUID is not in the file name or page text. After 72 hours with no progress Botkisser posts a hint to each file’s location, and the gate then needs two of the three puzzles. |
 | A real member is named in a gag or given a puzzle role without their yes. | Low | Medium | D-16 covers the pasta-stall gag, and Difty also agreed to his puzzle role and to `DIF-006` (reported 18 Dec 2026, OQ-27). Ask again before naming anyone else. |
-| The Ember epilogue page uses fill-in lines taken from Arc 1’s memory lines, which are lyric phrases. | Medium | Medium | Audit done in v1.5: both lines need replacing (OQ-28). Choose replacements from the Arc 1 finale text. |
+| The Ember epilogue page uses fill-in lines taken from Arc 1’s memory lines, which are lyric phrases. | Medium | Low | Audit done. The creator confirmed on 18 Dec 2026 that the lines come from N’s Arc 1 monologue and stay as they are (OQ-28). |
 | Fixed real-time waits make a quick server wait anyway, and a quiet one stalls. | Medium | Medium | Fixed waits are short (12 h, 24 h, 96 h) and every gate has a fallback. Thresholds scale with activity (lamp relay 3 to 10, pinned journals 2 to 5). |

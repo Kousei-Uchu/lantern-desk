@@ -1,6 +1,6 @@
 # Outside Puzzle Platform Map
 
-Draft for review, updated 18 Dec 2026 to follow gameplay progression v1.5, which takes precedence over story and progression v4.0. **Proposed, not decided** (OQ-10, D-17), except where a row or note says confirmed. Every other placement is a suggestion until you accept or change it.
+Draft for review, updated 18 Dec 2026 to follow gameplay progression v1.6, which takes precedence over story and progression v4.0. **Proposed, not decided** (OQ-10, D-17), except where a row or note says confirmed. Every other placement is a suggestion until you accept or change it.
 
 ## How to read it
 
