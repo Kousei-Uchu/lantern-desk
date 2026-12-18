@@ -1,0 +1,97 @@
+# Musical Memories Arc 2: The Long Way Home — playable demo
+
+A **new, standalone file** in this folder:
+`musical_memories_arc2_full_demo.html`.
+
+Open it directly in any modern browser. It is one HTML file with no external
+loads, no build step and no server. Everything is generated in the page
+(WebAudio tones, pixel canvas).
+
+## What it is
+
+A complete, start-to-finish slice of the Arc 2 spine, in the spirit of the two
+earlier prototypes:
+
+- `Archive/Prototypes/Musical_Memories_Arc_2_demo_1_.html` (all seven phases,
+  one continuous world)
+- `Arc 2 package/Prototypes/The Back Door/musical_memories_arc2_back_door.html`
+  (the journal-edit mechanic)
+
+It walks a single player from Arrival through all six chapters to the bunker
+vote and both endings. An objective line at the top of the screen always says
+what to do next, so no outside guide is needed.
+
+## How it follows AGENTS.md and v1.6
+
+- **No tokens and no errands.** v1.6 section 5.8 says the tokens were removed
+  in v1.1. The market gate now needs the shop reopened and all three stall
+  puzzles solved, with one memory file per stallholder. The earlier token
+  board in this prototype was removed.
+- **Wrong guesses change nothing and reveal nothing.** The chapter 0 gateway
+  still gives only two knocks and a fading `X`. A wrong tune or stall answer is
+  written down neutrally; there is no "right" or "close" feedback and no
+  lockout. A Node harness checks that a wrong stall guess leaves state intact
+  and shows no `X`.
+- **No new real names.** Simulated Den members are generic and labelled
+  `(Simulated)`. No new in-jokes or member names were added.
+- **Nothing depends on one named person being online.** All shared actions are
+  scripted, labelled simulations. In the shipped game they come from Botkisser
+  and the shared store.
+- **Outside puzzles stay outside.** The three memory files are simulated here
+  as in-scene finds reached by holding the hum, because this file has no
+  outside platforms. In the real game they are a website image, an email
+  attachment and a Discord attachment (v1.6 section 5.8a).
+- **No copyrighted lyrics.** Only song titles are used, plus the project's own
+  original refrain, "Listen close, the room remembers." No arrangement was
+  changed (OQ-17 untouched).
+- **No answers in the page metadata or title.** The `description` meta tag has
+  no pointer, key or answer. Answer strings do remain inside the page script,
+  as they do in the archived prototypes, because a no-server demo cannot keep
+  them elsewhere. **This file is a design prototype and must not be published
+  as a player-facing page.** The shipped game keeps answers server-side.
+- **[Draft] flag.** The full text of N's letter is marked `[Draft]` in v1.6
+  section 3.0; this demo reproduces it, so that wording is not settled. No
+  other `[Draft]` or `[Awaiting OK]` item is depended on: the far-gate 72-hour
+  fallback and the 5.8 dialogue are not used.
+- **Open Questions checked.** OQ-15, OQ-16, OQ-17, OQ-20 and OQ-29 were read.
+  No answer to an open question was invented. Stall answers follow the
+  resolved OQ-20 decision.
+
+## What was not verified
+
+- Not tested in a real browser or on a phone or tablet. Touch controls and the
+  viewport meta tag are present, but only the Node logic harness was run.
+- Not tested inside a Discord Activity wrapper, or against Botkisser, Upstash
+  Redis or the Pi. No Botkisser file was touched.
+- The 18-second planter timer and other waits were compressed by the harness,
+  not timed in a browser.
+- Nobody has auditioned the generated tones; they are waypoint sounds only.
+  `make_music.py` and its rendered tracks were not touched.
+- No CSV rows, `README.md`, `README_FILE_INDEX.md` or Build Plan entry were
+  changed. The index remains stale for this new folder, deliberately, because
+  existing files were out of scope. Nothing was committed.
+
+## Checks that were run
+
+- `node --check` on the extracted script: clean.
+- Node DOM-shim playthroughs for both endings: `errors: 0` each.
+  Fight: `path fight, layers 3, gates 1/1/1/1/1/1, over 1`.
+  Help: `path help, layers 0, gates 1/1/1/1/1/1, over 1`.
+- Wrong stall guess: no state change, no `X`.
+- No external references in the HTML; `git status` shows only the new folder.
+
+## What only the creator can do next
+
+- Audition the demo in a browser on a phone-sized screen.
+- Confirm the `[Draft]` letter wording and replace placeholder demo dialogue
+  with final story text.
+- Resolve the script conflict below, then update v1.7, the README and the file
+  index if this prototype is to be kept in the public index.
+
+## Conflict I could not resolve
+
+OQ-34 and OQ-35 record a creator decision of 18 December 2026 for **three**
+daily broadcasts at 05:00, 13:00 and 21:00 UTC, alternating versions, while
+v1.6 section 6.0 still describes two airings. This demo uses one shortened
+night broadcast as a waypoint, so it does not take a side. The script needs
+v1.7 before either schedule is built for real.
