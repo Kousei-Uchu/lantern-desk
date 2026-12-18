@@ -1,6 +1,6 @@
 # Arc 3 Planning
 
-Scaffold only. Fill in after Arc 2’s ending states are decided.
+Scaffold plus a proposed direction (18 Dec 2026). Only the lines marked Decided are settled; everything marked Proposed is a suggestion.
 
 
 ## Snapshot
@@ -9,11 +9,27 @@ Scaffold only. Fill in after Arc 2’s ending states are decided.
 | --- | --- | --- | --- |
 | Working title | TBD | Open |  |
 | Existence | A 10 September 2025 remark suggests three arcs were planned. Two have started. | Canon | Synopsis |
-| Intent | Arc 3 completes the series, or leaves room for a prequel after the whole story. | Open | Design v3 |
+| Intent | Arc 3 finishes the series. No door is left open for a later arc. | Decided (18 Dec 2026) | Creator |
+| Theme | Remembering without erasing: peace that does not wipe out what was done. | Proposed | This project |
+| Sudalis | He is heard and made peace with, but not forgiven in the sense of erasing his actions. | Decided (18 Dec 2026) | Creator |
 | Dependencies | Arc 2’s ending state, the maker’s letter (from Dr. Silas Cantor, who is inside N, revealed at the end of chapter 6), the locked sixth drawer in the maker’s cabinet and the journal rebuild. | Proposed | Design v3; story outline v4.0; gameplay progression v1.2 |
 | Format | The same companion approach, possibly smaller. | Open | This project |
 | Content care | If it explores the later Caretaker stages, it needs extra care and review. | Canon | Design v3 |
 
+
+## Proposed direction (18 Dec 2026)
+
+**Where it leads:** a conversation that never happened, between Silas, Sudalis and N. Everything Arc 2 plants points there. The maker's letter says no one has to forget to be forgiven, or forgive to be free. Sudalis says he only wants someone to say they remembered him. Silas is inside N, and Sudalis has been speaking to N as if N were Silas.
+
+**Shape (Proposed)**
+
+- **One spine in the present.** The Den opens the locked sixth drawer, which holds the rest of the maker's letter and Silas's own recordings. The prequel material (the first song, Sudalis before the strings, whose computer was left in the woods) is found there as recordings. It is not a separate prequel arc. This keeps Arc 3 smaller than Arc 2.
+- **Both Arc 2 endings reach the same drawer.** After Help Sudalis, the Den rebuilds the journal and checks it against archived copies on the Compare Shelf. After Fight, the layers have returned and N remembers Sudalis. The starting question differs, but the story is the same.
+- **Sudalis is heard, not absolved.** He says what he did aloud: the edited memories, Bell's sleep, the forged notes, what he took from N. His own account sits on the Compare Shelf in his hand, and he cannot tidy it. Nothing is erased, and peace means being listened to while the record stays true.
+- **The ending is N's choice about Silas, not a vote on good versus bad.** N decides with the Den's thoughts, as with Bell's pages. This is also where Nyvix gets a future and not only a past.
+- **Size (Proposed):** aim for well under Arc 2's five weeks, and reuse the hub.
+
+**Not yet decided:** how Silas's story ends, what Sudalis's peace looks like in practice, and the length and format (OQ-31 to OQ-33).
 
 ## What each Arc 2 ending hands to Arc 3
 
@@ -47,9 +63,10 @@ There are two vote outcomes only: Help Sudalis or Fight. Where N ends up in each
 
 | Act | Beat | Scaffold prompt | Layer A: outside | Layer B: inside | Notes | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| I | The return | Where do the Den find themselves, and what has changed since Arc 2? | TBD | TBD |  | Scaffold |
-| I | The maker’s letter | What does it say, and who reads it? | TBD | TBD | Natural open door from Arc 2. The maker is Dr. Silas Cantor, inside N. In v1.2 the maker’s letter promises “the rest” in the last drawer, and a locked sixth drawer appears in both endings. | Scaffold |
-| II | The first song | How did a young Protogen discover that music was the language of his world? | TBD | TBD | Prequel material from design v3 | Scaffold |
-| II | Sudalis before the strings | Who was Sudalis before taking control, and were the two once friends? | TBD | TBD | Prequel material. Arc 2 settles that he was Cantor One, the maker’s first creation. What he was like before is open. | Scaffold |
-| III | The bunker’s owner | Who left the computer in the woods, and who used it before Nyvix? | TBD | TBD | Prequel material | Scaffold |
-| III | A life, not only a memory | What does Nyvix choose to do now? | TBD | TBD | Ties to Birds and Foxes | Scaffold |
+| I | The return | Where do the Den find themselves, and what has changed since Arc 2? | TBD | TBD | Both endings arrive at the sixth drawer. After Help the Den rebuilds the journal and checks it on the Compare Shelf; after Fight the layers have returned and N remembers Sudalis. | Proposed |
+| I | The maker’s letter | What does it say, and who reads it? | TBD | TBD | The drawer holds the rest of the letter and Silas’s recordings. Silas is inside N, so reading them is also N hearing him. | Proposed |
+| II | The first song | How did a young Protogen discover that music was the language of his world? | TBD | TBD | Found as a recording in the drawer, not as a separate prequel. | Proposed |
+| II | Sudalis before the strings | Who was Sudalis before taking control, and were the two once friends? | TBD | TBD | Found recordings show Cantor One before he took control. What he was like is open. | Proposed |
+| III | The bunker’s owner | Who left the computer in the woods, and who used it before Nyvix? | TBD | TBD | Answered by the maker’s own recordings: the desk and computer in the bunker were Silas’s (Arc 2, 9.5). | Proposed |
+| III | A life, not only a memory | What does Nyvix choose to do now? | TBD | TBD | N’s choice about Silas, and what N does next. Ties to Birds and Foxes. | Proposed |
+| III | Sudalis is heard | What does he say, and what does it cost him? | TBD | TBD | Heard and made peace with, not absolved; his actions stay on the record (creator, 18 Dec 2026). The Compare Shelf is where his own account can live, in his hand, untidied. | Proposed |
