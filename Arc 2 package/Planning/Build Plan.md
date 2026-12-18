@@ -1,13 +1,22 @@
 # Arc 2 Build Plan
 
-Draft, 18 December 2026. This is a proposal for sequencing the build, not a decision. Dates come from the draft calendar in the Master Timeline, which is itself still marked Proposed, and are in UTC. Which feature belongs to which chapter is my reading of the chapter descriptions and the Companion Backlog, so check it against gameplay progression v1.6 before relying on it. I have not read the Back Door slice code, so "prototype" below means only what the Companion Backlog says.
+Draft, 18 December 2026. This is a proposal for sequencing the build, not a decision. Dates come from the draft calendar in the Master Timeline, which is itself still marked Proposed, and are in UTC. Which feature belongs to which chapter is my reading of the chapter descriptions and the Companion Backlog, so check it against gameplay progression v1.6 before relying on it. The Back Door slice was read on 18 Dec 2026; what it covers is listed in the next section. Capacity is about 12 hours of building on a good day (creator, 18 Dec 2026); plan for fewer, since a good day is the ceiling.
+
+## What the Back Door slice already covers
+
+`Prototypes/The Back Door/musical_memories_arc2_back_door.html` is one self-contained page (about 200 lines, nothing loaded from outside) and runs in about five minutes.
+
+- **Covered:** a top-down pixel game with two rooms, the alley and the ballroom. A hum that wakes the vending machine and drops the blue tag. Bell, with her dialogue and her song. The lamp, chair and clock puzzle solved from the song. An evidence journal that records only what the player deliberately inspects. A scripted overnight edit that rewrites journal entries (the blue tag becomes red, the pale rectangle vanishes, and so on). Bell's offer to keep one page word for word, and the choice to restore it from her copy. Keyboard and touch controls, and sound generated in the browser. This is most of chapter 1's gameplay.
+- **Not covered:** the hub map with locked-room silhouettes. The codeword gateway. Any saved or shared state: everything lives in page variables, so a reload starts again. A player identity (Discord User ID). Memory slots (3, growing to 5). The Soul Flame and cellar. Page checksums and share codes. Anything past the ballroom.
+
+So chapter 1 is a porting job, not a build from scratch. The new work is wrapping the slice in the hub and making its state persist.
 
 ## What has to be ready when each chapter opens
 
 | Opens (UTC) | Chapter | Must be ready | Biggest risk |
 | --- | --- | --- | --- |
 | Thu 24 Dec 13:00 (Fri 25 Dec 00:00 Sydney) | 0, Arrival | N's letter posted from the Nyvix account after the Winter Signal finale, with the hidden pointer to the Arrival room. Hub map with the Arrival room only. Codeword gateway that accepts the pointer. Arc 2 keys in the shared store. | Only six days away. Cut everything that is not the letter and the first room. |
-| Fri 25 Dec | 1, The Ballroom | Evidence journal, memory slots, Bell, the small Soul Flame and page checksums. The overnight edit (one scripted change, not a general engine). The luggage-tag photo in its Discord channel. DMs to Arc 1 memory holders scheduled. | The overnight edit and slots are the first pieces that need shared state. |
+| Fri 25 Dec | 1, The Ballroom | The slice ported into the hub as the Ballroom room: its journal, Bell, the song puzzle and the scripted overnight edit already exist. Still to build: saved state per player, memory slots, the small Soul Flame and page checksums. The luggage-tag photo in its Discord channel. DMs to Arc 1 memory holders scheduled. | Making the slice's state persist and identify each player. It is the first piece that needs shared state. |
 | Mon 28 Dec | 2, Lamplit Market | Memory-file reader tested through Discord upload and compression. The three watermarked images placed (website, Ines's ARG email, a Discord message). The three stall puzzles. The music page. The five original tracks and the YouTube page. The closing tune. | The tracks do not exist yet, and the reader has no margin for Discord compression. |
 | Fri 1 Jan | 3, Rain Terraces | Botkisser voice playback, the static loop, the airing scheduler (05:00, 13:00, 21:00 UTC), the admin stop command, and the "chapter 2 finished" flag in the shared store. Broadcast audio (a text-to-speech stand-in is allowed), checked in a spectrogram after the radio filter. Archive uploaded within the hour. Bell's music box. The in-game radio on the top terrace. | Botkisser has no voice code. This is new work on the Pi. |
 | Fri 8 Jan | 4, Workshop Quarter | The maker's cipher on Botkisser Arcade. The five body-part puzzles (largest item in the backlog). Restoration session and tally (24 hours, one offer per player per slot). | Body-part puzzles are size L, with timed waits. |
@@ -21,13 +30,23 @@ Work in this order, because each step is a dependency of the next.
 
 1. **Hub map and codeword gateway** (backlog sizes M and S). Everything else hangs on these. Needed for chapter 0.
 2. **Shared state for Arc 2** on Botkisser's Upstash Redis store, with its own key prefix. Needed before slots, tallies, the vote and the chapter 2 flag.
-3. **Evidence journal, memory slots, page checksums, share codes.** The journal is a prototype in the slice. Needed for chapter 1.
-4. **Soul Flame and the scripted overnight edit.** A single scripted change satisfies chapter 1. The general drift engine (size L, not started) can wait or be cut.
+3. **Port the slice into the hub, then add persistence, memory slots, page checksums and share codes.** The journal, Bell and the overnight edit exist in the slice. Needed for chapter 1.
+4. **Soul Flame.** The scripted overnight edit already exists in the slice and satisfies chapter 1. The general drift engine (size L, not started) can wait or be cut.
 5. **Memory-file reader, then the stall puzzles.** Test the reader through Discord compression as early as possible, because it is a medium-likelihood, high-impact risk.
 6. **Botkisser voice, static loop, airing scheduler, stop command, chapter 2 flag.** Start before chapter 2 opens, since it is the largest unknown and cannot be tested without the Pi.
 7. **Bell's music box, restoration session and tally, body-part puzzles, cipher bench.**
 8. **Lamp relay, bunker terminal, the vote, Fight epilogue layers.**
 9. **Hint ladder UI, hint ladders and the fallback poster.** Hint ladders are blank for PC-10, PC-11, PC-12 and PC-14. Do these in parallel from chapter 1 on, not at the end.
+
+## Suggested days until chapter 0 (a proposal, not measured)
+
+Times are Sydney. Chapter 0 goes out at Fri 25 Dec 00:00 Sydney (24 Dec 13:00 UTC).
+
+- **Sat 19 and Sun 20 Dec:** hub shell with the Arrival room, codeword gateway, hosting on Vercel, and the Arc 2 keys in the shared store.
+- **Mon 21 Dec:** finalise N's letter and the Arrival pointer, schedule the Nyvix post, and test the whole path from the post to the first room on a phone.
+- **Tue 22 to Thu 24 Dec:** start porting the slice into the hub as chapter 1, with persistence and memory slots. Anything not finished by then waits for 25 Dec, which is when chapter 1 opens.
+
+These day counts are my estimate. Chapter 0 is small, so I would expect it to be done in the first two days.
 
 ## Things only you can do
 
@@ -52,7 +71,7 @@ Do not cut the hub map, gateway, shared state, journal, memory slots, memory-fil
 
 ## To confirm
 
-- How much of the hub map, gateway and journal the Back Door slice already covers.
-- How many hours a day you can put into the build before 24 Dec and between chapters.
+- Whether the hub should wrap the slice as it is (one page) or rebuild it as separate rooms.
+- Whether about 12 hours on a good day also holds between chapters, or only before 24 Dec.
 - The minimum number of original tracks chapter 2 needs.
 - Whether the five duplicated rows in the Companion Backlog (Memory slots, Soul Flame and cellar, Lamp relay, Bell's music box, Bunker terminal) should be removed.
