@@ -1,0 +1,71 @@
+{
+  "v": 2,
+  "id": "i_ej686bq8",
+  "type": "table",
+  "title": "Memory Ledger 3",
+  "folder": "Arc 2 package/Project Data",
+  "dx": {
+    "desc": "",
+    "cols": [
+      {
+        "id": "cecpt2cge",
+        "name": "Song",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cmr9xgsi6",
+        "name": "Note",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cxdq2o2hp",
+        "name": "Where",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Arc 1",
+            "c": "c5"
+          },
+          {
+            "v": "Arc 2 / Dec 2026",
+            "c": "c3"
+          },
+          {
+            "v": "Arc 2",
+            "c": "c4"
+          }
+        ]
+      }
+    ],
+    "view": {
+      "q": "",
+      "sort": null,
+      "mode": "grid",
+      "filters": {},
+      "hidden": [],
+      "group": "cxdq2o2hp"
+    },
+    "rowIds": [
+      "rvhv6t9tl",
+      "rbphzigsf",
+      "rrw4875kh",
+      "rfpgriws0",
+      "re7nwrhw5",
+      "r25gw6jg6"
+    ]
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749113,
+    "updated": 1797386749113
+  },
+  "path": "Arc 2 package/Project Data/Memory Ledger 3.csv",
+  "files": {
+    "Arc 2 package/Project Data/Memory Ledger 3.csv": "e53011e73c14eaa5043f732c9935ac01ec2ff12d"
+  }
+}

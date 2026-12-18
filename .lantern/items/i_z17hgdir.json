@@ -1,0 +1,24 @@
+{
+  "v": 2,
+  "id": "i_z17hgdir",
+  "type": "character",
+  "title": "Bell",
+  "folder": "Arc 2 package/Characters",
+  "dx": {},
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749157,
+    "updated": 1797523564363,
+    "row": {
+      "t": "i_dddo4cm7",
+      "r": "rpimqxh8t"
+    },
+    "_title": "Bell"
+  },
+  "path": "Arc 2 package/Characters/Bell.character.json",
+  "files": {
+    "Arc 2 package/Characters/Bell.character.json": "21800adb19249a788ee8537ba221e11e8ee8a995"
+  }
+}

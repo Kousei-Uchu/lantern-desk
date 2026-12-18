@@ -1,0 +1,24 @@
+{
+  "v": 2,
+  "id": "i_pi5dr4ui",
+  "type": "character",
+  "title": "Sudalis",
+  "folder": "Arc 2 package/Characters",
+  "dx": {},
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749143,
+    "updated": 1797523564363,
+    "row": {
+      "t": "i_dddo4cm7",
+      "r": "r7wlidltc"
+    },
+    "_title": "Sudalis"
+  },
+  "path": "Arc 2 package/Characters/Sudalis.character.json",
+  "files": {
+    "Arc 2 package/Characters/Sudalis.character.json": "57a0af03c18e59e46c4a68d0d742817142ae16ed"
+  }
+}

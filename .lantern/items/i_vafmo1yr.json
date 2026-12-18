@@ -1,0 +1,110 @@
+{
+  "v": 2,
+  "id": "i_vafmo1yr",
+  "type": "table",
+  "title": "Memory Ledger 2",
+  "folder": "Arc 2 package/Project Data",
+  "dx": {
+    "desc": "",
+    "cols": [
+      {
+        "id": "c7lhq8k4o",
+        "name": "",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cjcox9g9m",
+        "name": "",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "c4p3hx6z4",
+        "name": "",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cepi9f77u",
+        "name": "YonKaGor",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Ivycomb",
+            "c": "c5"
+          },
+          {
+            "v": "Verplex",
+            "c": "c3"
+          },
+          {
+            "v": "snuffles",
+            "c": "c4"
+          },
+          {
+            "v": "Frizk",
+            "c": "c6"
+          },
+          {
+            "v": "femtanyl",
+            "c": "c2"
+          },
+          {
+            "v": "Whsprs",
+            "c": "c7"
+          }
+        ]
+      },
+      {
+        "id": "c1bny7nmp",
+        "name": "9",
+        "type": "num",
+        "w": 0
+      },
+      {
+        "id": "ch3xw7md1",
+        "name": "Column 1",
+        "type": "text"
+      },
+      {
+        "id": "c2kaef5yk",
+        "name": "Column 2",
+        "type": "text"
+      },
+      {
+        "id": "c3rcwoigl",
+        "name": "Column 3",
+        "type": "text"
+      }
+    ],
+    "view": {
+      "q": "",
+      "sort": null,
+      "mode": "grid",
+      "filters": {},
+      "hidden": [],
+      "group": "cepi9f77u"
+    },
+    "rowIds": [
+      "rij293738",
+      "rskrocsc2",
+      "refp6izoi",
+      "rqmq6dmsq",
+      "rhc7cq1rl",
+      "rtijam5oo"
+    ]
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749111,
+    "updated": 1797386749111
+  },
+  "path": "Arc 2 package/Project Data/Memory Ledger 2.csv",
+  "files": {
+    "Arc 2 package/Project Data/Memory Ledger 2.csv": "600519b0ff49f5f1f355eecb1a98c0b07874786c"
+  }
+}

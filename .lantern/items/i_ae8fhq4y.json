@@ -1,0 +1,24 @@
+{
+  "v": 2,
+  "id": "i_ae8fhq4y",
+  "type": "character",
+  "title": "The Den",
+  "folder": "Arc 2 package/Characters",
+  "dx": {},
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749164,
+    "updated": 1797523564363,
+    "row": {
+      "t": "i_dddo4cm7",
+      "r": "r3hob2o1f"
+    },
+    "_title": "The Den"
+  },
+  "path": "Arc 2 package/Characters/The Den.character.json",
+  "files": {
+    "Arc 2 package/Characters/The Den.character.json": "03f7ec8bc98434a15261c877452147d0fdfc2e2c"
+  }
+}

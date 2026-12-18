@@ -1,0 +1,24 @@
+{
+  "v": 2,
+  "id": "i_tuner400",
+  "type": "character",
+  "title": "The Tuner",
+  "folder": "Arc 2 package/Characters",
+  "dx": {},
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797562800000,
+    "updated": 1797523564363,
+    "row": {
+      "t": "i_dddo4cm7",
+      "r": "rh81zvnmz"
+    },
+    "_title": "The Tuner"
+  },
+  "path": "Arc 2 package/Characters/The Tuner.character.json",
+  "files": {
+    "Arc 2 package/Characters/The Tuner.character.json": "8260b4fb82b3430d66b627cb60b646f2fe833a9f"
+  }
+}

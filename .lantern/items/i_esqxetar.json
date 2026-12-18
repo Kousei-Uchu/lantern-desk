@@ -1,0 +1,314 @@
+{
+  "v": 2,
+  "id": "i_esqxetar",
+  "type": "table",
+  "title": "Gameplay Ledger",
+  "folder": "Arc 2 package/Project Data",
+  "dx": {
+    "desc": "Every timeline event 1:1 for Arc 1 and Arc 2, plus the Hearthwild schedule. Arc 2 beyond January 2026 is scaffolded.",
+    "cols": [
+      {
+        "id": "cuwkxpirs",
+        "name": "Arc",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Arc 1",
+            "c": "c5"
+          },
+          {
+            "v": "Arc 2",
+            "c": "c3"
+          },
+          {
+            "v": "Micro-Plot 1.1",
+            "c": "c4"
+          }
+        ]
+      },
+      {
+        "id": "cai888sgt",
+        "name": "Phase",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "caed6m9pp",
+        "name": "Date (UTC)",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cnrmjtk7y",
+        "name": "Time start",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "ce1tiu6p6",
+        "name": "Time end",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "ctjq405r6",
+        "name": "When (as written)",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "c7pc879l4",
+        "name": "Event (1:1 from the timeline)",
+        "type": "long",
+        "w": 0
+      },
+      {
+        "id": "cs5qo1c4g",
+        "name": "Type (auto)",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Event",
+            "c": "c5"
+          },
+          {
+            "v": "DM",
+            "c": "c3"
+          },
+          {
+            "v": "GM hint",
+            "c": "c4"
+          },
+          {
+            "v": "Player solve",
+            "c": "c6"
+          },
+          {
+            "v": "Pin",
+            "c": "c2"
+          }
+        ]
+      },
+      {
+        "id": "ccz1z9bl8",
+        "name": "Named people (auto)",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cowbxk5oo",
+        "name": "How players handled it (fill in)",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "c2l6n4ts5",
+        "name": "Status",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Played",
+            "c": "c4"
+          },
+          {
+            "v": "Scheduled",
+            "c": "c6"
+          },
+          {
+            "v": "Planned",
+            "c": "c5"
+          }
+        ]
+      },
+      {
+        "id": "c7vg0qkho",
+        "name": "Source",
+        "type": "text",
+        "w": 0
+      }
+    ],
+    "view": {
+      "q": "",
+      "sort": null,
+      "mode": "grid",
+      "filters": {},
+      "hidden": [],
+      "group": "cuwkxpirs"
+    },
+    "rowIds": [
+      "rz13k4nsq",
+      "rlbiellgk",
+      "rw2pajy84",
+      "rreoaokrh",
+      "rfxl6e77b",
+      "rj4x4dd2u",
+      "rxvee40m5",
+      "rhayagifk",
+      "ry89ur4e6",
+      "r4zj3hibk",
+      "rp2huy6ul",
+      "rsd3a2prr",
+      "rk8gu1wmu",
+      "rb61i7avr",
+      "r3b8zoad9",
+      "rwd7kozxk",
+      "r4m41t1sn",
+      "rm38ibowm",
+      "rh3i5stfd",
+      "rdz6h14xa",
+      "rf9ai5ayy",
+      "rfw2v6h4p",
+      "rqfasszdy",
+      "rt0y2z9px",
+      "rvniypo0c",
+      "rc1mbymho",
+      "rgmtx59a8",
+      "ri0ho4n5m",
+      "ryq1e0epb",
+      "ri0jcosjq",
+      "rklz3xi6c",
+      "rllhbe9n6",
+      "ru35b2lwu",
+      "rfkrhw90q",
+      "rgpjefm5t",
+      "rurrj5o8j",
+      "rm3fc2beg",
+      "r8afas8wo",
+      "r9om16e2h",
+      "rmpsxs4um",
+      "rcrvcw62y",
+      "rlf5fnqy6",
+      "rk7nkub06",
+      "r83q7yadn",
+      "rhap7lfvg",
+      "rn02jbe6m",
+      "r11dmmm3r",
+      "rvoyni03c",
+      "rt3cbrt8s",
+      "rsru8oh4l",
+      "r7iv4mly6",
+      "r85159w5n",
+      "rj6tzd8t6",
+      "rjl3c2rxt",
+      "racpauktg",
+      "rlk58duop",
+      "rqejgiiu5",
+      "r8qswvzsc",
+      "rj42o1z0v",
+      "ry23sgq2u",
+      "r27pcr0wk",
+      "ryfl1g6ma",
+      "r234q8w8i",
+      "rnpd2jltv",
+      "r82psfo3e",
+      "raump1bhq",
+      "rw519azwv",
+      "r95qt9yy6",
+      "ritgig7gd",
+      "r4ixb1ogm",
+      "rwcazri2o",
+      "r99derc5x",
+      "r1kd56tdk",
+      "rkfswt508",
+      "rjiijgqiw",
+      "rk7fh6b4c",
+      "r0c25phnz",
+      "r3o4nnvjk",
+      "ri9vgxggf",
+      "rrt4ygx9x",
+      "rr7sdygto",
+      "r3uustg9e",
+      "r8vgkajj8",
+      "reeh1yjrc",
+      "rreykge6u",
+      "rwhspougl",
+      "rc7f0erxs",
+      "r4q7rmnq5",
+      "raw2nh4rm",
+      "rivvtwuyv",
+      "re81xrldu",
+      "rm5rbjsm3",
+      "rn2ccn3s1",
+      "rb1yxj0mg",
+      "r9d3au8nf",
+      "ryo5b2uvd",
+      "r6n0zgdcm",
+      "rbpkhmnlf",
+      "rl22guvs8",
+      "rfdm6vo8e",
+      "rmfh6mn7j",
+      "rzm13j2uv",
+      "rtevagkvm",
+      "rklih2641",
+      "reqmwxcgj",
+      "r8li7untb",
+      "reuo69ofw",
+      "rgzzbubbk",
+      "ro65haviv",
+      "rrrq1wz60",
+      "r7zfcpw3g",
+      "rk74ek6ds",
+      "r6p2racup",
+      "r3clj0a14",
+      "redx2caio",
+      "rezk0vb0e",
+      "rgfq8gmro",
+      "rzcwypirs",
+      "r2ro5y37x",
+      "rufcey00e",
+      "r2j9cjdy9",
+      "ryy4t15y2",
+      "r4ifr6msh",
+      "r031f1r76",
+      "r5x79673h",
+      "rt31wf3ek",
+      "ri6oc3kvw",
+      "r9iyicxs8",
+      "rgojwgvo9",
+      "rxyno0bnx",
+      "rckzhn0jx",
+      "rhb82s6fo",
+      "rlt6kwr6f",
+      "r3t4ywupn",
+      "rxfkifovy",
+      "r2vd8wq7d",
+      "rfvxigfjz",
+      "rfeqwasjn",
+      "rnn3ckwuw",
+      "r90tehxod",
+      "r15s81mm3",
+      "r78483gix",
+      "r2hvbbi57",
+      "rhusr4r16",
+      "rnuxbtzgu",
+      "r4cc6xqxm",
+      "rjm1dy0sj",
+      "r8hbpvaq9",
+      "r6dzkde41",
+      "rqldk221a",
+      "rlzndtdjl",
+      "rgji96201",
+      "ro4yg68ip",
+      "rq48e7p75",
+      "r10j124dm",
+      "r1igb2i40",
+      "rttaz0bms",
+      "r62lvahse",
+      "rxwis8gmm"
+    ]
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749106,
+    "updated": 1797386749106
+  },
+  "path": "Arc 2 package/Project Data/Gameplay Ledger.csv",
+  "files": {
+    "Arc 2 package/Project Data/Gameplay Ledger.csv": "323ceaddf8c1b560b0065f28aa7cfb85efd6a729"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "v": 2,
+  "id": "i_relay003",
+  "type": "font",
+  "title": "Neon Undergrowth",
+  "folder": "Arc 2 package/Fonts",
+  "dx": {},
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797478796582,
+    "updated": 1797478796582
+  },
+  "path": "Arc 2 package/Fonts/Neon Undergrowth.font.json",
+  "files": {
+    "Arc 2 package/Fonts/Neon Undergrowth.font.json": "3a4b25bc28e815d351510ef0f5f189afb17f0d28"
+  }
+}

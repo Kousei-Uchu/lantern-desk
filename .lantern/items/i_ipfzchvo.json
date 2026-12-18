@@ -1,0 +1,21 @@
+{
+  "v": 2,
+  "id": "i_ipfzchvo",
+  "type": "doc",
+  "title": "README",
+  "folder": "",
+  "dx": {
+    "mode": "read"
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749082,
+    "updated": 1797638400000
+  },
+  "path": "README.md",
+  "files": {
+    "README.md": "f5d6577ddd6981ec28ecf02344397da4eb049453"
+  }
+}

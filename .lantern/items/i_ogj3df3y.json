@@ -1,0 +1,101 @@
+{
+  "v": 2,
+  "id": "i_ogj3df3y",
+  "type": "table",
+  "title": "Hearthwild Implications",
+  "folder": "Arc 2 package/Project Data",
+  "dx": {
+    "desc": "What the Winter Signal implies for the plot. Add rows as more of the game surfaces.",
+    "cols": [
+      {
+        "id": "c49xq1m98",
+        "name": "#",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cp48wzsvi",
+        "name": "Observation (fact)",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "chowyzhf5",
+        "name": "Source",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cmb7cvc2x",
+        "name": "Implication for the plot",
+        "type": "long",
+        "w": 0
+      },
+      {
+        "id": "cxum3p52l",
+        "name": "Confidence",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Medium",
+            "c": "c3"
+          },
+          {
+            "v": "High",
+            "c": "c1"
+          },
+          {
+            "v": "Low",
+            "c": "c4"
+          }
+        ]
+      },
+      {
+        "id": "cf8u8zxb2",
+        "name": "Use in Arc 2",
+        "type": "long",
+        "w": 0
+      },
+      {
+        "id": "ck6cwx7og",
+        "name": "Risk or conflict",
+        "type": "text",
+        "w": 0
+      }
+    ],
+    "view": {
+      "q": "",
+      "sort": null,
+      "mode": "grid",
+      "filters": {},
+      "hidden": [],
+      "group": "cxum3p52l"
+    },
+    "rowIds": [
+      "rfsoh3emv",
+      "rcjhllcpl",
+      "ruizimjtd",
+      "rfsxfvxno",
+      "roaypciho",
+      "rnjq0ytzw",
+      "r174wzaix",
+      "r8vpqoana",
+      "rl3b0ohdl",
+      "r5da3kj70",
+      "rh01hg9c0",
+      "r30ncrrtj"
+    ]
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749096,
+    "updated": 1797562800000
+  },
+  "path": "Arc 2 package/Project Data/Hearthwild Implications.csv",
+  "files": {
+    "Arc 2 package/Project Data/Hearthwild Implications.csv": "db2ef2af4e1ede138758069f5f020f6d0233f92e"
+  }
+}

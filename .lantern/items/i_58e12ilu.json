@@ -1,0 +1,177 @@
+{
+  "v": 2,
+  "id": "i_58e12ilu",
+  "type": "table",
+  "title": "Memory Ledger 1",
+  "folder": "Arc 2 package/Project Data",
+  "dx": {
+    "desc": "In solving order, which is also the order that spells MUSICAL MEMORIES. Audio data joined from the playlist file.",
+    "cols": [
+      {
+        "id": "c56fmqvog",
+        "name": "#",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cvgpnzaa8",
+        "name": "Hex",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "ck5glme9n",
+        "name": "Letter",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "c8hzdal0n",
+        "name": "Memory line",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cq0fuxhwf",
+        "name": "Song (as in the synopsis)",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cwbnulvvj",
+        "name": "Sent to (DM, UTC)",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cl8ap7wq1",
+        "name": "Playlist artists",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Verplex",
+            "c": "c5"
+          },
+          {
+            "v": "ivycomb,YonKaGor,Stephanafro",
+            "c": "c3"
+          },
+          {
+            "v": "YonKaGor",
+            "c": "c4"
+          },
+          {
+            "v": "snuffles",
+            "c": "c6"
+          },
+          {
+            "v": "snuffles,Frizk",
+            "c": "c2"
+          },
+          {
+            "v": "femtanyl",
+            "c": "c7"
+          },
+          {
+            "v": "ivycomb,Stephanafro",
+            "c": "c1"
+          },
+          {
+            "v": "Whsprs",
+            "c": "c5"
+          }
+        ]
+      },
+      {
+        "id": "cgabqa6po",
+        "name": "Album date",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cqlk4ikxw",
+        "name": "BPM",
+        "type": "num",
+        "w": 0
+      },
+      {
+        "id": "cl3yqttzi",
+        "name": "Camelot",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "ch28om627",
+        "name": "Key",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "c27d430mi",
+        "name": "Duration",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cnhbqngl1",
+        "name": "Valence",
+        "type": "num",
+        "w": 0
+      },
+      {
+        "id": "cyryrqona",
+        "name": "Explicit",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "no",
+            "c": "c1"
+          },
+          {
+            "v": "yes",
+            "c": "c4"
+          }
+        ]
+      }
+    ],
+    "view": {
+      "q": "",
+      "sort": null,
+      "mode": "grid",
+      "filters": {},
+      "hidden": [],
+      "group": "cl8ap7wq1"
+    },
+    "rowIds": [
+      "rd0o37zsr",
+      "rvllhq5x8",
+      "rqg1m79kb",
+      "ryialve98",
+      "ree7bv5h4",
+      "rtcx1h4x6",
+      "rc8sca9nh",
+      "rarshilla",
+      "rtkukkc42",
+      "rt0tkqmz3",
+      "r5bw5s3am",
+      "rtlu5m02k",
+      "rhgb81m6d",
+      "rg4t51e4b",
+      "rz6c9gpsz",
+      "r9u5sr5zk"
+    ]
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749110,
+    "updated": 1797386749110
+  },
+  "path": "Arc 2 package/Project Data/Memory Ledger 1.csv",
+  "files": {
+    "Arc 2 package/Project Data/Memory Ledger 1.csv": "8bdaedd2591929098e292f0777198fc0c8c618bc"
+  }
+}

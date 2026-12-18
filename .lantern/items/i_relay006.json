@@ -1,0 +1,19 @@
+{
+  "v": 2,
+  "id": "i_relay006",
+  "type": "font",
+  "title": "Undergrowth Readable Hand",
+  "folder": "Arc 2 package/Fonts",
+  "dx": {},
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797500716306,
+    "updated": 1797500716306
+  },
+  "path": "Arc 2 package/Fonts/Undergrowth Readable Hand.font.json",
+  "files": {
+    "Arc 2 package/Fonts/Undergrowth Readable Hand.font.json": "18036e558495e97d6b0caae250142f0440c20d84"
+  }
+}

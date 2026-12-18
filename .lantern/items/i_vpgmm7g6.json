@@ -1,0 +1,157 @@
+{
+  "v": 2,
+  "id": "i_vpgmm7g6",
+  "type": "table",
+  "title": "Plotline",
+  "folder": "Arc 2 package/Project Data",
+  "dx": {
+    "desc": "In-universe lore, not a gameplay recount. Order follows your structure: the Hearthwild sits between the arcs.",
+    "cols": [
+      {
+        "id": "ce4lioxgm",
+        "name": "Period",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Early Life",
+            "c": "c5"
+          },
+          {
+            "v": "Lovers’ Lament (Pre Arc 1)",
+            "c": "c3"
+          },
+          {
+            "v": "Musical Memories (Arc 1)",
+            "c": "c4"
+          },
+          {
+            "v": "The Hearthwild (Micro-Plot 1.1)",
+            "c": "c6"
+          },
+          {
+            "v": "Sudalis and The Back Door (Arc 2)",
+            "c": "c2"
+          }
+        ]
+      },
+      {
+        "id": "c4uawkiod",
+        "name": "#",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cfm7m1sjz",
+        "name": "Beat",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "c8lpos1pl",
+        "name": "In-universe lore",
+        "type": "long",
+        "w": 0
+      },
+      {
+        "id": "c2138b0pu",
+        "name": "Certainty",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Canon",
+            "c": "c4"
+          },
+          {
+            "v": "Proposed",
+            "c": "c3"
+          },
+          {
+            "v": "Inferred",
+            "c": "c5"
+          },
+          {
+            "v": "Open",
+            "c": "c1"
+          }
+        ]
+      },
+      {
+        "id": "c4gmym728",
+        "name": "Source",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cgy4yah4c",
+        "name": "Hooks and open questions",
+        "type": "long",
+        "w": 0
+      }
+    ],
+    "view": {
+      "q": "",
+      "sort": null,
+      "mode": "grid",
+      "filters": {},
+      "hidden": [],
+      "group": "ce4lioxgm"
+    },
+    "rowIds": [
+      "rvk6t5pb1",
+      "r8nkc4vrh",
+      "r55in0m8v",
+      "rcjiqkedo",
+      "rg8xzxeh7",
+      "r9qffw91h",
+      "rblwsqunf",
+      "r55by8i72",
+      "r6skbjcb5",
+      "rdysm0nsf",
+      "ry62ut571",
+      "r5gk6kc8g",
+      "rzyrm7brc",
+      "rlw5a75vh",
+      "rkx4x8jiv",
+      "rjsq6ifjy",
+      "ro4y4bkkn",
+      "rlz02nm6m",
+      "r5r4oyk3u",
+      "ro6x5yt7m",
+      "rl9f6hakj",
+      "r9zaf97nw",
+      "r1hvu98td",
+      "rdbpzdr2t",
+      "rvnhb3tv0",
+      "rgembd4y0",
+      "r26jqbs4h",
+      "reddoaoum",
+      "r0wyi8n1j",
+      "rhgnn91mr",
+      "r5a7fbtlg",
+      "r159avz1r",
+      "rdngzhvpi",
+      "r6y50e5tn",
+      "r_v4_plot_0",
+      "r_v4_plot_1",
+      "r_v4_plot_2",
+      "r_v4_plot_3",
+      "r_v4_plot_4",
+      "r_v4_plot_5",
+      "r_v4_plot_6",
+      "r_v4_plot_Ending"
+    ]
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749091,
+    "updated": 1797638400000
+  },
+  "path": "Arc 2 package/Project Data/Plotline.csv",
+  "files": {
+    "Arc 2 package/Project Data/Plotline.csv": "1c905f98dfa93d660872911ed92a372aea189041"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "v": 2,
+  "id": "i_5bo9ny4m",
+  "type": "table",
+  "title": "Master Timeline",
+  "folder": "Arc 2 package/Project Data",
+  "dx": {
+    "desc": "Key milestones only. The full 1:1 event list is the Gameplay Ledger tab.",
+    "cols": [
+      {
+        "id": "cp02vohd4",
+        "name": "Date (UTC)",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "ci39rsaxk",
+        "name": "Layer",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "In-universe",
+            "c": "c6"
+          },
+          {
+            "v": "Real-world",
+            "c": "c5"
+          }
+        ]
+      },
+      {
+        "id": "cr5226xzi",
+        "name": "Period",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Early Life",
+            "c": "c5"
+          },
+          {
+            "v": "Lovers’ Lament",
+            "c": "c3"
+          },
+          {
+            "v": "Arc 1",
+            "c": "c4"
+          },
+          {
+            "v": "Arc 1 epilogue",
+            "c": "c6"
+          },
+          {
+            "v": "Between arcs",
+            "c": "c2"
+          },
+          {
+            "v": "Arc 2",
+            "c": "c7"
+          },
+          {
+            "v": "Hearthwild",
+            "c": "c1"
+          },
+          {
+            "v": "Arc 3",
+            "c": "c5"
+          }
+        ]
+      },
+      {
+        "id": "c8fyi4k8a",
+        "name": "Milestone",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "chilq1m0r",
+        "name": "Certainty",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Canon",
+            "c": "c4"
+          },
+          {
+            "v": "Proposed",
+            "c": "c3"
+          },
+          {
+            "v": "Scheduled",
+            "c": "c6"
+          },
+          {
+            "v": "Open",
+            "c": "c1"
+          }
+        ]
+      },
+      {
+        "id": "c415g4q2g",
+        "name": "Source",
+        "type": "text",
+        "w": 0
+      }
+    ],
+    "view": {
+      "q": "",
+      "sort": null,
+      "mode": "grid",
+      "filters": {},
+      "hidden": [],
+      "group": "ci39rsaxk"
+    },
+    "rowIds": [
+      "rzpvj23ra",
+      "r1w9qn0fq",
+      "rlqeqsw3p",
+      "rafnsd1uf",
+      "reiv5ok5z",
+      "rb752hugj",
+      "rxp4934zl",
+      "rophi1y0n",
+      "rxf3oq4z3",
+      "rn9fvqf59",
+      "rb9epns03",
+      "rap55wqnj",
+      "raemfntkl",
+      "r5yuckf20",
+      "ryb6ujjqa",
+      "r5q9hbe50",
+      "r8zu1rttn",
+      "r08lmzixq",
+      "rnngupji5",
+      "rrapj0ir0",
+      "rm46rx5la",
+      "r1rtyf0wi",
+      "rzidslp5x",
+      "rcuq5ogaj",
+      "rmkjg5s9q",
+      "rrxntp696",
+      "reyumilm1",
+      "r8bwoppvl",
+      "rmmlakh9l",
+      "rrr0opqsn",
+      "rvbjg0pe1",
+      "rggq23w97",
+      "rwlotzn7g",
+      "rznnlwfyo",
+      "rlyebrx4k",
+      "rekulm3vm",
+      "r5umx3usg",
+      "rp83fq8sr",
+      "r_v4_39",
+      "r_v4_40",
+      "r_v4_41",
+      "r_v4_42",
+      "r_v4_43",
+      "r_v4_44",
+      "r_v4_45",
+      "r_v4_46"
+    ]
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749102,
+    "updated": 1797638400000
+  },
+  "path": "Arc 2 package/Project Data/Master Timeline.csv",
+  "files": {
+    "Arc 2 package/Project Data/Master Timeline.csv": "847fb6f7aaf78a0628ae6f9a1b21944482062cff"
+  }
+}

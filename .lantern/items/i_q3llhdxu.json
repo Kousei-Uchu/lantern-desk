@@ -1,0 +1,179 @@
+{
+  "v": 2,
+  "id": "i_q3llhdxu",
+  "type": "table",
+  "title": "A2 Companion Backlog",
+  "folder": "Arc 2 package/Project Data",
+  "dx": {
+    "desc": "Jobs: 1 a home for the hunt, 2 a lock for outside keys, 3 a lore store, 4 small puzzles, 5 a pointer back out.",
+    "cols": [
+      {
+        "id": "cw8i8w46a",
+        "name": "Feature",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "c8idfe1xg",
+        "name": "Job it serves",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "c4gpl80ii",
+        "name": "Description",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cv47vti4e",
+        "name": "Layer",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "B",
+            "c": "c5"
+          },
+          {
+            "v": "B and C",
+            "c": "c3"
+          },
+          {
+            "v": "C",
+            "c": "c4"
+          },
+          {
+            "v": "A and B",
+            "c": "c6"
+          }
+        ]
+      },
+      {
+        "id": "c1lx5ubr6",
+        "name": "Priority",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Must",
+            "c": "c1"
+          },
+          {
+            "v": "Should",
+            "c": "c3"
+          },
+          {
+            "v": "Could",
+            "c": "c5"
+          }
+        ]
+      },
+      {
+        "id": "ceku0dt0b",
+        "name": "Depends on",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "csmyycp3u",
+        "name": "Effort",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "M",
+            "c": "c5"
+          },
+          {
+            "v": "S",
+            "c": "c3"
+          },
+          {
+            "v": "L",
+            "c": "c4"
+          }
+        ]
+      },
+      {
+        "id": "cd1tb2mzj",
+        "name": "Status",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Planned",
+            "c": "c5"
+          },
+          {
+            "v": "Prototype in slice",
+            "c": "c3"
+          },
+          {
+            "v": "Decision needed",
+            "c": "c4"
+          },
+          {
+            "v": "Pattern proven",
+            "c": "c6"
+          },
+          {
+            "v": "Not started",
+            "c": "c2"
+          },
+          {
+            "v": "Option",
+            "c": "c7"
+          }
+        ]
+      }
+    ],
+    "view": {
+      "q": "",
+      "sort": null,
+      "mode": "grid",
+      "filters": {},
+      "hidden": [],
+      "group": "cv47vti4e"
+    },
+    "rowIds": [
+      "rbic68nti",
+      "rozhs8o2j",
+      "rbfs4egtt",
+      "rnqfggvx7",
+      "rs2y79ecx",
+      "rqdcoghhg",
+      "rue0u8v7a",
+      "r5rxklou5",
+      "rp5w9g6l7",
+      "ruoaqte6p",
+      "r0zdrfxun",
+      "r2zhw1lu7",
+      "rem3cmfcv",
+      "r0l8owmqd",
+      "rkvsrxqtc",
+      "r41fn8jiv",
+      "riz4697xb",
+      "rxory96a7",
+      "rs94yodpw",
+      "rdm3vtoec",
+      "r3ppjd2dz",
+      "rpsenys6p",
+      "r2jyoi6qa",
+      "r5dz0ha6n",
+      "rf58pesm5",
+      "rjq2i19ks"
+    ]
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749133,
+    "updated": 1797562800000
+  },
+  "path": "Arc 2 package/Project Data/A2 Companion Backlog.csv",
+  "files": {
+    "Arc 2 package/Project Data/A2 Companion Backlog.csv": "092a9c15c62484340f32b954852dbf2d7bdccb09"
+  }
+}

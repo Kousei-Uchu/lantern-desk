@@ -1,0 +1,108 @@
+{
+  "v": 2,
+  "id": "i_x0av7ghx",
+  "type": "table",
+  "title": "Players & Roles",
+  "folder": "Arc 2 package/Project Data",
+  "dx": {
+    "desc": "Real participants as seen in the archive. Keep private to staff.",
+    "cols": [
+      {
+        "id": "c6hlowpkd",
+        "name": "Handle",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "c6e3bv0yp",
+        "name": "Role",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Game runner",
+            "c": "c5"
+          },
+          {
+            "v": "Main solver",
+            "c": "c3"
+          },
+          {
+            "v": "Regular participant",
+            "c": "c4"
+          },
+          {
+            "v": "Hint holders",
+            "c": "c6"
+          },
+          {
+            "v": "Server bot",
+            "c": "c2"
+          }
+        ]
+      },
+      {
+        "id": "c441znunu",
+        "name": "Where seen",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "heart; announcements",
+            "c": "c5"
+          },
+          {
+            "v": "heart; DMs",
+            "c": "c3"
+          },
+          {
+            "v": "heart",
+            "c": "c4"
+          },
+          {
+            "v": "DMs; heart",
+            "c": "c6"
+          }
+        ]
+      },
+      {
+        "id": "cld55q6a9",
+        "name": "Notes (from the archive)",
+        "type": "text",
+        "w": 0
+      }
+    ],
+    "view": {
+      "q": "",
+      "sort": null,
+      "mode": "grid",
+      "filters": {},
+      "hidden": [],
+      "group": "c6e3bv0yp"
+    },
+    "rowIds": [
+      "rqkrmor5n",
+      "rebe3g7cm",
+      "rdtzoyyw9",
+      "rf6q21lec",
+      "r6oa1wx3y",
+      "rm1samz16",
+      "r09kmz9j1",
+      "rpaufly0s",
+      "rm9frlr6e",
+      "rfb70s8p9",
+      "ro3b97j4g"
+    ]
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749117,
+    "updated": 1797562800000
+  },
+  "path": "Arc 2 package/Project Data/Players & Roles.csv",
+  "files": {
+    "Arc 2 package/Project Data/Players & Roles.csv": "2e6a0051a04f2453234a20c05e05563055d5cf24"
+  }
+}

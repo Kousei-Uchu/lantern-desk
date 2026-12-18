@@ -1,0 +1,161 @@
+{
+  "nodes": [
+    {
+      "id": "nkf9fvffl",
+      "t": "start",
+      "x": 0,
+      "y": 0,
+      "w": 270,
+      "h": 150,
+      "title": "0. Arrival",
+      "text": "Step into the alley. N hums; the player almost remembers. Find something that was there before arrival.",
+      "color": "",
+      "row": {
+        "t": "i_4auehoay",
+        "r": "rp1meyrbh"
+      },
+      "_text": "Step into the alley. N hums; the player almost remembers. Find something that was there before arrival."
+    },
+    {
+      "id": "nd8ioaqmj",
+      "t": "scene",
+      "x": 330,
+      "y": 0,
+      "w": 270,
+      "h": 150,
+      "title": "1. The Ballroom",
+      "text": "Meet Bell, restore the room and leave her a page. Overnight, details change; an unnamed helpful note says, “I’ve corrected that for you.”",
+      "color": "",
+      "row": {
+        "t": "i_4auehoay",
+        "r": "rcav7zwoq"
+      },
+      "_text": "Meet Bell, restore the room and leave her a page. Overnight, details change; an unnamed helpful note says, “I’ve corrected that for you.”"
+    },
+    {
+      "id": "ngisuli5l",
+      "t": "scene",
+      "x": 660,
+      "y": 0,
+      "w": 270,
+      "h": 150,
+      "title": "2. Lamplit Market",
+      "text": "An empty lot sits among the stalls: a bakery, a music shop or no building at all? Players piece together which memories belong, and a song reopens the shop.",
+      "color": "",
+      "row": {
+        "t": "i_4auehoay",
+        "r": "rgaqk0d78"
+      },
+      "_text": "An empty lot sits among the stalls: a bakery, a music shop or no building at all? Players piece together which memories belong, and a song reopens the shop."
+    },
+    {
+      "id": "ndw7bvdu5",
+      "t": "scene",
+      "x": 990,
+      "y": 0,
+      "w": 270,
+      "h": 150,
+      "title": "3. Rain Terraces",
+      "text": "Rooms go missing. A strange broadcast cuts across the radio with the first faint hint of the maker. Bell’s scene plays at the halfway mark.",
+      "color": "",
+      "row": {
+        "t": "i_4auehoay",
+        "r": "ruh3641la"
+      },
+      "_text": "Rooms go missing. A strange broadcast cuts across the radio with the first faint hint of the maker. Bell’s scene plays at the halfway mark."
+    },
+    {
+      "id": "n3pc31kwt",
+      "t": "scene",
+      "x": 1320,
+      "y": 0,
+      "w": 270,
+      "h": 150,
+      "title": "4. Workshop Quarter",
+      "text": "Build N’s body from five parts, restore N’s identity through three memories and read the maker’s messages, which name Sudalis.",
+      "color": "",
+      "row": {
+        "t": "i_4auehoay",
+        "r": "r7pqe8sg3"
+      },
+      "_text": "Build N’s body from five parts, restore N’s identity through three memories and read the maker’s messages, which name Sudalis."
+    },
+    {
+      "id": "n4uiuxdvb",
+      "t": "scene",
+      "x": 1650,
+      "y": 0,
+      "w": 270,
+      "h": 150,
+      "title": "5. Hollow Archive",
+      "text": "Sudalis edits sentences while you read, and Bell’s own records are altered. Players show Bell the evidence and she chooses which pages to burn.",
+      "color": "",
+      "row": {
+        "t": "i_4auehoay",
+        "r": "r7qucnct4"
+      },
+      "_text": "Sudalis edits sentences while you read, and Bell’s own records are altered. Players show Bell the evidence and she chooses which pages to burn."
+    },
+    {
+      "id": "ni2u4oygu",
+      "t": "scene",
+      "x": 1980,
+      "y": 0,
+      "w": 270,
+      "h": 150,
+      "title": "6. Static Fog and the Bunker",
+      "text": "Reach the terminal, restore N with three memories, then the Den votes between Help Sudalis and Fight.",
+      "color": "",
+      "row": {
+        "t": "i_4auehoay",
+        "r": "rvjlpgs2a"
+      },
+      "_text": "Reach the terminal, restore N with three memories, then the Den votes between Help Sudalis and Fight."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e9i7w4uk9",
+      "from": "nkf9fvffl",
+      "to": "nd8ioaqmj",
+      "label": ""
+    },
+    {
+      "id": "ein2rc2pk",
+      "from": "nd8ioaqmj",
+      "to": "ngisuli5l",
+      "label": ""
+    },
+    {
+      "id": "erunqd9kf",
+      "from": "ngisuli5l",
+      "to": "ndw7bvdu5",
+      "label": ""
+    },
+    {
+      "id": "e8tfgtidy",
+      "from": "ndw7bvdu5",
+      "to": "n3pc31kwt",
+      "label": ""
+    },
+    {
+      "id": "e7ha5nfif",
+      "from": "n3pc31kwt",
+      "to": "n4uiuxdvb",
+      "label": ""
+    },
+    {
+      "id": "e2vod8tyz",
+      "from": "n4uiuxdvb",
+      "to": "ni2u4oygu",
+      "label": ""
+    }
+  ],
+  "view": {
+    "x": 316,
+    "y": 306,
+    "z": 1,
+    "_set": 1
+  },
+  "vars": "{\n}"
+}

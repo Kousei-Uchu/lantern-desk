@@ -1,0 +1,24 @@
+{
+  "v": 2,
+  "id": "i_lh4bcud3",
+  "type": "character",
+  "title": "Synergy",
+  "folder": "Arc 2 package/Characters",
+  "dx": {},
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749161,
+    "updated": 1797523564363,
+    "row": {
+      "t": "i_dddo4cm7",
+      "r": "rhvl2akll"
+    },
+    "_title": "Synergy"
+  },
+  "path": "Arc 2 package/Characters/Synergy.character.json",
+  "files": {
+    "Arc 2 package/Characters/Synergy.character.json": "95d5005960a3b8a81d0f3f8b9acb0e8faf0fb912"
+  }
+}

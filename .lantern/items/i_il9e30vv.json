@@ -1,0 +1,112 @@
+{
+  "v": 2,
+  "id": "i_il9e30vv",
+  "type": "table",
+  "title": "Open Questions",
+  "folder": "Arc 2 package/Planning",
+  "dx": {
+    "desc": "Resolve each before it appears in a clue. Fill in Owner and Status.",
+    "cols": [
+      {
+        "id": "cp7rzv67s",
+        "name": "ID",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cstz7w8t2",
+        "name": "Question",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "ctgs0bmd3",
+        "name": "Why it matters",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cvqscz6mp",
+        "name": "What we know",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cb09uju1v",
+        "name": "Decision or evidence needed",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cq2pzlyvh",
+        "name": "Priority",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "High",
+            "c": "c1"
+          },
+          {
+            "v": "Medium",
+            "c": "c3"
+          },
+          {
+            "v": "Low",
+            "c": "c4"
+          }
+        ]
+      },
+      {
+        "id": "c09zus6tn",
+        "name": "Owner",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "c0amlxghb",
+        "name": "Status",
+        "type": "text",
+        "w": 0
+      }
+    ],
+    "view": {
+      "q": "",
+      "sort": null,
+      "mode": "grid",
+      "filters": {},
+      "hidden": [],
+      "group": "cq2pzlyvh"
+    },
+    "rowIds": [
+      "r5fzezexo",
+      "r49h3u4l2",
+      "red3tqsu7",
+      "rrpjc9sqr",
+      "rqvwqk437",
+      "rrqfxaslu",
+      "rttdory5r",
+      "rcjcsfqon",
+      "rgdls35oi",
+      "rqs70pw4x",
+      "rn8usn91u",
+      "r1tk4tpop",
+      "rhepm59ni",
+      "rey5daca3",
+      "re5ke7mwv",
+      "rr2i6zinz",
+      "r1z4sla6r"
+    ]
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749120,
+    "updated": 1797638400000
+  },
+  "path": "Arc 2 package/Planning/Open Questions.csv",
+  "files": {
+    "Arc 2 package/Planning/Open Questions.csv": "d99835ba17fb87e9a09dd003aad3e5f01777cfb5"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "v": 2,
+  "id": "i_7n24fcmc",
+  "type": "table",
+  "title": "Puzzle Ledger",
+  "folder": "Arc 2 package/Project Data",
+  "dx": {
+    "desc": "One row per puzzle step, with how the players handled it. Arc 2 rows are unresolved.",
+    "cols": [
+      {
+        "id": "ca9pgk8bt",
+        "name": "Arc",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Arc 1",
+            "c": "c5"
+          },
+          {
+            "v": "Arc 2",
+            "c": "c3"
+          }
+        ]
+      },
+      {
+        "id": "cjnh01wg1",
+        "name": "Step",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cilthv82p",
+        "name": "Clue",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cdp5zya5e",
+        "name": "Solution",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "c8y7b87m3",
+        "name": "Solved by",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "czjiv9r4y",
+        "name": "When solved (UTC)",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cisorgnld",
+        "name": "How the players handled it",
+        "type": "long",
+        "w": 0
+      },
+      {
+        "id": "csjoi1ih4",
+        "name": "GM nudges",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "co2mx1zhg",
+        "name": "Status",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Solved",
+            "c": "c4"
+          },
+          {
+            "v": "Stalled (not resolved)",
+            "c": "c3"
+          },
+          {
+            "v": "Theme only",
+            "c": "c4"
+          },
+          {
+            "v": "Open",
+            "c": "c1"
+          },
+          {
+            "v": "Solved (meaning unknown)",
+            "c": "c2"
+          },
+          {
+            "v": "Stalled",
+            "c": "c7"
+          }
+        ]
+      }
+    ],
+    "view": {
+      "q": "",
+      "sort": null,
+      "mode": "grid",
+      "filters": {},
+      "hidden": [],
+      "group": "ca9pgk8bt"
+    },
+    "rowIds": [
+      "r5del3mzv",
+      "rvwjw6k66",
+      "rrcwlrp1m",
+      "rbloxs10h",
+      "r18wnzjno",
+      "ru5hoz0jv",
+      "ritvzvqg4",
+      "r3t3oeqhe",
+      "rj2kg6khj",
+      "rgzvipuu6",
+      "ruqk4kjcz",
+      "ryr76ynld",
+      "rnjml85mk",
+      "rxd4l5xzq",
+      "rw8xtb2cl",
+      "rp39mp5ey",
+      "r9j2vxeo0"
+    ]
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749109,
+    "updated": 1797386749109
+  },
+  "path": "Arc 2 package/Project Data/Puzzle Ledger.csv",
+  "files": {
+    "Arc 2 package/Project Data/Puzzle Ledger.csv": "56e87f81f08ddcdb32e7b96d4813beb50605e1e1"
+  }
+}

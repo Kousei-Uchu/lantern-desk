@@ -1,0 +1,20 @@
+{
+  "src": {
+    "kind": "table",
+    "table": "i_5bo9ny4m",
+    "cols": {
+      "date": "cp02vohd4",
+      "time": "",
+      "timeEnd": "",
+      "title": "c8fyi4k8a",
+      "lane": "ci39rsaxk",
+      "color": "chilq1m0r",
+      "desc": ""
+    }
+  },
+  "events": [],
+  "lanes": [],
+  "ppd": 70,
+  "mode": "time",
+  "compress": true
+}

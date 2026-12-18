@@ -1,0 +1,152 @@
+{
+  "v": 2,
+  "id": "i_wq8xh6nb",
+  "type": "table",
+  "title": "Cipher Toolkit",
+  "folder": "Arc 2 package/Project Data",
+  "dx": {
+    "desc": "What Arc 1 used and what could be reused in Arc 2.",
+    "cols": [
+      {
+        "id": "cvz02yexq",
+        "name": "Technique",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "c246hytja",
+        "name": "Where used",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cnhi2a1c2",
+        "name": "How it works",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cnm44s3n2",
+        "name": "Difficulty",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Medium",
+            "c": "c3"
+          },
+          {
+            "v": "Easy",
+            "c": "c4"
+          },
+          {
+            "v": "Hard without a hint",
+            "c": "c4"
+          },
+          {
+            "v": "Hard",
+            "c": "c1"
+          },
+          {
+            "v": "Hard (needs lookup)",
+            "c": "c2"
+          },
+          {
+            "v": "Reference",
+            "c": "c7"
+          },
+          {
+            "v": "Easy to use",
+            "c": "c1"
+          }
+        ]
+      },
+      {
+        "id": "cw6gnglhr",
+        "name": "Reuse idea for Arc 2",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cged8fz4z",
+        "name": "Status",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Used in Arc 1",
+            "c": "c5"
+          },
+          {
+            "v": "Used twice",
+            "c": "c3"
+          },
+          {
+            "v": "Used (decoy)",
+            "c": "c4"
+          },
+          {
+            "v": "Used, unresolved",
+            "c": "c6"
+          },
+          {
+            "v": "Used in Winter Signal",
+            "c": "c2"
+          },
+          {
+            "v": "Proposed",
+            "c": "c3"
+          }
+        ]
+      }
+    ],
+    "view": {
+      "q": "",
+      "sort": null,
+      "mode": "grid",
+      "filters": {},
+      "hidden": [],
+      "group": "cnm44s3n2"
+    },
+    "rowIds": [
+      "ry6ztre2o",
+      "r1r72b6fr",
+      "r6wqnr6qe",
+      "raz5dheu6",
+      "r9xmhadel",
+      "rjp4d6sgv",
+      "rl1c4cs66",
+      "rtdtpa4re",
+      "roz8ppx0e",
+      "rzvlkzjxo",
+      "rwjys8o3h",
+      "rt0lds8bb",
+      "r5z961kim",
+      "rpw8gn307",
+      "rk6yfdyfe",
+      "rzx06hrtc",
+      "rkc7wcw71",
+      "rubfwmxnl",
+      "r0qrdoe1r",
+      "rjzkwl9bp",
+      "rthu7qyi4",
+      "r395gj66a",
+      "r5nqtwg8f",
+      "rl37wmxdd",
+      "rx186cu61",
+      "r39dm1lxq",
+      "rngllioqw"
+    ]
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749118,
+    "updated": 1797562800000
+  },
+  "path": "Arc 2 package/Project Data/Cipher Toolkit.csv",
+  "files": {
+    "Arc 2 package/Project Data/Cipher Toolkit.csv": "5c46b909a2fe414a3f71539691a4388015301f56"
+  }
+}

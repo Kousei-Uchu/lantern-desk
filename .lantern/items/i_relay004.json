@@ -1,0 +1,19 @@
+{
+  "v": 2,
+  "id": "i_relay004",
+  "type": "font",
+  "title": "Undergrowth Readable",
+  "folder": "Arc 2 package/Fonts",
+  "dx": {},
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797479966240,
+    "updated": 1797479966240
+  },
+  "path": "Arc 2 package/Fonts/Undergrowth Readable.font.json",
+  "files": {
+    "Arc 2 package/Fonts/Undergrowth Readable.font.json": "a4c95e3483b33367aaa75febfb4f94a1d8ffb287"
+  }
+}

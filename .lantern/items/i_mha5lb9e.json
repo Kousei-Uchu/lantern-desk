@@ -1,0 +1,74 @@
+{
+  "v": 2,
+  "id": "i_mha5lb9e",
+  "type": "table",
+  "title": "Canon & Content Care",
+  "folder": "Arc 2 package/Project Data",
+  "dx": {
+    "desc": "Rules that keep canon and care consistent.",
+    "cols": [
+      {
+        "id": "cvi8tqbyt",
+        "name": "Area",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cm10qgstm",
+        "name": "Rule",
+        "type": "long",
+        "w": 0
+      },
+      {
+        "id": "cnwjat4az",
+        "name": "Why",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cd0sjqujh",
+        "name": "Source",
+        "type": "text",
+        "w": 0
+      }
+    ],
+    "view": {
+      "q": "",
+      "sort": null,
+      "mode": "grid",
+      "filters": {},
+      "hidden": []
+    },
+    "rowIds": [
+      "rwfvuut3l",
+      "r1p1s0ly1",
+      "rivjo3ijt",
+      "rmkbijpse",
+      "r5z7y0qpt",
+      "rgjnnal81",
+      "rxmbolnm1",
+      "ri75r2x46",
+      "re0u024vr",
+      "r3bfy857m",
+      "r2ali33ax",
+      "ry20zgt7i",
+      "rn3xe1ung",
+      "r2ww8ccx2",
+      "rfqbev68j",
+      "r6jb6h7y7",
+      "r79s86621",
+      "ro5z5bmqc"
+    ]
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749123,
+    "updated": 1797562800000
+  },
+  "path": "Arc 2 package/Project Data/Canon & Content Care.csv",
+  "files": {
+    "Arc 2 package/Project Data/Canon & Content Care.csv": "c6659a6ea1e2d1bcef88fa28d52e7fbd948bb46c"
+  }
+}

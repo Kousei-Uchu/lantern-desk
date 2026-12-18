@@ -1,0 +1,24 @@
+{
+  "v": 2,
+  "id": "i_c617hd77",
+  "type": "character",
+  "title": "Botkisser / R-45",
+  "folder": "Arc 2 package/Characters",
+  "dx": {},
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749152,
+    "updated": 1797523564363,
+    "row": {
+      "t": "i_dddo4cm7",
+      "r": "rlmui50f2"
+    },
+    "_title": "Botkisser / R-45"
+  },
+  "path": "Arc 2 package/Characters/Botkisser - R-45.character.json",
+  "files": {
+    "Arc 2 package/Characters/Botkisser - R-45.character.json": "e4b4e00f66173cf99b09a61c264bff7a83adb5d4"
+  }
+}

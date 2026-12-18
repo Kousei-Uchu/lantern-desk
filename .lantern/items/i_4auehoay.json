@@ -1,0 +1,232 @@
+{
+  "v": 2,
+  "id": "i_4auehoay",
+  "type": "table",
+  "title": "A2 Beats",
+  "folder": "Arc 2 package/Project Data",
+  "dx": {
+    "desc": "One row per chapter. Layer A is outside the environment, B inside, C in the community. Rewrite the prompts as you decide.",
+    "cols": [
+      {
+        "id": "c5qfmcvig",
+        "name": "Chapter",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "0",
+            "c": "c5"
+          },
+          {
+            "v": "1",
+            "c": "c3"
+          },
+          {
+            "v": "2",
+            "c": "c4"
+          },
+          {
+            "v": "3",
+            "c": "c6"
+          },
+          {
+            "v": "4",
+            "c": "c2"
+          },
+          {
+            "v": "5",
+            "c": "c7"
+          },
+          {
+            "v": "6",
+            "c": "c1"
+          }
+        ]
+      },
+      {
+        "id": "cxn72dzti",
+        "name": "Working title",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Arrival",
+            "c": "c5"
+          },
+          {
+            "v": "The Ballroom",
+            "c": "c3"
+          },
+          {
+            "v": "Lamplit Market",
+            "c": "c4"
+          },
+          {
+            "v": "Rain Terraces",
+            "c": "c6"
+          },
+          {
+            "v": "Workshop Quarter",
+            "c": "c2"
+          },
+          {
+            "v": "Hollow Archive",
+            "c": "c7"
+          },
+          {
+            "v": "Static Fog and the Bunker",
+            "c": "c1"
+          }
+        ]
+      },
+      {
+        "id": "cr0997k8c",
+        "name": "Biome and Caretaker stage",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Threshold, before stage 1",
+            "c": "c5"
+          },
+          {
+            "v": "Warm gold, stage 1",
+            "c": "c3"
+          },
+          {
+            "v": "Amber and teal, stage 2",
+            "c": "c4"
+          },
+          {
+            "v": "Blue-grey, stage 3",
+            "c": "c6"
+          },
+          {
+            "v": "Dim green, stage 4",
+            "c": "c2"
+          },
+          {
+            "v": "Grey, stage 5",
+            "c": "c7"
+          },
+          {
+            "v": "Static, the threshold of stage 6",
+            "c": "c1"
+          }
+        ]
+      },
+      {
+        "id": "ckzoodxgs",
+        "name": "Story purpose",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cjk0gwdk9",
+        "name": "Reveal",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "c3yu68moa",
+        "name": "Drift",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cffn2hv66",
+        "name": "Layer A: outside puzzle (prompt)",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cokp2gbr4",
+        "name": "Layer B: inside lock or room",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cr1i1cv02",
+        "name": "Layer C: community",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cq60lu8y5",
+        "name": "Gate",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Open",
+            "c": "c1"
+          },
+          {
+            "v": "Contribution threshold",
+            "c": "c3"
+          },
+          {
+            "v": "Real-time and window",
+            "c": "c4"
+          },
+          {
+            "v": "Evidence gate",
+            "c": "c6"
+          },
+          {
+            "v": "Real-time",
+            "c": "c2"
+          }
+        ]
+      },
+      {
+        "id": "c5w2oj932",
+        "name": "Status",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Scaffold",
+            "c": "c3"
+          },
+          {
+            "v": "Prototype",
+            "c": "c3"
+          },
+          {
+            "v": "Outlined",
+            "c": "c5"
+          }
+        ]
+      }
+    ],
+    "view": {
+      "q": "",
+      "sort": null,
+      "mode": "grid",
+      "filters": {},
+      "hidden": [],
+      "group": "c5qfmcvig"
+    },
+    "rowIds": [
+      "rp1meyrbh",
+      "rcav7zwoq",
+      "retyuxjxk",
+      "rbvls7yy7",
+      "rxfeord8b",
+      "rycj9lj26",
+      "rjx5mluu6"
+    ]
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749128,
+    "updated": 1797523725521
+  },
+  "path": "Arc 2 package/Project Data/A2 Beats.csv",
+  "files": {
+    "Arc 2 package/Project Data/A2 Beats.csv": "7f29a832c8e0e8ab4f57e476c44737b77d3ceefe"
+  }
+}

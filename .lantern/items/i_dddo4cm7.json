@@ -1,0 +1,108 @@
+{
+  "v": 2,
+  "id": "i_dddo4cm7",
+  "type": "table",
+  "title": "Characters",
+  "folder": "Arc 2 package/Project Data",
+  "dx": {
+    "desc": "In-universe cast. Add the Arc 2 cast as it forms.",
+    "cols": [
+      {
+        "id": "c29catz6g",
+        "name": "Name",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cc2eepxw8",
+        "name": "Aliases",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cxvnbg6m0",
+        "name": "Type",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "In-universe",
+            "c": "c6"
+          },
+          {
+            "v": "In-universe and real",
+            "c": "c3"
+          },
+          {
+            "v": "In-universe (proposed)",
+            "c": "c4"
+          },
+          {
+            "v": "Real-world reference",
+            "c": "c6"
+          }
+        ]
+      },
+      {
+        "id": "c02g3oses",
+        "name": "Role",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cruo3qd02",
+        "name": "Known facts",
+        "type": "long",
+        "w": 0
+      },
+      {
+        "id": "cl7qafyfq",
+        "name": "Unknowns",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "casm7sape",
+        "name": "Arc 2 relevance",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "c3h8ustmc",
+        "name": "Source",
+        "type": "text",
+        "w": 0
+      }
+    ],
+    "view": {
+      "q": "",
+      "sort": null,
+      "mode": "grid",
+      "filters": {},
+      "hidden": [],
+      "group": "cxvnbg6m0"
+    },
+    "rowIds": [
+      "ry1y62zkf",
+      "rm9fwnwcv",
+      "rda09hgoc",
+      "rlmrkmkd5",
+      "rlmui50f2",
+      "rm021ay98",
+      "rhvl2akll",
+      "r3hob2o1f",
+      "rkj8tb3l8"
+    ]
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749115,
+    "updated": 1797638400000
+  },
+  "path": "Arc 2 package/Project Data/Characters.csv",
+  "files": {
+    "Arc 2 package/Project Data/Characters.csv": "16d7252d04a05523a9a69c8ff343d382d0870d1f"
+  }
+}

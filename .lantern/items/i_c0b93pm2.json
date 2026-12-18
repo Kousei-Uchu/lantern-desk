@@ -1,0 +1,24 @@
+{
+  "v": 2,
+  "id": "i_c0b93pm2",
+  "type": "character",
+  "title": "Nyvix / N.",
+  "folder": "Arc 2 package/Characters",
+  "dx": {},
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749139,
+    "updated": 1797550940563,
+    "row": {
+      "t": "i_dddo4cm7",
+      "r": "ry1y62zkf"
+    },
+    "_title": "Nyvix / N."
+  },
+  "path": "Arc 2 package/Characters/Nyvix - N..character.json",
+  "files": {
+    "Arc 2 package/Characters/Nyvix - N..character.json": "070378f74e45f14dadc25d6a461f8b128df188cb"
+  }
+}

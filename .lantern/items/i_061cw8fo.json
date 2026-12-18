@@ -1,0 +1,291 @@
+{
+  "v": 2,
+  "id": "i_061cw8fo",
+  "type": "table",
+  "title": "A2 Puzzle Cards",
+  "folder": "Arc 2 package/Project Data",
+  "dx": {
+    "desc": "Template for every outside puzzle. The EXAMPLE row is from Arc 1 and should be deleted before use.",
+    "cols": [
+      {
+        "id": "cv9thvggt",
+        "name": "ID",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "chg9pp15q",
+        "name": "Chapter",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Arc 1 step 1",
+            "c": "c5"
+          },
+          {
+            "v": "0",
+            "c": "c3"
+          },
+          {
+            "v": "1",
+            "c": "c4"
+          },
+          {
+            "v": "2",
+            "c": "c6"
+          },
+          {
+            "v": "3",
+            "c": "c2"
+          },
+          {
+            "v": "4",
+            "c": "c7"
+          },
+          {
+            "v": "5",
+            "c": "c1"
+          },
+          {
+            "v": "6",
+            "c": "c5"
+          }
+        ]
+      },
+      {
+        "id": "cewzq245j",
+        "name": "Pointer",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "c4cjz381p",
+        "name": "Key",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "The task text in the spectrogram",
+            "c": "c5"
+          },
+          {
+            "v": "TBD",
+            "c": "c3"
+          },
+          {
+            "v": "A song title",
+            "c": "c6"
+          },
+          {
+            "v": "A hidden line",
+            "c": "c2"
+          },
+          {
+            "v": "A keyword from an original song",
+            "c": "c7"
+          },
+          {
+            "v": "A page checksum mismatch",
+            "c": "c1"
+          },
+          {
+            "v": "TUNER",
+            "c": "c5"
+          },
+          {
+            "v": "SECOND BENCH GREEN LIGHT",
+            "c": "c5"
+          },
+          {
+            "v": "LISTEN",
+            "c": "c5"
+          },
+          {
+            "v": "Coordinates from the differences",
+            "c": "c5"
+          },
+          {
+            "v": "Dr. Silas Cantor",
+            "c": "c5"
+          }
+        ]
+      },
+      {
+        "id": "cdulgdyi8",
+        "name": "Lock",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Players read it in a spectrogram viewer",
+            "c": "c5"
+          },
+          {
+            "v": "Codeword gateway",
+            "c": "c3"
+          },
+          {
+            "v": "TBD",
+            "c": "c4"
+          },
+          {
+            "v": "Bell answers a phrase",
+            "c": "c6"
+          },
+          {
+            "v": "Stall character",
+            "c": "c2"
+          },
+          {
+            "v": "The radio terminal",
+            "c": "c7"
+          },
+          {
+            "v": "The maker’s bench",
+            "c": "c1"
+          },
+          {
+            "v": "The archive",
+            "c": "c5"
+          },
+          {
+            "v": "The bunker terminal",
+            "c": "c5"
+          }
+        ]
+      },
+      {
+        "id": "c17gmescm",
+        "name": "Reward",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cs0cquvij",
+        "name": "Next pointer",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Colours and DMs point to an artist",
+            "c": "c5"
+          },
+          {
+            "v": "TBD",
+            "c": "c3"
+          }
+        ]
+      },
+      {
+        "id": "cwgz8p3xy",
+        "name": "Hint 1 (nudge)",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "co31ri493",
+        "name": "Hint 2 (direction)",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cl3do1bim",
+        "name": "Hint 3 (near-answer)",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "ch3seqofp",
+        "name": "Technique",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "c1hjvutrh",
+        "name": "Difficulty",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Medium",
+            "c": "c3"
+          },
+          {
+            "v": "Easy",
+            "c": "c4"
+          },
+          {
+            "v": "Hard",
+            "c": "c1"
+          }
+        ]
+      },
+      {
+        "id": "cfj34q8dw",
+        "name": "Playtested",
+        "type": "check",
+        "w": 0
+      },
+      {
+        "id": "cimja7pkx",
+        "name": "Status",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "Example only. Delete before use.",
+            "c": "c5"
+          },
+          {
+            "v": "To design",
+            "c": "c3"
+          },
+          {
+            "v": "Decision needed",
+            "c": "c4"
+          },
+          {
+            "v": "Open",
+            "c": "c1"
+          },
+          {
+            "v": "Drafted",
+            "c": "c5"
+          }
+        ]
+      }
+    ],
+    "view": {
+      "q": "",
+      "sort": null,
+      "mode": "grid",
+      "filters": {},
+      "hidden": [],
+      "group": "chg9pp15q"
+    },
+    "rowIds": [
+      "rjrqgvl99",
+      "rvq03pfke",
+      "rrzj7i7nh",
+      "rwhme64qb",
+      "rja8ryuo7",
+      "r40ajr4v1",
+      "rys87z5x6",
+      "ro2t9wk8n",
+      "rrngx6bo1",
+      "ri4w1yfaj"
+    ]
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749130,
+    "updated": 1797523725522
+  },
+  "path": "Arc 2 package/Project Data/A2 Puzzle Cards.csv",
+  "files": {
+    "Arc 2 package/Project Data/A2 Puzzle Cards.csv": "a740f3f94f50b83521b19887fce17432651bd2c6"
+  }
+}

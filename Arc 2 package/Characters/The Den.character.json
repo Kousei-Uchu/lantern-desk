@@ -1,0 +1,40 @@
+{
+  "portrait": "",
+  "fields": [
+    {
+      "k": "Aliases",
+      "v": "The players; the server community.",
+      "_v": "The players; the server community."
+    },
+    {
+      "k": "Type",
+      "v": "In-universe and real",
+      "_v": "In-universe and real"
+    },
+    {
+      "k": "Role",
+      "v": "The Den: the community that helped restore Nyvix in Arc 1 and is addressed as a group in Arc 2.",
+      "_v": "The Den: the community that helped restore Nyvix in Arc 1 and is addressed as a group in Arc 2."
+    },
+    {
+      "k": "Known facts",
+      "v": "The Hearthwild greets the Den as old friends. In v4, Sudalis first edits the Den’s in-jokes out of the world, then leaves notes tailored to individual players, then addresses the Den directly. The Den makes the final vote at the bunker.",
+      "_v": "The Hearthwild greets the Den as old friends. In v4, Sudalis first edits the Den’s in-jokes out of the world, then leaves notes tailored to individual players, then addresses the Den directly. The Den makes the final vote at the bunker."
+    },
+    {
+      "k": "Unknowns",
+      "v": "How the Den responds to Sudalis and which ending the community chooses.",
+      "_v": "How the Den responds to Sudalis and which ending the community chooses."
+    },
+    {
+      "k": "Arc 2 relevance",
+      "v": "The shared protagonist. No gate may depend on one named player being online; contributions and progress remain shared and recoverable.",
+      "_v": "The shared protagonist. No gate may depend on one named player being online; contributions and progress remain shared and recoverable."
+    },
+    {
+      "k": "Source",
+      "v": "Arc 1 finale; ARG synopsis and timeline; story and progression v4.0.",
+      "_v": "Arc 1 finale; ARG synopsis and timeline; story and progression v4.0."
+    }
+  ]
+}

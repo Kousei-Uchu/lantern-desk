@@ -1,0 +1,24 @@
+{
+  "v": 2,
+  "id": "i_9xz5guzg",
+  "type": "character",
+  "title": "The fox",
+  "folder": "Arc 2 package/Characters",
+  "dx": {},
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749148,
+    "updated": 1797523564363,
+    "row": {
+      "t": "i_dddo4cm7",
+      "r": "rlmrkmkd5"
+    },
+    "_title": "The fox"
+  },
+  "path": "Arc 2 package/Characters/The fox.character.json",
+  "files": {
+    "Arc 2 package/Characters/The fox.character.json": "a9cada390732ff68fd6c30f1f4100ab4af82f774"
+  }
+}

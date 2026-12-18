@@ -1,0 +1,24 @@
+{
+  "v": 2,
+  "id": "i_e7sx0enn",
+  "type": "character",
+  "title": "The maker",
+  "folder": "Arc 2 package/Characters",
+  "dx": {},
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797386749145,
+    "updated": 1797523564363,
+    "row": {
+      "t": "i_dddo4cm7",
+      "r": "ry4p8gmgr"
+    },
+    "_title": "The maker"
+  },
+  "path": "Arc 2 package/Characters/The maker.character.json",
+  "files": {
+    "Arc 2 package/Characters/The maker.character.json": "8b3a8ac2c12541973831a9079fc90b1ee8d0604f"
+  }
+}
