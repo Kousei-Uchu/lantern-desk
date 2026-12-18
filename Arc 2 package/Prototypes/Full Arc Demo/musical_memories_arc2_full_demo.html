@@ -44,7 +44,7 @@ input{font:inherit;background:var(--p2);color:var(--fg);border:1px solid var(--l
 .k{color:var(--mu);font-size:.85rem;margin-top:10px}.k kbd{font:inherit;border:1px solid var(--ln);border-radius:4px;padding:0 5px;color:var(--fg)}
 details{margin-top:14px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);padding:10px 16px}summary{cursor:pointer;font:700 .95rem system-ui}details ul{color:var(--mu);padding-left:20px}
 </style></head><body><div class="w">
-<div class="bar"><h1>Musical Memories &middot; Arc 2 &middot; The Long Way Home</h1><div class="meta"><span id="chapter">Chapter 0 &middot; Arrival</span><button class="mini" id="b-help" type="button">? Help</button></div></div>
+<div class="bar"><h1>Musical Memories &middot; Arc 2 &middot; The Long Way Home</h1><div class="meta"><span id="chapter">Chapter 0 &middot; Arrival</span><button class="mini" id="b-stuck" type="button">? Stuck</button><button class="mini" id="b-help" type="button">? Help</button></div></div>
 <div class="obj"><b>NOW</b><span id="objt">Read the letter taped to the wall, then say its hidden word at the door.</span></div>
 <div class="st" id="st"><canvas id="cv" width="384" height="216" tabindex="0"></canvas>
  <div id="pr"></div><div id="ts"></div><div id="chip"></div><div id="bn"></div><div id="vl">Night passes.</div>
@@ -69,9 +69,13 @@ details{margin-top:14px;border:1px solid var(--ln);border-radius:8px;background:
   <p class="k">A wrong word gives two soft knocks. No limit on tries.</p></div></div>
  <div class="sh" id="s-h"><div class="cd"><div class="lb">How to play</div><h2>Controls and what is faked</h2>
   <p><kbd>WASD</kbd>/arrows move. <kbd>E</kbd> inspects the nearest thing. Tap <kbd>H</kbd> to wake machines and draw a small companion; hold <kbd>H</kbd> to listen for things that are nearly in reach. <kbd>J</kbd> opens the journal. Touch controls appear on touch screens.</p>
-  <p>The objective at the top always says what to do next. A wrong word only knocks; a wrong tune or stall answer is simply written down, and nothing locks you out.</p>
+  <p>The objective at the top always says what to do next. ? Stuck gives a three-step nudge for the current chapter; nothing is lost by asking. A wrong word only knocks; a wrong tune or stall answer is simply written down, and nothing locks you out.</p>
   <p>Other Den members are simulated and labelled as such. In the real game they arrive through Botkisser. The three memory files are simulated here: listening finds them in the scene, while the real game puts them outside the Activity. Time is compressed into a 48-second day so the night beats are reachable in one sitting.</p>
   <div class="rw"><button class="go" id="hx" type="button">Close</button></div></div></div>
+
+ <div class="sh" id="s-hint"><div class="cd"><div class="lb" id="hl"></div><h2>A nudge</h2>
+  <div id="hb"></div>
+  <div class="rw"><button class="go" id="hn" type="button">Next hint</button><button class="go alt" id="hxx" type="button">Close</button></div></div></div>
  <div class="sh" id="s-e"><div class="cd" id="ec"></div></div>
 </div>
 <p class="k">Click the game once to focus it, then use the keyboard. Sound is generated in your browser. <button class="mini" id="b-help2" type="button">? Help</button></p>
@@ -245,7 +249,7 @@ function fresh(){
   frags:{},route:0,stance:'',
   term:0,path:'',layers:0,letterReady:0,over:0,
   humT:0,listenT:0,humCool:0,dark:.8,mt:0,beat:0,ring:[],
-  notes:[]};
+  notes:[],hints:{}};
  applyGates();
  O.forEach(o=>{o.hidden=!!o.hid0;o.x=o.hx;o.y=o.hy});
  byId.chair.y=13;
@@ -329,6 +333,24 @@ function updateObjective(){
  }
  o.textContent=t;updChip();
 }
+const HINTS={
+ alley:['Read the six short paragraphs.','Take the first letter of each one, top to bottom.','The door wants the word those first letters spell.'],
+ ballroom:['Bell keeps humming a six-note phrase. Ask her twice, or listen at the music box.','Three things in the room are wrong on purpose: the lamp, the clock, the chair.','Set them right, add power, then give Bell one page to keep.'],
+ market:['Fern knows the planter. Sprocket wants a kit made from two scrap, at night.','Wick opens the shutters once the market trusts you. The second tune is played in the shop.','Hold H to find three pictures. Each belongs to a stallholder. Give it over, then solve their puzzle.'],
+ terrace:['The barricade can be waited out. Someone behind it is coming.','Hold H near the rail for lamps. Light them, then listen at the dish at night.','The broadcast has an order in it. Follow it down the lamp line.'],
+ workshop:['Hold H near the workers’ lost tools, then give each one back.','The shelf holds rough parts. Returning a lost tool makes its part fine.','Play the three tapes before you assemble the body.'],
+ archive:['Three scraps of the walking map. Read them, then compare journals.','The ledger was edited. A second copy gives you something to check against.','The last door opens once the route is lit.'],
+ bunker:['Wake the terminal. It will stop partway.','The vote is yours. The stance you carried in shapes the ledger, not the ending.','After a Fight, three layers of the song stay in the fog. Find them with your hum.']
+};
+function hintSheet(){
+ if(!S.on||S.over)return;
+ const z=S.zone,lad=HINTS[z]||[],n=S.hints[z]||0,i=CHAPTERS.indexOf(z);
+ $('hl').textContent='Chapter '+i+' · '+TITLES[i];
+ $('hb').innerHTML='<p><b>Now:</b> '+$('objt').textContent+'</p>'+lad.slice(0,n).map((t,k)=>'<div class="en"><b>'+(k+1)+'</b> · '+t+'</div>').join('')+(n>=lad.length?'<p>No more hints for this chapter. The objective above stays current.</p>':'<p class="k">Each press reveals one nudge. Asking never costs anything.</p>');
+ $('hn').textContent=n>=lad.length?'No more hints':'Next hint ('+(n+1)+')';
+ show('s-hint',1);
+}
+function nextHint(){const z=S.zone,lad=HINTS[z]||[],n=S.hints[z]||0;if(n<lad.length)S.hints[z]=n+1;hintSheet()}
 function updChip(){
  if(S.zone==='alley'){$('chip').textContent='Arrival · '+isNight()?'Night':'Day';return}
  if(S.zone==='ballroom'){$('chip').textContent='Ballroom · '+(S.lights?'lit':S.powered?'powered':'dark');return}
@@ -827,7 +849,7 @@ addEventListener('keydown',e=>{
  else if(e.code==='KeyE'||e.code==='Enter'){if(!e.repeat)act()}
  else if(e.code==='KeyH'||e.code==='Space'){e.preventDefault();if(!e.repeat)holdStart=performance.now()}
  else if(e.code==='KeyJ'||e.code==='Tab'){e.preventDefault();if(!e.repeat)journal()}
- else if(e.code==='Escape'){['s-j','s-c','s-rd','s-g','s-h'].forEach(i=>show(i,0));if(S.on)cv.focus()}
+ else if(e.code==='Escape'){['s-j','s-c','s-rd','s-g','s-h','s-hint'].forEach(i=>show(i,0));if(S.on)cv.focus()}
 });
 addEventListener('keyup',e=>{if(M[e.code])keys[M[e.code]]=0;if(e.code==='KeyH'||e.code==='Space')releaseHum()});
 document.querySelectorAll('.pd button').forEach(b=>{const k=b.dataset.k,on=e=>{e.preventDefault();keys[k]=1},off=e=>{e.preventDefault();keys[k]=0};
@@ -837,6 +859,7 @@ $('bh').addEventListener('pointerdown',e=>{e.preventDefault();holdStart=performa
 $('bs').onclick=e=>{sound=!sound;e.currentTarget.textContent=sound?'Sound on':'Sound off';if(mg)mg.gain.value=sound?.5:0};
 $('gs').onclick=submitGate;
 const help=()=>show('s-h',1);$('b-help').onclick=help;$('b-help2').onclick=help;$('hx').onclick=()=>{show('s-h',0);cv.focus()};
+$('b-stuck').onclick=hintSheet;$('hn').onclick=nextHint;$('hxx').onclick=()=>{show('s-hint',0);cv.focus()};
 cv.tabIndex=0;$('st').addEventListener('pointerdown',()=>{if(!any())cv.focus()});
 
 /* ---------- title ---------- */

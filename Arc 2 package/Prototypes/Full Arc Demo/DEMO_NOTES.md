@@ -32,6 +32,11 @@ what to do next, so no outside guide is needed.
   written down neutrally; there is no "right" or "close" feedback and no
   lockout. A Node harness checks that a wrong stall guess leaves state intact
   and shows no `X`.
+- **Hint UI and ladders are present from chapter 0.** The `? Stuck` button
+  opens a three-step ladder for the current chapter; asking costs nothing and
+  the objective line stays current. The demo ladders are adapted from the
+  v1.6 ladders, not invented answers. There is no fallback poster because no
+  shared step can stall in this all-local simulation.
 - **No new real names.** Simulated Den members are generic and labelled
   `(Simulated)`. No new in-jokes or member names were added.
 - **Nothing depends on one named person being online.** All shared actions are
@@ -78,6 +83,8 @@ what to do next, so no outside guide is needed.
   Fight: `path fight, layers 3, gates 1/1/1/1/1/1, over 1`.
   Help: `path help, layers 0, gates 1/1/1/1/1/1, over 1`.
 - Wrong stall guess: no state change, no `X`.
+- Hint sheet opens, advances one rung and records the chapter level, then
+  closes without changing game state.
 - No external references in the HTML; `git status` shows only the new folder.
 
 ## What only the creator can do next
