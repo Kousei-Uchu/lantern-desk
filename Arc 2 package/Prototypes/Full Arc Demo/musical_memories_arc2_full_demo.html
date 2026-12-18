@@ -244,7 +244,7 @@ function fresh(){
   codeOK:0,woke:0,tag:0,companion:0,cx2:5*T,cy2:11.5*T,hop:0,
   heard:0,song:'',anom:{},powered:0,simPower:0,lights:0,nightDone:0,pageGiven:null,pageText:'',pageResolved:0,bellTalk:0,
   fernKnown:0,garden:0,gardenT:0,scrap:0,kit:0,signFixed:0,files:{},stall:{},trust:0,song2:'',shopOpen:0,
-  barr:'',barrT:0,tl:{},litLine:0,broadcast:0,
+  barr:'',barrT:0,tl:{},litLine:0,broadcast:0,airArmed:0,nextAir:null,airing:-1,airUntil:0,airCount:0,lastVersion:0,archives:[],
   items:{},parts:{},tapes:{},assembly:0,
   frags:{},route:0,stance:'',
   term:0,path:'',layers:0,letterReady:0,over:0,
@@ -313,7 +313,7 @@ function updateObjective(){
  }else if(z==='terrace'){
   if(!S.barr)t='A barricade blocks the lit window. Knock and wait, or force it.';
   else if(Object.keys(S.tl).length<3)t='Relight the three lamps along the rail. ('+Object.keys(S.tl).length+'/3)';
-  else if(!S.broadcast)t='The dish is turning. Listen at the radio at night.';
+  else if(!S.broadcast)t=S.airing>=0?'The station is airing now. Listen at the radio on the top terrace.':'Wait for the '+AIR_HOURS[S.nextAir.i]+' UTC airing ('+Math.ceil(S.nextAir.p-S.t)+'s), then listen at the radio.';
   else t='A service door has opened east to the Workshop Quarter.';
  }else if(z==='workshop'){
   const p=Object.keys(S.parts).length;
@@ -337,7 +337,7 @@ const HINTS={
  alley:['Read the six short paragraphs.','Take the first letter of each one, top to bottom.','The door wants the word those first letters spell.'],
  ballroom:['Bell keeps humming a six-note phrase. Ask her twice, or listen at the music box.','Three things in the room are wrong on purpose: the lamp, the clock, the chair.','Set them right, add power, then give Bell one page to keep.'],
  market:['Fern knows the planter. Sprocket wants a kit made from two scrap, at night.','Wick opens the shutters once the market trusts you. The second tune is played in the shop.','Hold H to find three pictures. Each belongs to a stallholder. Give it over, then solve their puzzle.'],
- terrace:['The barricade can be waited out. Someone behind it is coming.','Hold H near the rail for lamps. Light them, then listen at the dish at night.','The broadcast has an order in it. Follow it down the lamp line.'],
+ terrace:['The barricade can be waited out. Someone behind it is coming.','Hold H near the rail for lamps. The station airs at 05:00, 13:00 and 21:00 UTC; two versions alternate.','The broadcast has an order in it. Follow it down the lamp line.'],
  workshop:['Hold H near the workers’ lost tools, then give each one back.','The shelf holds rough parts. Returning a lost tool makes its part fine.','Play the three tapes before you assemble the body.'],
  archive:['Three scraps of the walking map. Read them, then compare journals.','The ledger was edited. A second copy gives you something to check against.','The last door opens once the route is lit.'],
  bunker:['Wake the terminal. It will stop partway.','The vote is yours. The stance you carried in shapes the ledger, not the ending.','After a Fight, three layers of the song stay in the fog. Find them with your hum.']
@@ -355,7 +355,7 @@ function updChip(){
  if(S.zone==='alley'){$('chip').textContent='Arrival · '+isNight()?'Night':'Day';return}
  if(S.zone==='ballroom'){$('chip').textContent='Ballroom · '+(S.lights?'lit':S.powered?'powered':'dark');return}
  if(S.zone==='market'){$('chip').textContent='Market · files '+Object.keys(S.files).length+'/3 · stalls '+Object.keys(S.stall).length+'/3';return}
- if(S.zone==='terrace'){$('chip').textContent='Terraces · '+(isNight()?'night':'day')+' · lamps '+Object.keys(S.tl).length+'/3';return}
+ if(S.zone==='terrace'){$('chip').textContent='Terraces · lamps '+Object.keys(S.tl).length+'/3 · '+(S.airArmed?(S.airing>=0?'LIVE '+AIR_HOURS[S.airing]:'next '+AIR_HOURS[S.nextAir.i]):'radio off');return}
  if(S.zone==='workshop'){$('chip').textContent='Workshop · parts '+Object.keys(S.parts).length+'/3 · tapes '+Object.keys(S.tapes).length+'/3';return}
  if(S.zone==='archive'){$('chip').textContent='Archive · places '+Object.keys(S.frags).length+'/3';return}
  $('chip').textContent=S.path?(S.path==='help'?'Bunker · Calm':'Bunker · layers '+S.layers+'/3'):'Bunker · hum is the only light';
@@ -552,7 +552,7 @@ function stallPuzzle(o){
 }
 function checkFarGate(){
  if(!S.shopOpen||Object.keys(S.stall).length<3||S.gates[2])return;
- setTimeout(()=>{if(!S.on||S.over)return;openGate(2);toast('Sorrel lifts the lamp above the far gate.','The far gate');updateObjective()},1800);
+ setTimeout(()=>{if(!S.on||S.over)return;openGate(2);toast('Sorrel lifts the lamp above the far gate.','The far gate');startAirings();updateObjective()},1800);
 }
 
 /* ---------- chapter 3 ---------- */
@@ -573,14 +573,38 @@ function relight(o){
  updateObjective();
 }
 function litLine(){if(S.litLine)return;S.litLine=1;playMel2();toast('The whole lamp line is lit. Far down the terrace, a dish turns.')}
+/* The creator's 18 Dec decision (OQ-34/35): three airings a day at 05:00, 13:00
+   and 21:00 UTC; two versions alternate on every airing across days; both are
+   archived. The compressed day is 48 s, so one hour is two seconds here. */
+const AIR_HOURS=['05:00','13:00','21:00'],AIR_PHASE=[10,26,42],AIR_WINDOW=7;
+const AIR_TEXT=[
+ '<i>(static)</i> “Still there? Good. Keep the lamp lit.”<br><i>(static)</i> “I made things once. The last one hums.”<br><i>(a pause)</i><br>“There was a name, and I had it a moment ago. It was mine, I think.”<br><i>(static)</i><br>“The stairs had a green banister, so don’t let anyone tell you there were no stairs.”<br><i>(a long pause, and a sound like a breath)</i><br>“It’s gone again. Keep the lamp lit.”<br><i>(static)</i>',
+ '<i>(static)</i> “Still there? Good. Keep the lamp lit.”<br><i>(static)</i> “I made things once. The last one hums.”<br><i>(a pause)</i><br>“There was a name, and I had it a moment ago. It was mine, I think.”<br><i>(static)</i><br>“There was a window that was always lit. I remember because I never had to turn the lamp on.”<br><i>(a long pause, and a sound like a breath)</i><br>“It’s gone again. Keep the lamp lit.”<br><i>(static)</i>'
+];
+function nextAiring(){
+ const day=S.t%48,base=S.t-day;let best=null;
+ for(let i=0;i<AIR_PHASE.length;i++){let p=base+AIR_PHASE[i];if(p<=S.t+.1)p+=48;if(!best||p<best.p)best={p,i}}
+ return best;
+}
+function startAirings(){
+ if(S.airArmed)return;S.airArmed=1;S.airing=-1;S.nextAir=nextAiring();
+ toast('Sorrel says the radio comes alive at the thirteenth hour. It now airs at 05:00, 13:00 and 21:00 UTC.','The far gate');
+}
+function airTone(){[220,196,220].forEach((f,i)=>note(f,i*.5,.8,'sine',.07))}
 function radio(){
  ent('radio');
  if(!S.litLine)return toast('Dark. The lamp line feeds it.');
- if(!isNight())return toast('Static. The station broadcasts at night.','Radio');
- if(S.broadcast)return toast('The broadcast loops. Same words, same voice.','Radio');
- S.broadcast=1;
- readCard('The station at the top of the rain','A voice in the static','“I made someone once, so I would not be alone. I did not ask what he wanted. If you can hear this, someone is still keeping the lamps on.”');
- setTimeout(()=>{if(!S.on||S.over)return;openGate(3);updateObjective();toast('Behind the booth a service door grinds open. Green light, and the sound of tools.')},5200);
+ if(!S.airArmed)return toast('Silent. The station stays off until the far gate opens.','Radio');
+ if(S.airing<0&&!S.archives.length){
+  const left=Math.max(0,Math.ceil(S.nextAir.p-S.t));
+  return toast('Static. Next airing in '+left+' seconds ('+AIR_HOURS[S.nextAir.i]+' UTC).','Radio');
+ }
+ const live=S.airing>=0;
+ const body=live?AIR_TEXT[S.lastVersion-1]:S.archives.map(v=>'<div class="en"><b>Version '+v+' of 2</b><br>'+AIR_TEXT[v-1]+'</div>').join('');
+ readCard('The station at the top of the rain',live?'Live · '+AIR_HOURS[S.airing]+' UTC · version '+S.lastVersion+' of 2':'The archive · both aired versions',
+  body+'<br><br><small>The pauses hide a spectrogram line. Both versions are kept here.</small>');
+ if(!S.broadcast){S.broadcast=1;
+  setTimeout(()=>{if(!S.on||S.over)return;openGate(3);updateObjective();toast('Behind the booth a service door grinds open. Green light, and the sound of tools.')},5200)}
 }
 
 /* ---------- chapter 4 ---------- */
@@ -723,6 +747,15 @@ const releaseHum=()=>{if(!holdStart)return;const d=performance.now()-holdStart;h
 function update(dt){
  if(S.on)S.t+=dt;
  S.humT=Math.max(0,S.humT-dt);S.listenT=Math.max(0,S.listenT-dt);S.humCool=Math.max(0,S.humCool-dt);
+ if(S.on&&!S.over&&S.airArmed){
+  if(S.airing>=0&&S.t>=S.airUntil){S.airing=-1;S.nextAir=nextAiring();updateObjective()}
+  else if(S.airing<0&&S.nextAir&&S.t>=S.nextAir.p){
+   S.airing=S.nextAir.i;S.lastVersion=(S.airCount%2)+1;S.airCount++;
+   if(!S.archives.includes(S.lastVersion))S.archives.push(S.lastVersion);
+   S.airUntil=S.t+AIR_WINDOW;S.nextAir=nextAiring();airTone();
+   toast('Airing now: '+AIR_HOURS[S.airing]+' UTC, version '+S.lastVersion+' of 2. Both are archived.','Radio');updateObjective();
+  }
+ }
  if(!S.on||S.over||any())return;
  if(S.barr==='waiting'&&S.t-S.barrT>=12){S.barr='open';byId.barr.hidden=1;chime();ent('barr');toast('The planks come down from inside. A small lamp is set on the rail, lit.');updateObjective()}
  if(S.garden===1&&S.t-S.gardenT>=18){S.garden=2;chime();toast('Something green has come up in the planter.')}
@@ -868,6 +901,6 @@ COLS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.
 $('go').onclick=()=>{audioInit();S.on=1;S.name=($('nm').value.replace(/[<>&"'`]/g,'').trim()||'Den member');show('s-t',0);cv.focus();
  banner('Chapter 0 · Arrival');toast('WASD or arrows to move. E to interact. Tap H to hum, hold H to listen. J for your journal.')};
 
-window.__S=()=>S;window.__dbg={act,hum,listen,submitGate,nearest};
+window.__S=()=>S;window.__dbg={act,hum,listen,submitGate,nearest,tick:update};
 })();
 </script></body></html>

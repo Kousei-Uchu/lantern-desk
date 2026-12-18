@@ -58,9 +58,14 @@ what to do next, so no outside guide is needed.
   section 3.0; this demo reproduces it, so that wording is not settled. No
   other `[Draft]` or `[Awaiting OK]` item is depended on: the far-gate 72-hour
   fallback and the 5.8 dialogue are not used.
-- **Open Questions checked.** OQ-15, OQ-16, OQ-17, OQ-20 and OQ-29 were read.
-  No answer to an open question was invented. Stall answers follow the
-  resolved OQ-20 decision.
+- **Open Questions checked.** OQ-15, OQ-16, OQ-17, OQ-20, OQ-29, OQ-34 and
+  OQ-35 were read. No answer to an open question was invented. Stall answers
+  follow OQ-20. The broadcast follows the OQ-34/35 decision: three airings a
+  day at 05:00, 13:00 and 21:00 UTC, two versions alternating on every airing
+  across days, with both versions archived. The compressed 48-second day maps
+  one hour to two seconds; the first airing after the far gate opens is the
+  next slot. The two broadcast texts are v1.6 §6.0 with only the decided
+  timing changed.
 
 ## What was not verified
 
@@ -68,13 +73,14 @@ what to do next, so no outside guide is needed.
   viewport meta tag are present, but only the Node logic harness was run.
 - Not tested inside a Discord Activity wrapper, or against Botkisser, Upstash
   Redis or the Pi. No Botkisser file was touched.
-- The 18-second planter timer and other waits were compressed by the harness,
-  not timed in a browser.
+- The 18-second planter timer, airing countdowns and other waits were stepped
+  by the harness, not timed in a browser.
 - Nobody has auditioned the generated tones; they are waypoint sounds only.
   `make_music.py` and its rendered tracks were not touched.
 - No CSV rows, `README.md`, `README_FILE_INDEX.md` or Build Plan entry were
   changed. The index remains stale for this new folder, deliberately, because
-  existing files were out of scope. Nothing was committed.
+  existing files were out of scope. The two prototype commits are on
+  `feat/full-arc-demo`; the working tree was clean at hand-back.
 
 ## Checks that were run
 
@@ -85,20 +91,24 @@ what to do next, so no outside guide is needed.
 - Wrong stall guess: no state change, no `X`.
 - Hint sheet opens, advances one rung and records the chapter level, then
   closes without changing game state.
-- No external references in the HTML; `git status` shows only the new folder.
+- Broadcast: first airing at the next slot is version 1; the following airing
+  is version 2; the archive then shows both versions and the gate opens.
+- No external references in the HTML.
 
 ## What only the creator can do next
 
 - Audition the demo in a browser on a phone-sized screen.
 - Confirm the `[Draft]` letter wording and replace placeholder demo dialogue
   with final story text.
-- Resolve the script conflict below, then update v1.7, the README and the file
-  index if this prototype is to be kept in the public index.
+- Put the OQ-34/35 timing into v1.7, replacing the `[Draft]` two-airing line
+  in v1.6 §6.0, before the real Botkisser scheduler is built.
+- Update the README and file index if this prototype is to be kept in the
+  public index.
 
-## Conflict I could not resolve
+## Document conflict, resolved for the demo only
 
 OQ-34 and OQ-35 record a creator decision of 18 December 2026 for **three**
-daily broadcasts at 05:00, 13:00 and 21:00 UTC, alternating versions, while
-v1.6 section 6.0 still describes two airings. This demo uses one shortened
-night broadcast as a waypoint, so it does not take a side. The script needs
-v1.7 before either schedule is built for real.
+daily broadcasts at 05:00, 13:00 and 21:00 UTC, alternating versions across
+days, while v1.6 §6.0 still describes two airings marked `[Draft]`. The demo
+follows the creator decision, not the stale script line. The script itself is
+still unchanged and needs v1.7 before the real scheduler is built.
