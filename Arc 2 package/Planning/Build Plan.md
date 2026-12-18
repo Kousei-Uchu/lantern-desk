@@ -30,7 +30,7 @@ Work in this order, because each step is a dependency of the next.
 
 1. **Hub map and codeword gateway** (backlog sizes M and S). Everything else hangs on these. Needed for chapter 0.
 2. **Shared state for Arc 2** on Botkisser's Upstash Redis store, with its own key prefix. Needed before slots, tallies, the vote and the chapter 2 flag.
-3. **Port the slice into the hub, then add persistence, memory slots, page checksums and share codes.** The journal, Bell and the overnight edit exist in the slice. Needed for chapter 1.
+3. **Port the slice into the hub, then add persistence, memory slots, page checksums and share codes.** The journal, Bell and the overnight edit exist in the slice. Needed for chapter 1. Decided 18 Dec 2026: the hub wraps the slice as one page for chapter 1, and it is split into separate rooms once the hub exists.
 4. **Soul Flame.** The scripted overnight edit already exists in the slice and satisfies chapter 1. The general drift engine (size L, not started) can wait or be cut.
 5. **Memory-file reader, then the stall puzzles.** Test the reader through Discord compression as early as possible, because it is a medium-likelihood, high-impact risk.
 6. **Botkisser voice, static loop, airing scheduler, stop command, chapter 2 flag.** Start before chapter 2 opens, since it is the largest unknown and cannot be tested without the Pi.
@@ -47,6 +47,13 @@ Times are Sydney. Chapter 0 goes out at Fri 25 Dec 00:00 Sydney (24 Dec 13:00 UT
 - **Tue 22 to Thu 24 Dec:** start porting the slice into the hub as chapter 1, with persistence and memory slots. Anything not finished by then waits for 25 Dec, which is when chapter 1 opens.
 
 These day counts are my estimate. Chapter 0 is small, so I would expect it to be done in the first two days.
+
+## Work that can be handed to another agent
+
+The creator can hand build work to other Claude agents (18 Dec 2026), so hours are not the only limit. What limits the build then is review and testing, and the things that only the creator can supply.
+
+- **Can be handed over:** the hub shell and gateway, porting the slice, saved state, memory slots, page checksums and share codes, the puzzle screens, the hint ladder UI, drafting the missing hint ladders, and the Botkisser airing scheduler and stop command.
+- **Still needs the creator:** anything run on the Pi (voice playback has to be tested there), the audio and songs, the watermarked images, accounts and posts (the Nyvix account, Ines's email, the DMs), the creative calls, and playtests with real players.
 
 ## Things only you can do
 
@@ -71,7 +78,6 @@ Do not cut the hub map, gateway, shared state, journal, memory slots, memory-fil
 
 ## To confirm
 
-- Whether the hub should wrap the slice as it is (one page) or rebuild it as separate rooms.
 - Whether about 12 hours on a good day also holds between chapters, or only before 24 Dec.
 - The minimum number of original tracks chapter 2 needs.
 - Whether the five duplicated rows in the Companion Backlog (Memory slots, Soul Flame and cellar, Lamp relay, Bell's music box, Bunker terminal) should be removed.
