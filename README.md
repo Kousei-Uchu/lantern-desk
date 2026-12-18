@@ -39,7 +39,7 @@ If a draft conflicts with v1.6, follow v1.6. If v1.6 is silent, follow v4.0. If 
 
 ## Current production direction
 
-- Hosting: Vercel through Kousei-Uchu/Botkisser and its arcade system, following the general Winter Signal approach.
+- Hosting: Vercel through Kousei-Uchu/Botkisser and its arcade system, following the general Winter Signal approach. Shared state lives in Botkisser’s existing Upstash Redis store.
 - Progression: creator expects to be around fairly often, but routine progress should work with little direct intervention.
 - Outside puzzles: the chapter-by-chapter map (`Planning/Outside Puzzle Platform Map`) was accepted on 18 December 2026. It places each chapter and confirms where the three memory files live (website, ARG email, Discord message).
 - Run length: about 5 weeks at a typical pace (about 3 fast, about 6 slow), 4 to 6 hours of play per player, from 24 December 2026 13:00 UTC (v1.6 Part 2 and Appendix A, draft calendar).

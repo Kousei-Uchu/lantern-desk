@@ -7,7 +7,7 @@ Cipher bench,4,"Small decoders unlocked by story reasons: Base64, hex to ASCII, 
 Terminals and radio,"3, 5","Text and audio artefacts, some on a real-time schedule.",B,Should,Hub map,M,Planned
 Characters with phrases,"2, 3","N., Bell, R-45, the maker and Sudalis answer particular phrases.",B,Should,Codeword gateway,M,Prototype in slice
 Shared evidence board,"1, 4",Pinned sketches and notes players can read and compare.,C,Should,Shared state,L,Planned
-Shared state,1,Progress shared by the whole server through bot-written JSON.,C,Must,D-01,M,Decision needed
+Shared state,1,Progress shared by the whole server in Botkisser’s Upstash Redis store (the Winter Signal approach). One record per Discord user.,C,Must,D-01,M,Decided (D-01): Botkisser’s Upstash Redis store
 Drip schedule and pings,5,"Real-time gates, with an opt-in reaction role, like the Hearthwild.",C,Should,Bot,S,Pattern proven
 Hint ladder UI,1,"Hints released one tier at a time on request, following the “I’m stuck” rule.",B and C,Should,Puzzle cards,S,Planned
 Newcomer briefing,1,"Shown once on first entering, built from pages earlier players marked shared, so it changes as the game goes on. Opens with “Other people were here before you. This is what they wrote down.”",C,Should,Evidence board,M,Planned

@@ -19,7 +19,7 @@ Snapshot, success criteria, decisions and risks. Tick the checkboxes as criteria
 | Launch | N.’s letter opens Arc 2 after the Winter Signal finale on 24 Dec 2026 13:00 UTC, with one hidden pointer to the Arrival room. | Proposed (decided 17 Dec 2026, D-03) | Story outline v4.0 |
 | Run length | About 5 weeks at a typical pace (about 3 fast, about 6 slow) and 4 to 6 hours of play per player. The draft calendar runs from Thu 24 Dec 2026 13:00 UTC to the vote closing about 26 Jan 2027; the Fight epilogue, if chosen, runs to about 2 Feb. Real-time gates (24 h edit, 12 to 24 h part builds, 96 h vote) cannot be sped up, so a very fast server still needs about 3 weeks. Design v3 had estimated 3 to 4 weeks. Tune after playtest. | Proposed (draft calendar) | Gameplay progression v1.2, Part 2 and Appendix A |
 | Capacity | Creator expects to be around fairly often at present, but routine progression should require little intervention and work when the creator is absent. | Current production direction | Creator clarification, 18 Dec 2026 |
-| Hosting | Vercel through Kousei-Uchu/Botkisser and its arcade system, following the general Winter Signal approach. Concrete shared-state details remain an implementation task. | Decided direction | Creator clarification, 18 Dec 2026 |
+| Hosting | Vercel through Kousei-Uchu/Botkisser and its arcade system, following the general Winter Signal approach. Shared state is Botkisser’s existing Upstash Redis store (see Shared state below). | Decided | Creator clarification, 18 Dec 2026 |
 | Outside-puzzle map | The chapter-by-chapter platform map in Outside Puzzle Platform Map is accepted as drafted. | Decided | Creator, 18 Dec 2026 |
 | Music | More original songs are wanted across the project, not only the closing song. | Creative direction | Creator clarification, 18 Dec 2026 |
 | Runtime | The game is a Discord Activity, so the Discord User ID is available to the game and to Botkisser (Kousei-Uchu/Botkisser). Votes and restoration offers are counted once per User ID. | Decided direction | Gameplay progression v1.2, Part 11 and 9.9 |
@@ -64,7 +64,7 @@ Snapshot, success criteria, decisions and risks. Tick the checkboxes as criteria
 
 | ID | Decision | Options | Recommendation | Decided | Notes |
 | --- | --- | --- | --- | --- | --- |
-| D-01 | Hosting and shared state | Static site with bot-written JSON; small backend; Discord Activity only | Vercel through Kousei-Uchu/Botkisser and its arcade system | TRUE | Direction confirmed 18 Dec 2026, following the general Winter Signal approach. Concrete shared-state implementation remains open. |
+| D-01 | Hosting and shared state | Static site with bot-written JSON; small backend; Discord Activity only | Vercel through Kousei-Uchu/Botkisser and its arcade system | TRUE | Direction confirmed 18 Dec 2026, following the general Winter Signal approach. Shared state is Botkisser’s existing Upstash Redis store, shared by the bot and the Vercel pages (see Shared state below). |
 | D-02 | browns | Retire quietly; decoy; give a real answer | Drop from Arc 2 | TRUE | Creator clarification, 18 Dec 2026. Preserve only as historical clue record. |
 | D-03 | Launch hook | After the Hearthwild farewell; separate date | After the farewell | TRUE | N’s letter opens Arc 2 after the Winter Signal finale on 24 Dec 13:00 UTC, which keeps the Christmas letter promise. Decided 17 Dec 2026. |
 | D-04 | Third ending (forgive, keep your own copy) | Add; leave out | Leave out as a vote option | TRUE | There are two vote outcomes only: Help Sudalis or Fight. The possibility that Sudalis exists without controlling anyone’s memories sits underneath both endings; it is not a third option. Decided 17 Dec 2026. |
@@ -101,7 +101,7 @@ Snapshot, success criteria, decisions and risks. Tick the checkboxes as criteria
 | N’s awareness (OQ-05) | Aware it happened; uncertain whether it continues | Preserve the unease and ambiguity. |
 | Nyvix’s body (OQ-06) | Damaged; missing parts taken by scavengers | Avoid inventing who the scavengers were. |
 | Outside-puzzle map (OQ-10) | Accepted as drafted | The platform assignments in the Outside Puzzle Platform Map stand. |
-| Hosting (OQ-11) | Vercel via Kousei-Uchu/Botkisser arcade system | Follow the general Winter Signal approach; document implementation details. |
+| Hosting (OQ-11) | Vercel via Kousei-Uchu/Botkisser arcade system | Follow the general Winter Signal approach. Shared state is Botkisser’s Upstash Redis store (see Shared state below). |
 | Game-running (OQ-13) | Creator available, but low-intervention progression preferred | Routine progress should not depend on the creator being online. |
 | Rebirth (OQ-14) | Bridge between arcs | Alludes to restoration of Nyvix’s physical form. |
 | Original music (OQ-15) | More original songs | Expand original in-world music beyond the closing song. |
@@ -132,6 +132,21 @@ Status of the items v1.2 lists in its Appendix F and Part 11. Updated for v1.6 (
 | Sound clues keyboard | Confirmed (v1.3) | A two-octave in-game keyboard is fine and note lengths do not matter. Phone testing is still needed at build (OQ-25). |
 | Where N ends up in each ending | Deferred to Arc 3 planning | v1.2 drafts a closing position for each ending; see Arc 3 Planning. |
 | N’s hum | Confirmed (v1.4) | It is the chorus of the Listen Close tune, already in `Attachments/` (OQ-26). |
+
+## Shared state: how Botkisser already does it
+
+Read from Kousei-Uchu/Botkisser on 18 Dec 2026 (`utils/arcade/store.py`, `utils/arcade/winter.py`, `utils/arcade/web.py`, `cogs/arcade.py`). Arc 2 reuses this, so nothing new has to be chosen (OQ-11, D-01). Arc 2 gets its own key prefix, as Winter Signal uses `ws:`.
+
+| Piece | How it works today | What it fits in Arc 2 |
+| --- | --- | --- |
+| Store | Upstash Redis over HTTPS, reached by both the bot and the Vercel pages | The one shared memory for the whole arc |
+| Server-wide records | A whole record stored as JSON under an `arc:<name>` key | Chapter state and other things the whole server shares |
+| Per-player records | One key per Discord user, such as Winter Signal’s `ws:p:<user id>` | Memory slots, pinned pages, one offer per slot and one vote per player, counted by Discord User ID |
+| Timers | Keys that expire on their own | Waits and windows such as the 12 h, 24 h and 96 h gates |
+| Locking | A lock helper, so two players acting at once do not overwrite each other | Tallies: the vote, restoration offers and the lamp relay |
+| Web to bot | The web side pushes jobs onto a `queue` list and the bot picks them up and posts in Discord | Announcements, hint posts and share-code posts |
+
+Note: the game pages and the shared store do not need the bot to be running. Bot-run events (the two broadcasts, hint posts and the Botkisser poll) do.
 
 ## Risks
 
