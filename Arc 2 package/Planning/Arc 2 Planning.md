@@ -154,7 +154,8 @@ From the creator. The audio does not exist yet.
 
 - **Voice channel:** Botkisser stays in the voice channel playing looping radio static. At each airing it plays the broadcast over the top, through a radio filter, with the static still underneath.
 - **In the game:** the same broadcast plays at the radio on the top terrace (6.6).
-- **Schedule:** three airings a day at 05:00, 13:00 and 21:00 UTC (16:00, 00:00 and 08:00 Sydney time in January), decided in OQ-34. How the two versions rotate is OQ-35. Both archives within the hour stay.
+- **Schedule:** three airings a day at 05:00, 13:00 and 21:00 UTC (16:00, 00:00 and 08:00 Sydney time in January), decided in OQ-34. How many days it runs is OQ-35. Both archives within the hour stay.
+- **Versions:** the two versions (the banister line and the window line) alternate on every airing, and the alternation continues across days. One day reads 1, 2, 1 and the next 2, 1, 2, not one fixed version per time slot (decided 18 Dec 2026).
 - **Voice:** an optional text-to-speech voice can stand in until the real recording exists.
 
 Notes:
