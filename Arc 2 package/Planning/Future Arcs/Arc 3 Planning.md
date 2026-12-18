@@ -25,13 +25,13 @@ Scaffold plus a proposed direction (18 Dec 2026). Only the lines marked Decided 
 
 - **One spine in the present.** The Den opens the locked sixth drawer, which holds the rest of the maker's letter and Silas's own recordings. The prequel material (the first song, Sudalis before the strings, whose computer was left in the woods) is found there as recordings. It is not a separate prequel arc. This keeps Arc 3 smaller than Arc 2.
 - **Both Arc 2 endings reach the same drawer.** After Help Sudalis, the Den rebuilds the journal and checks it against archived copies on the Compare Shelf. After Fight, the layers have returned and N remembers Sudalis. The starting question differs, but the story is the same.
-- **Sudalis is heard, not absolved.** He says what he did aloud: the edited memories, Bell's sleep, the forged notes, what he took from N. His own account sits on the Compare Shelf in his hand, and he cannot tidy it. Nothing is erased, and peace means being listened to while the record stays true.
+- **Sudalis is heard, not absolved.** He says what he did aloud: the edited memories, Bell's sleep, the forged notes, what he took from N. His own account sits on the Compare Shelf in his hand, and he cannot tidy it. Nothing is erased, and peace means being listened to while the record stays true. Decided 18 Dec 2026 (OQ-32): afterwards he keeps a small, supervised role. He holds memories again, but only ones people choose to give him, and anything he stores cannot be edited without its owner seeing.
 - **The ending is N's choice about Silas, not a vote on good versus bad.** N decides with the Den's thoughts, as with Bell's pages. This is also where Nyvix gets a future and not only a past.
 - **Size (Proposed):** aim for well under Arc 2's five weeks, and reuse the hub.
 
 **Decided 18 Dec 2026 (OQ-31):** Silas's story ends with N letting him go, on N's own terms, after hearing him out. Something of him stays behind, such as the second hum from the music box in N's throat remaining as one note in N's music. The Den advises and N's decision is final; the server does not vote on it.
 
-**Not yet decided:** what Sudalis's peace looks like in practice, and the length and format (OQ-32 and OQ-33).
+**Not yet decided:** the length and format (OQ-33), and the wording of what Sudalis says in the scene where he is heard.
 
 ## What each Arc 2 ending hands to Arc 3
 
