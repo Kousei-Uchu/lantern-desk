@@ -9,7 +9,7 @@
 1. **Story and progression v4.0** — authoritative Arc 2 story: Sudalis, the Maker, memory rules, chapters 0–6, Bell, the two endings and the proposed outside-puzzle map. Do not edit this document casually; derivative records should follow it.
 2. **ARG synopsis and timeline** — historical record of Arc 1, its epilogue, the 2025–26 pause and The Hearthwild. Use this for what players were actually told.
 3. **Arc 2 Planning** — production decisions, hosting direction, success criteria, risks and remaining implementation work. It cannot overrule v4.0 on story.
-4. **Open Questions** — current decisions and unresolved work. See `Planning/Outside Puzzle Platform Map` for the uncommitted planning template.
+4. **Open Questions** — current decisions and unresolved work. The draft chapter-by-chapter map is `Planning/Outside Puzzle Platform Map`.
 5. **Characters, Plotline and Master Timeline** — derived reference sheets. Keep certainty labels and source notes.
 6. **Fonts and Music** — all five custom fonts, their typesheet/import sources and the current `Listen Close` MIDI draft.
 7. **The Back Door prototype** — a playable slice, not the finished companion environment.
