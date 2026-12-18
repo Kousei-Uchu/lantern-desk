@@ -711,7 +711,7 @@ async function assetURL(id) { if (urlCache.has(id)) return urlCache.get(id); con
 async function assetData(id) { if (dataCache.has(id)) return dataCache.get(id); const b = await assetBlob(id); if (!b) return ''; const d = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); }); dataCache.set(id, d); return d; }
 const assetByName = n => Object.values(V.assets).find(a => a.name.toLowerCase() === (n || '').toLowerCase());
 const isImg = a => a && /^image\//.test(a.type);
-async function deleteAsset(id) { delete V.assets[id]; urlCache.delete(id); dataCache.delete(id); memAssets.delete(id); await Store.del(id, 'assets'); for (const it of itemList()) it.attachments = (it.attachments || []).filter(x => x !== id); dirty(); }
+async function deleteAsset(id) { (V.gone = V.gone || []).push(id); delete V.assets[id]; urlCache.delete(id); dataCache.delete(id); memAssets.delete(id); await Store.del(id, 'assets'); for (const it of itemList()) it.attachments = (it.attachments || []).filter(x => x !== id); dirty(); }
 function fillImg(img, id) { assetURL(id).then(u => { if (u) img.src = u; }); return img; }
 async function uploadAssets(accept, multiple = true) { const fs = await pickFile(accept, multiple); const out = []; for (const f of fs) out.push(await addAsset(f)); if (out.length) toast(out.length + ' file' + (out.length > 1 ? 's' : '') + ' added'); return out; }
 function pickAsset(filter) {
@@ -1831,7 +1831,7 @@ async function gasBoot(saved) {
   V.items = {}; SEED.sheets = {}; seed(); V.settings.tabs = ['home']; V.settings.active = 'home';
 }
 const localAdd = addAsset, localBlob = assetBlob, localDelete = deleteItem;
-addAsset = async f => { const m = await localAdd(f); try { await call('putFile', m.id, m.type, (await assetData(m.id)).split(',')[1]); } catch (e) { toast('Not uploaded to GitHub: ' + e.message); } return m; };
+addAsset = async f => { const m = await localAdd(f); try { await call('putFile', m.id, m.type, (await assetData(m.id)).split(',')[1], m.name); } catch (e) { toast('Not uploaded to GitHub: ' + e.message); } return m; };
 assetBlob = async id => { let b = await localBlob(id); if (b) return b; const d = await call('getFile', id); if (!d) return; b = await (await fetch(d)).blob(); memAssets.set(id, b); return b; };
 deleteItem = id => { (V.gone = V.gone || []).push(id); localDelete(id); };
 function startSync() { sync(true); setInterval(sync, 4000); addEventListener('focus', () => sync(true)); }
