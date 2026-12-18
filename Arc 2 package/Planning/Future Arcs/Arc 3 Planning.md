@@ -29,7 +29,9 @@ Scaffold plus a proposed direction (18 Dec 2026). Only the lines marked Decided 
 - **The ending is N's choice about Silas, not a vote on good versus bad.** N decides with the Den's thoughts, as with Bell's pages. This is also where Nyvix gets a future and not only a past.
 - **Size (Proposed):** aim for well under Arc 2's five weeks, and reuse the hub.
 
-**Not yet decided:** how Silas's story ends, what Sudalis's peace looks like in practice, and the length and format (OQ-31 to OQ-33).
+**Decided 18 Dec 2026 (OQ-31):** Silas's story ends with N letting him go, on N's own terms, after hearing him out. Something of him stays behind, such as the second hum from the music box in N's throat remaining as one note in N's music. The Den advises and N's decision is final; the server does not vote on it.
+
+**Not yet decided:** what Sudalis's peace looks like in practice, and the length and format (OQ-32 and OQ-33).
 
 ## What each Arc 2 ending hands to Arc 3
 
