@@ -1,6 +1,6 @@
 # Arc 2 Build Plan
 
-Draft, 18 December 2026. This is a proposal for sequencing the build, not a decision. Dates come from the draft calendar in the Master Timeline, which is itself still marked Proposed, and are in UTC. Which feature belongs to which chapter is my reading of the chapter descriptions and the Companion Backlog, so check it against gameplay progression v1.6 before relying on it. The Back Door slice was read on 18 Dec 2026; what it covers is listed in the next section. Capacity is about 12 hours of building on a good day (creator, 18 Dec 2026); plan for fewer, since a good day is the ceiling.
+Draft, 18 December 2026. This is a proposal for sequencing the build, not a decision. Dates come from the draft calendar in the Master Timeline, which is itself still marked Proposed, and are in UTC. Which feature belongs to which chapter is my reading of the chapter descriptions and the Companion Backlog, so check it against gameplay progression v1.6 before relying on it. The Back Door slice was read on 18 Dec 2026; what it covers is listed in the next section. Capacity is about 12 hours of building on a good day before 24 Dec (creator, 18 Dec 2026); plan for fewer, since a good day is the ceiling. After 24 Dec it is somewhere between that and a much lighter load, with no fixed number (creator, 18 Dec 2026): the creator will also be running the game and watching the server.
 
 ## What the Back Door slice already covers
 
@@ -62,7 +62,7 @@ These day counts are my estimate. Chapter 0 is small, so I would expect it to be
 
 ## Work that can be handed to another agent
 
-The creator can hand build work to other Claude agents (18 Dec 2026), so hours are not the only limit. What limits the build then is review and testing, and the things that only the creator can supply.
+The creator can hand build work to other Claude agents (18 Dec 2026), so hours are not the only limit. What limits the build then is review and testing, and the things that only the creator can supply. Because the creator's hours after 24 Dec are lower and not fixed, plan to hand over every item in the first list below for chapters 3 to 6 by default, and keep the creator's own time for the second list and for running the game.
 
 - **Can be handed over:** the hub shell and gateway, porting the slice, saved state, memory slots, page checksums and share codes, the puzzle screens, the hint ladder UI, drafting the missing hint ladders, and the Botkisser airing scheduler and stop command.
 - **Still needs the creator:** anything run on the Pi (voice playback has to be tested there), the audio and songs, the watermarked images, accounts and posts (the Nyvix account, Ines's email, the DMs), the creative calls, and playtests with real players.
@@ -90,4 +90,4 @@ Do not cut the hub map, gateway, shared state, journal, memory slots, memory-fil
 
 ## To confirm
 
-- Whether about 12 hours on a good day also holds between chapters, or only before 24 Dec.
+- Nothing is waiting on the creator here. The hours after 24 Dec have no fixed number, so check the pace against the chapter dates after chapter 1 opens.
