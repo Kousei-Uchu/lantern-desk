@@ -11,7 +11,7 @@
 2. **Story and progression v4.0** — the Arc 2 story outline: Sudalis, the Maker, memory rules, chapters 0–6, Bell and the two endings. Carries a banner listing what the gameplay script changes. Derivative records follow v1.6 first, then v4.0.
 3. **ARG synopsis and timeline** — historical record of Arc 1, its epilogue, the 2025–26 pause and The Hearthwild. Use this for what players were actually told.
 4. **Arc 2 Planning** — production decisions, hosting direction, success criteria, risks and remaining implementation work. It cannot overrule v1.6 or v4.0 on story or sequence.
-5. **Open Questions** — current decisions and unresolved work. v1.6 itself is waiting on nothing; the open items are the platform map, shared-state details and the Arc 3 questions. The draft chapter-by-chapter map is `Planning/Outside Puzzle Platform Map`.
+5. **Open Questions** — current decisions and unresolved work. v1.6 itself is waiting on nothing; the open items are the shared-state details and the Arc 3 questions. The accepted chapter-by-chapter map is `Planning/Outside Puzzle Platform Map`.
 6. **Characters, Plotline and Master Timeline** — derived reference sheets. Keep certainty labels and source notes.
 7. **Fonts and Music** — all five custom fonts, their typesheet/import sources and the current `Listen Close` MIDI draft.
 8. **The Back Door prototype** — a playable slice, not the finished companion environment.
@@ -41,7 +41,7 @@ If a draft conflicts with v1.6, follow v1.6. If v1.6 is silent, follow v4.0. If 
 
 - Hosting: Vercel through Kousei-Uchu/Botkisser and its arcade system, following the general Winter Signal approach.
 - Progression: creator expects to be around fairly often, but routine progress should work with little direct intervention.
-- Outside puzzles: a chapter-by-chapter visual map is required before implementation. v1.6 gives draft placements for each chapter and confirms where the three memory files live (website, ARG email, Discord message), but the map itself is not yet accepted.
+- Outside puzzles: the chapter-by-chapter map (`Planning/Outside Puzzle Platform Map`) was accepted on 18 December 2026. It places each chapter and confirms where the three memory files live (website, ARG email, Discord message).
 - Run length: about 5 weeks at a typical pace (about 3 fast, about 6 slow), 4 to 6 hours of play per player, from 24 December 2026 13:00 UTC (v1.6 Part 2 and Appendix A, draft calendar).
 - The game is a Discord Activity, so the Discord User ID is available to the game and to Botkisser. Votes and restoration offers are counted once per User ID.
 - Music: more original songs are wanted. The current closing-song draft is accepted provisionally and may change if pacing needs it; retest the note-order puzzle after changes.

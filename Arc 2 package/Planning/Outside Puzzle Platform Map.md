@@ -1,6 +1,6 @@
 # Outside Puzzle Platform Map
 
-Draft for review, updated 18 Dec 2026 to follow gameplay progression v1.6, which takes precedence over story and progression v4.0. **Proposed, not decided** (OQ-10, D-17), except where a row or note says confirmed. Every other placement is a suggestion until you accept or change it.
+Accepted map, updated 18 Dec 2026 to follow gameplay progression v1.6, which takes precedence over story and progression v4.0. **Accepted by the creator on 18 Dec 2026** (OQ-10, D-17). Change a row only if a platform falls through.
 
 ## How to read it
 
@@ -60,7 +60,7 @@ None of these is on the main path, so skipping one never blocks a chapter. All f
 
 ## Decisions needed
 
-1. Accept or change each chapter’s platform above. v1.2 confirms the three memory-file locations and the two broadcast times; the rest is still a draft.
+1. ~~Accept or change each chapter’s platform above.~~ Accepted as drafted on 18 Dec 2026.
 2. The clues for the three hidden memory files are confirmed in v1.4 (OQ-22).
 3. The stall answers WICK, TIE and SALT THE WATER THEN SALT, and Ines’s nine-square picture, are settled in v1.3 (OQ-20).
 4. The Chapter 0 pointer is now designed as the ALLEY acrostic, and the blue tag line is THE ROOM REMEMBERS (both confirmed in v1.2). The glyph typesheet question is answered: there is no sheet, players build their own table.

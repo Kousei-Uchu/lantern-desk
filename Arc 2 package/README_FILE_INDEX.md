@@ -11,7 +11,7 @@
 | ARG synopsis and timeline | `Story/History/` | Historical record of Arc 1, epilogue, pause and The Hearthwild. |
 | Sudalis Tracker | `Story/References/` | Historical clue log plus current interpretations; does not replace v1.6 or v4.0. |
 | Arc 2 Planning | `Planning/` | Production decisions, risks, hosting, autonomy and build requirements. |
-| Open Questions | `Planning/` | Current decision register. OQ-10 requires a visual outside-puzzle map. |
+| Open Questions | `Planning/` | Current decision register. The outside-puzzle map (OQ-10) is accepted. |
 | Outside Puzzle Platform Map | `Planning/` | Working template only; v4 platform suggestions are not final assignments. |
 | Arc 3 Planning | `Planning/Future Arcs/` | Scaffold only; follows the two Arc 2 vote outcomes. |
 | Character sheets | `Characters/` | Derived profiles, with unresolved facts kept explicit. |
