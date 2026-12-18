@@ -8,7 +8,7 @@ Snapshot, success criteria, decisions and risks. Tick the checkboxes as criteria
 | Field | Value | Certainty | Source |
 | --- | --- | --- | --- |
 | Working title | Sudalis and The Back Door | Proposed | Design v3; this project |
-| Story source | Gameplay progression v1.3 (18 Dec 2026) is the current Arc 2 script and takes precedence over story and progression v4.0 (17 Dec 2026) where they differ. v4.0 stays the story-level outline where v1.3 is silent. Seven chapters (0 to 6). Items marked Draft or Awaiting OK in v1.3 are not settled. Not canon. | Proposed | Gameplay progression v1.3 (v1.2 archived); creator clarification, 18 Dec 2026 |
+| Story source | Gameplay progression v1.5 (18 Dec 2026) is the current Arc 2 script and takes precedence over story and progression v4.0 (17 Dec 2026) where they differ. v4.0 stays the story-level outline where v1.5 is silent. Seven chapters (0 to 6). Items marked Draft or Awaiting OK in v1.5 are not settled. Not canon. | Proposed | Gameplay progression v1.5 (earlier versions archived); creator clarification, 18 Dec 2026 |
 | Format | A companion environment that supports an ARG. Real puzzles live across the internet. Players bring findings back here. | Canon (your brief) | Chat, 16 Dec 2026 |
 | Core choice | Preservation/control vs autonomy: Help Sudalis or Fight. | Proposed | Story and progression v4.0 |
 | Underlying question | Can you trust what you remember? Changing the world can look like caring for it. | Proposed | Story and progression v4.0 |
@@ -74,7 +74,7 @@ Snapshot, success criteria, decisions and risks. Tick the checkboxes as criteria
 | D-08 | Available outside platforms | List available platforms | Game world, server website, YouTube, Discord, Botkisser Arcade, Nyvix account and server voice channels | TRUE | Platform availability is established; chapter-by-chapter assignments are not. OQ-10 requires a visual map before implementation. |
 | D-09 | The curse | N forgets N’s own purpose and identity; N forgets what Sudalis means | N forgets N’s own purpose and identity | TRUE | Arc 1 recovered N’s past but not who N is or who made them. Decided 17 Dec 2026. |
 | D-10 | Who Sudalis is | Jealous precursor; stranger; the maker’s earlier self | Jealous precursor, made to hold memories, originally Cantor One, who renamed himself after sudo | TRUE | Revenge on the maker, with kind deeds as an offset. Decided 17 Dec 2026. |
-| D-11 | The maker’s name | Open | Dr. Silas Cantor, a PhD scientist and electrical engineer fascinated by music and memory | TRUE | It is the final key at the bunker. Decided 17 Dec 2026. |
+| D-11 | The maker’s name | Open | Dr. Silas Cantor, a PhD scientist and electrical engineer fascinated by music and memory | TRUE | It is the final key at the bunker. Decided 17 Dec 2026. In v1.4 players assemble it from the lab ID card, Sudalis’s “Silas” and the Cantor One traces, not from an acrostic. |
 | D-12 | Memory slots and true or false | Fixed slots; no slots | 3 slots growing to 5. A memory is true with one environment trace plus one outside source | TRUE | Players are never told the rule or given a verdict. Decided 17 Dec 2026. |
 | D-13 | Bell’s deal | Open | Sudalis removed her childhood memory if she kept his pages without question | TRUE | She does not recall the deal. Decided 17 Dec 2026. |
 | D-14 | Bunker restoration | Open | Players restore N with three memories: N’s purpose, the maker and Sudalis | TRUE | A planted, tidy version of N’s purpose restores N wrongly. Decided 17 Dec 2026. Specified in v1.2 (9.6): a 24-hour restoration session; for each slot the version offered by the most players wins; one offer per player per slot, by Discord User ID. A wrong N shows a symptom (a planted purpose offers to tidy journals; a planted maker hums an entirely wrong tune; a planted Sudalis says he “knows best”) and players fix it by reopening the session and offering the true version. |
@@ -109,7 +109,7 @@ Snapshot, success criteria, decisions and risks. Tick the checkboxes as criteria
 
 ## Follow-up decisions — gameplay progression v1.2 (18 Dec 2026)
 
-Status of the items v1.2 lists in its Appendix F and Part 11. Updated for v1.3 (18 Dec 2026). Items marked Confirmed were answered by the creator.
+Status of the items v1.2 lists in its Appendix F and Part 11. Updated for v1.5 (18 Dec 2026). Items marked Confirmed were answered by the creator.
 
 | Topic | Status | Notes |
 | --- | --- | --- |
@@ -118,18 +118,20 @@ Status of the items v1.2 lists in its Appendix F and Part 11. Updated for v1.3 (
 | Pegs: 3 until chapter 5, then 5 | Confirmed | Same as v4.0. |
 | Tuning fork, five hooks and note order A C E E D C B A (chapter 2) | Confirmed | The `Music/` folder is being filled in. |
 | Stall answers WICK, TIE, SALT THE WATER THEN SALT | Confirmed (v1.3) | The creator left the choice to me. Ines’s folded picture is designed in 5.8 (OQ-20). |
-| Memory-file clues for the three hidden images | Drafted, awaiting OK (v1.3) | One clue per file is in 5.8a (OQ-22). |
+| Memory-file clues for the three hidden images | Confirmed (v1.4) | One clue per file is in 5.8a (OQ-22). |
 | Visor words RAEH, NOTP, DELG | Confirmed (v1.3) | OQ-21. |
 | Maker’s cipher ciphertext (114 letters, key LISTEN) | Revised | Regenerated in v1.2; the message names only Sudalis. |
 | Walking Map bearings and grid (chapter 5) | Confirmed | Archived set 127, 207 and 34 degrees cross at (60, 40); current page 121, 213 and 41. |
 | Bell keeps a false page if she chooses to; the Den’s thoughts | Confirmed | N’s glyph letter (3.0) and Bell’s four replies (8.4) stay as drafted. |
 | Restoration tally and a wrong N (chapter 6) | Confirmed | See D-14. |
-| Maker’s letter as an acrostic (SILAS CANTOR) | Open: revisit requested (v1.3) | The creator said yes to revisiting the lab ID replacement and has not yet said what they want instead (OQ-24). |
-| Maker reveal `N-024` and the second hum | Open (draft) | OQ-23. The creator asked what it meant; v1.3 Part 11 explains it. |
+| Lab ID card in place of the SILAS CANTOR acrostic | Confirmed (v1.5) | A card reading Dr. S. Cantor sits on the terminal-room desk; the name is assembled from five places (9.0, 9.5, OQ-24). |
+| Maker’s letter wording | Left as it is (v1.5) | Its first letters still spell SILAS CANTOR, as a quiet bonus (OQ-30). |
+| Ember’s two fill-in pages | Need replacing (v1.5) | The lyric audit says both lines are lyric-derived; waiting for the Arc 1 finale text (OQ-28). |
+| Maker reveal `N-024` and the second hum | Confirmed (v1.4) | OQ-23. |
 | Colour clue names and the three epilogue characters | Confirmed (v1.3) | Droplet and Routine; Dill, Fen and Ember stay (OQ-18, OQ-19). |
 | Sound clues keyboard | Open | OQ-25. |
 | Where N ends up in each ending | Deferred to Arc 3 planning | v1.2 drafts a closing position for each ending; see Arc 3 Planning. |
-| N’s hum MIDI | Open | The file attached on 18 Dec 2026 is the Listen Close draft already in `Attachments/`. N’s hum is not yet supplied (OQ-26). |
+| N’s hum | Confirmed (v1.4) | It is the chorus of the Listen Close tune, already in `Attachments/` (OQ-26). |
 
 ## Risks
 
@@ -145,5 +147,5 @@ Status of the items v1.2 lists in its Appendix F and Part 11. Updated for v1.3 (
 | Real members are named in the in-jokes. | Low | Medium | All five agreed (OQ-16). Keep every gag affectionate and ask again before adding one. |
 | Memory-file watermarks do not survive the Discord upload path or light compression, and the far gate stalls. | Medium | High | Test the watermark through Discord and light compression before build. The UUID is not in the file name or page text. After 72 hours with no progress Botkisser posts a hint to each file’s location, and the gate then needs two of the three puzzles. |
 | A real member is named in a gag or given a puzzle role without their yes. | Low | Medium | D-16 covers the pasta-stall gag, and Difty also agreed to his puzzle role and to `DIF-006` (reported 18 Dec 2026, OQ-27). Ask again before naming anyone else. |
-| The Ember epilogue page uses fill-in lines taken from Arc 1’s memory lines, which are lyric phrases. | Medium | Medium | Run the lyric audit before build (OQ-28). Replace the two lines with original wording if the audit fails. |
+| The Ember epilogue page uses fill-in lines taken from Arc 1’s memory lines, which are lyric phrases. | Medium | Medium | Audit done in v1.5: both lines need replacing (OQ-28). Choose replacements from the Arc 1 finale text. |
 | Fixed real-time waits make a quick server wait anyway, and a quiet one stalls. | Medium | Medium | Fixed waits are short (12 h, 24 h, 96 h) and every gate has a fallback. Thresholds scale with activity (lamp relay 3 to 10, pinned journals 2 to 5). |
