@@ -18,7 +18,8 @@
 | Character sheets | `Characters/` | Derived profiles, with unresolved facts kept explicit. |
 | Tables and ledgers | `Project Data/` | Plotline, timeline, gameplay, puzzle, memory, player and companion data. |
 | Fonts and typesheet | `Fonts/` | Five font designs, typesheet and original font import JSONs. |
-| Listen Close MIDI | `Music/` | Working original-song melody draft. Arrangement may change for pacing. |
+| Listen Close MIDI | `../Attachments/` | Working original-song melody draft. Arrangement may change for pacing. |
+| Music page tracks | `Audio/` | The five chapter 2 tracks and `make_music.py`, which renders them (track 4 from the MIDI). Re-run and retest the note-order puzzle if the melody changes. |
 | The Back Door slice | `Prototypes/The Back Door/` | Active playable prototype; not the final product. |
 
 ## Archive
