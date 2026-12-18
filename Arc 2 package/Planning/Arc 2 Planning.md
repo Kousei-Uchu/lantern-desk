@@ -85,7 +85,7 @@ Snapshot, success criteria, decisions and risks. Tick the checkboxes as criteria
 | D-19 | Chapter 2 far gate | Three stall tokens; three stall puzzles | Three stall puzzles plus the reopened shop | TRUE | Confirmed in v1.2 (5.8, 5.10). Mox, Ines and Difty each hold one piece of knowledge that comes back when someone presents their hidden memory file. Fallback: after 72 hours Botkisser posts the stall hint ladders and the gate needs two of the three. Answers confirmed in v1.3: WICK, TIE, SALT THE WATER THEN SALT, with Ines’s folded picture designed in 5.8 (OQ-20). |
 | D-20 | Memory files | Where the three hidden images live | Mox’s on the Den’s website, Ines’s attached to an ARG email, Difty’s attached to a Discord message | TRUE | Confirmed in v1.2 (5.8a). Each image carries a UUID in a DWT watermark that the game reads when a player uploads it in the Activity or attaches it to a bot command. Each needs a clue to find (OQ-22). YouTube is not used because it recompresses images. |
 | D-21 | Lamp relay | Random waits; lamps in a fixed order from a hidden line | Ten lamps with glyph letters, lit in the order given by the broadcast’s hidden line | TRUE | Revised in v1.2 (6.2). The relay completes when N lamps are lit, N scaling from 3 to 10 with recent activity and never shown. No daily limit and no waiting time. Fallback: hint 2 at 72 hours after the second airing, the lamp order at 96 hours. |
-| D-22 | Broadcast timing | Random second airing; fixed hours | Two fixed airings at 13:00 UTC and 01:00 UTC, both archived within the hour | TRUE | Confirmed in v1.2 (6.0). Nothing depends on being in the live channel. First airing on Sat 2 Jan 2027 13:00 UTC, second on Sun 3 Jan 01:00 UTC in the draft calendar. |
+| D-22 | Broadcast timing | Random second airing; fixed hours | Two fixed airings at 13:00 UTC and 01:00 UTC, both archived within the hour | TRUE | Confirmed in v1.2 (6.0). Nothing depends on being in the live channel. First airing on Sat 2 Jan 2027 13:00 UTC, second on Sun 3 Jan 01:00 UTC in the draft calendar. Revised 18 Dec 2026: the creator wants three airings a day instead of two, so that everyone hears it. Still fixed hours, not random. The times are open (OQ-34). |
 | D-23 | Chapter 4 body parts | Kind-act errands with a quality score; puzzles with no quality score | One small puzzle per part, no quality score, no errands | TRUE | Revised in v1.2 (7.3). Parts: Energy Cell (Brass, 12 h wait), Visor (Lissa, 24 h wait), Chest Plate (Hobb), Ear Fins (Cog, replacing the Left Arm) and Music Box (Bell, a gift). Fallback: after 48 hours any player can fill any remaining slot. The ending’s tone now follows the memories the Den kept (Appendix D), not part quality. Visor words RAEH, NOTP and DELG confirmed in v1.3 (OQ-21). |
 | D-24 | The vote | Several days; a fixed length | 96 hours, counted once per Discord User ID, changeable until close; a tie extends by 24 hours | TRUE | Confirmed in v1.2 (9.9). Votes can be cast in the terminal or in Botkisser’s Discord poll. |
 | D-25 | Window protections | None; light protection | No selecting text, no dragging or saving images, no right-click menu in the game window | TRUE | Confirmed in v1.2 (1.11). It only stops casual copying, so no puzzle relies on it alone. |
@@ -147,6 +147,20 @@ Read from Kousei-Uchu/Botkisser on 18 Dec 2026 (`utils/arcade/store.py`, `utils/
 | Web to bot | The web side pushes jobs onto a `queue` list and the bot picks them up and posts in Discord | Announcements, hint posts and share-code posts |
 
 Note: the game pages and the shared store do not need the bot to be running. Bot-run events (the two broadcasts, hint posts and the Botkisser poll) do. The bot runs on the Pi, which the creator confirmed on 18 Dec 2026 will stay on and online around the clock through January 2027.
+
+## The radio broadcast: production plan (18 Dec 2026)
+
+From the creator. The audio does not exist yet.
+
+- **Voice channel:** Botkisser stays in the voice channel playing looping radio static. At each airing it plays the broadcast over the top, through a radio filter, with the static still underneath.
+- **In the game:** the same broadcast plays at the radio on the top terrace (6.6).
+- **Schedule:** three airings a day, at fixed hours (OQ-34). Both archives within the hour stay.
+- **Voice:** an optional text-to-speech voice can stand in until the real recording exists.
+
+Notes:
+
+- Botkisser has no voice code yet (no voice library in its requirements, no voice client in its cogs). Playing audio in a voice channel is new work on the Pi, and so is the static loop.
+- Players decode the hidden line (SECOND BENCH GREEN LIGHT) from the archive file, not from the live channel, because Discord compresses live voice. Static under the pauses can hide the glyphs, so decide whether the archive is the clean broadcast or the filtered one, and check the spectrogram after the filter is applied.
 
 ## Risks
 

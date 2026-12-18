@@ -64,4 +64,4 @@ None of these is on the main path, so skipping one never blocks a chapter. All f
 2. The clues for the three hidden memory files are confirmed in v1.4 (OQ-22).
 3. The stall answers WICK, TIE and SALT THE WATER THEN SALT, and Ines’s nine-square picture, are settled in v1.3 (OQ-20).
 4. The Chapter 0 pointer is now designed as the ALLEY acrostic, and the blue tag line is THE ROOM REMEMBERS (both confirmed in v1.2). The glyph typesheet question is answered: there is no sheet, players build their own table.
-5. Who records the night broadcast? The two times are 13:00 UTC and 01:00 UTC (confirmed in v1.2); the audio itself still has to be made.
+5. The broadcast audio does not exist yet (18 Dec 2026). A text-to-speech voice can stand in until the real recording is ready. The creator wants three airings a day instead of two, so the times are open (OQ-34); see The radio broadcast in Arc 2 Planning.
