@@ -129,7 +129,7 @@ Status of the items v1.2 lists in its Appendix F and Part 11. Updated for v1.6 (
 | Ember’s two fill-in pages | Kept as they are (v1.6) | The lyric audit found both lines lyric-derived; the creator confirmed they come from N’s Arc 1 monologue and chose to keep them (OQ-28). |
 | Maker reveal `N-024` and the second hum | Confirmed (v1.4) | OQ-23. |
 | Colour clue names and the three epilogue characters | Confirmed (v1.3) | Droplet and Routine; Dill, Fen and Ember stay (OQ-18, OQ-19). |
-| Sound clues keyboard | Open | OQ-25. |
+| Sound clues keyboard | Confirmed (v1.3) | A two-octave in-game keyboard is fine and note lengths do not matter. Phone testing is still needed at build (OQ-25). |
 | Where N ends up in each ending | Deferred to Arc 3 planning | v1.2 drafts a closing position for each ending; see Arc 3 Planning. |
 | N’s hum | Confirmed (v1.4) | It is the chorus of the Listen Close tune, already in `Attachments/` (OQ-26). |
 

@@ -2,16 +2,16 @@
 
 **Updated:** 18 December 2026  
 **Arc 2 sequence and puzzle authority:** `Musical Memories Arc 2: gameplay progression v1.6` (18 December 2026). It is newer than v4.0 and takes precedence where the two differ. Earlier versions are kept in `Archive/Design history/`; section numbers are unchanged.  
-**Arc 2 story outline:** `Musical Memories Arc 2: story and progression v4.0` (17 December 2026), still the story-level reference for everything v1.2 does not change.  
+**Arc 2 story outline:** `Musical Memories Arc 2: story and progression v4.0` (17 December 2026), still the story-level reference for everything v1.6 does not change.  
 **Status:** Working outline, not player-facing canon. Contains spoilers.
 
 ## Start here
 
-1. **Gameplay progression v1.2** — the playable script: every room, character, puzzle, line of dialogue, time budget, calendar template and the status of every decision (Appendix F). It is the newest Arc 2 document and wins over v4.0 where they differ. Do not edit it casually; the creator sends answers to its open questions (Part 11) and the next version is 1.3.
-2. **Story and progression v4.0** — the Arc 2 story outline: Sudalis, the Maker, memory rules, chapters 0–6, Bell and the two endings. Carries a banner listing what v1.2 changes. Derivative records follow v1.2 first, then v4.0.
+1. **Gameplay progression v1.6** — the playable script: every room, character, puzzle, line of dialogue, time budget, calendar template and the status of every decision (Appendix F). It is the newest Arc 2 document and wins over v4.0 where they differ. Do not edit it casually; it currently has no open questions (Part 11), and the creator's next answers would produce version 1.7.
+2. **Story and progression v4.0** — the Arc 2 story outline: Sudalis, the Maker, memory rules, chapters 0–6, Bell and the two endings. Carries a banner listing what the gameplay script changes. Derivative records follow v1.6 first, then v4.0.
 3. **ARG synopsis and timeline** — historical record of Arc 1, its epilogue, the 2025–26 pause and The Hearthwild. Use this for what players were actually told.
-4. **Arc 2 Planning** — production decisions, hosting direction, success criteria, risks and remaining implementation work. It cannot overrule v1.2 or v4.0 on story or sequence.
-5. **Open Questions** — current decisions and unresolved work, including the questions v1.2 is waiting on. The draft chapter-by-chapter map is `Planning/Outside Puzzle Platform Map`.
+4. **Arc 2 Planning** — production decisions, hosting direction, success criteria, risks and remaining implementation work. It cannot overrule v1.6 or v4.0 on story or sequence.
+5. **Open Questions** — current decisions and unresolved work. v1.6 itself is waiting on nothing; the open items are the platform map, shared-state details and the Arc 3 questions. The draft chapter-by-chapter map is `Planning/Outside Puzzle Platform Map`.
 6. **Characters, Plotline and Master Timeline** — derived reference sheets. Keep certainty labels and source notes.
 7. **Fonts and Music** — all five custom fonts, their typesheet/import sources and the current `Listen Close` MIDI draft.
 8. **The Back Door prototype** — a playable slice, not the finished companion environment.
@@ -41,7 +41,7 @@ If a draft conflicts with v1.6, follow v1.6. If v1.6 is silent, follow v4.0. If 
 
 - Hosting: Vercel through Kousei-Uchu/Botkisser and its arcade system, following the general Winter Signal approach.
 - Progression: creator expects to be around fairly often, but routine progress should work with little direct intervention.
-- Outside puzzles: a chapter-by-chapter visual map is required before implementation. v1.2 gives draft placements for each chapter and confirms where the three memory files live (website, ARG email, Discord message), but the map itself is not yet accepted.
+- Outside puzzles: a chapter-by-chapter visual map is required before implementation. v1.6 gives draft placements for each chapter and confirms where the three memory files live (website, ARG email, Discord message), but the map itself is not yet accepted.
 - Run length: about 5 weeks at a typical pace (about 3 fast, about 6 slow), 4 to 6 hours of play per player, from 24 December 2026 13:00 UTC (v1.6 Part 2 and Appendix A, draft calendar).
 - The game is a Discord Activity, so the Discord User ID is available to the game and to Botkisser. Votes and restoration offers are counted once per User ID.
 - Music: more original songs are wanted. The current closing-song draft is accepted provisionally and may change if pacing needs it; retest the note-order puzzle after changes.
