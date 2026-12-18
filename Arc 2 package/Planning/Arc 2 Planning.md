@@ -146,7 +146,7 @@ Read from Kousei-Uchu/Botkisser on 18 Dec 2026 (`utils/arcade/store.py`, `utils/
 | Locking | A lock helper, so two players acting at once do not overwrite each other | Tallies: the vote, restoration offers and the lamp relay |
 | Web to bot | The web side pushes jobs onto a `queue` list and the bot picks them up and posts in Discord | Announcements, hint posts and share-code posts |
 
-Note: the game pages and the shared store do not need the bot to be running. Bot-run events (the two broadcasts, hint posts and the Botkisser poll) do.
+Note: the game pages and the shared store do not need the bot to be running. Bot-run events (the two broadcasts, hint posts and the Botkisser poll) do. The bot runs on the Pi, which the creator confirmed on 18 Dec 2026 will stay on and online around the clock through January 2027.
 
 ## Risks
 
@@ -164,3 +164,4 @@ Note: the game pages and the shared store do not need the bot to be running. Bot
 | A real member is named in a gag or given a puzzle role without their yes. | Low | Medium | D-16 covers the pasta-stall gag, and Difty also agreed to his puzzle role and to `DIF-006` (reported 18 Dec 2026, OQ-27). Ask again before naming anyone else. |
 | The Ember epilogue page uses fill-in lines taken from Arc 1’s memory lines, which are lyric phrases. | Medium | Low | Audit done. The creator confirmed on 18 Dec 2026 that the lines come from N’s Arc 1 monologue and stay as they are (OQ-28). |
 | Fixed real-time waits make a quick server wait anyway, and a quiet one stalls. | Medium | Medium | Fixed waits are short (12 h, 24 h, 96 h) and every gate has a fallback. Thresholds scale with activity (lamp relay 3 to 10, pinned journals 2 to 5). |
+| The bot host (the Pi) is offline during a timed event: a broadcast, a hint post or the vote poll. | Low | High | The creator confirmed the Pi will be on around the clock through January 2027. Every timed event still has an archive and a fallback (D-22, fallback poster), and the game pages and shared store keep working without the bot. |
