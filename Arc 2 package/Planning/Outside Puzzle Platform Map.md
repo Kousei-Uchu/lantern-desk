@@ -1,6 +1,6 @@
 # Outside Puzzle Platform Map
 
-Draft for review, updated 18 Dec 2026 to follow gameplay progression v1.2, which takes precedence over story and progression v4.0. **Proposed, not decided** (OQ-10, D-17), except where a row or note says confirmed. Every other placement is a suggestion until you accept or change it.
+Draft for review, updated 18 Dec 2026 to follow gameplay progression v1.3, which takes precedence over story and progression v4.0. **Proposed, not decided** (OQ-10, D-17), except where a row or note says confirmed. Every other placement is a suggestion until you accept or change it.
 
 ## How to read it
 
@@ -22,7 +22,7 @@ Rules every row must meet:
 | 0 | Arrival | Nyvix Discord account: a post in a channel and a DM to anyone who held a memory in Arc 1 | Pinned message in `heart` | N’s letter, with an attached image of N’s glyph writing (about 143 glyphs, no key) | The Winter Signal finale on 24 Dec 13:00 UTC, then the letter arrives | ALLEY (first letter of each paragraph); the glyph page is the first sample for the player-built table | Codeword gateway opens the alley door | First journal page is shared in `heart`; the Landing and the Ballroom are next |
 | 1 | The Ballroom | A Discord channel, mirrored on the server website | The server website | Photo of a blue luggage tag with one line in Neon Undergrowth | Bell mentions a tag that “doesn’t belong”; the photo is posted when the chapter opens | THE ROOM REMEMBERS, decoded with the table players built themselves (no sheet) | Bell is asked about the tag and answers a phrase; she takes a page | Two players’ contributions within 24 hours open the Market |
 | 2 | Lamplit Market | YouTube channel (a playlist of five original tracks) | Same page mirrored on the website | A music page: track titles spell TUNER, and the track descriptions carry the stallholders’ knowledge. Track 4, Echo at Closing Time, is the closing tune without words | A stall notice mentions a shop that “plays on the channel” | TUNER; the refrain note order A C E E D C B A | Sorrel accepts the codeword; the shop reopens | Three stall puzzles open the far gate. The tag line and the refrain’s first half (“Listen close”) meet, which points at the key to chapter 4 |
-| 2b | Lamplit Market, memory files | Mox’s: the Den’s website. Ines’s: an ARG email attachment. Difty’s: a Discord message attachment | Botkisser posts a hint to each location after 72 hours | Three hidden images, each with a watermarked UUID that the game reads on upload | A clue for each one (not yet written, OQ-22) | The image itself, uploaded in the Activity or attached to a bot command | The stallholder gets their knowledge back; the stall puzzle can be solved | Three solved puzzles plus the reopened shop open the far gate. YouTube is not used because it recompresses images |
+| 2b | Lamplit Market, memory files | Mox’s: the Den’s website. Ines’s: an ARG email attachment. Difty’s: a Discord message attachment | Botkisser posts a hint to each location after 72 hours | Three hidden images, each with a watermarked UUID that the game reads on upload | A clue for each one, drafted in v1.3 and awaiting OK (OQ-22): a picture on the website’s copy of the music page, an email reply to the subject line “Folded in threes”, and a Botkisser post with an (edited) mark | The image itself, uploaded in the Activity or attached to a bot command | The stallholder gets their knowledge back; the stall puzzle can be solved | Three solved puzzles plus the reopened shop open the far gate. YouTube is not used because it recompresses images |
 | 3 | Rain Terraces | A server voice channel, at 13:00 UTC and 01:00 UTC (two airings, played by Botkisser) | Archive on the website and YouTube within the hour | A radio broadcast with a hidden line in its spectrogram | Sorrel’s closing line at the far gate and a Botkisser announcement with a reaction role | SECOND BENCH GREEN LIGHT, read from the spectrogram with the player-built glyph table | The lamp relay (the letters set the lighting order) and the radio terminal on the top terrace | The terminal prints a pointer toward the Workshop Quarter |
 | 4 | Workshop Quarter | Botkisser Arcade | The server website | The maker’s last message as ciphertext: 114 letters grouped in fives, headed “For whoever finds the second bench.” | The radio pointer names the second bench and the arcade | LISTEN, the first word of the refrain, with a Vigenère cipher | The maker’s cabinet: the first word, SUDALIS, unlocks the last drawer | The message names only Sudalis and points to the Archive |
 | 5 | Hollow Archive | The server website | Both versions also shown inside the Archive | “The Walking Map”: an archived copy and the current page | The decrypted message and the Archive point to a page that “has two copies” | Three compass bearings per copy. The archived copy’s lines cross at one point | The Map Room: pinned journals agree on three places | The crossing is the bunker; the map’s cross glows and becomes a door icon, and the sky thickens to fog |
@@ -49,7 +49,7 @@ Each hop moves to a different platform. The Nyvix account bookends the arc: it o
 
 ## Easter egg and in-joke placement (optional layer)
 
-None of these is on the main path, so skipping one never blocks a chapter. All five named members agreed to their in-jokes (OQ-16). Ask again before naming anyone else. Difty’s puzzle role and `DIF-006` need a fresh yes (OQ-27).
+None of these is on the main path, so skipping one never blocks a chapter. All five named members agreed to their in-jokes (OQ-16). Ask again before naming anyone else. Difty agreed to his puzzle role and to `DIF-006` (reported 18 Dec 2026, OQ-27).
 
 | Where | Egg |
 | --- | --- |
@@ -61,7 +61,7 @@ None of these is on the main path, so skipping one never blocks a chapter. All f
 ## Decisions needed
 
 1. Accept or change each chapter’s platform above. v1.2 confirms the three memory-file locations and the two broadcast times; the rest is still a draft.
-2. Write a clue for each of the three hidden memory files (OQ-22).
-3. The stall answers WICK, TIE and SALT THE WATER THEN SALT, and Ines’s nine-square picture, are drafts (OQ-20).
+2. Accept or change the clue drafted for each of the three hidden memory files (OQ-22).
+3. The stall answers WICK, TIE and SALT THE WATER THEN SALT, and Ines’s nine-square picture, are settled in v1.3 (OQ-20).
 4. The Chapter 0 pointer is now designed as the ALLEY acrostic, and the blue tag line is THE ROOM REMEMBERS (both confirmed in v1.2). The glyph typesheet question is answered: there is no sheet, players build their own table.
 5. Who records the night broadcast? The two times are 13:00 UTC and 01:00 UTC (confirmed in v1.2); the audio itself still has to be made.

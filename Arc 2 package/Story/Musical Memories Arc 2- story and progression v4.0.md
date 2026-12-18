@@ -2,7 +2,7 @@
 
 Working outline, version 4.0, 17 December 2026. Not canon. Contains spoilers.
 
-> **Update, 18 December 2026:** the gameplay progression v1.2 (`Story/Musical Memories Arc 2- gameplay progression v1.2.md`) is newer than this outline and takes precedence where the two differ. The text below is kept unchanged as the story-level outline. What v1.2 changes:
+> **Update, 18 December 2026:** the gameplay progression v1.3 (`Story/Musical Memories Arc 2- gameplay progression v1.3.md`) is newer than this outline and takes precedence where the two differ. The text below is kept unchanged as the story-level outline. What it changes (set out in v1.2 and unchanged in v1.3):
 >
 > - **Chapter 2 far gate:** three stall *puzzles* (Mox, Ines, Difty) plus the reopened shop, not three stall tokens. Each stallholder's puzzle needs their own knowledge, which comes back when someone presents their hidden memory file.
 > - **Chapter 3 lamp relay:** each lamp has a glyph letter and the lamps light in the order given by the broadcast's hidden line. No daily limit. The number needed still scales from 3 to 10.

@@ -1,7 +1,7 @@
 # Musical Memories — project index
 
 **Updated:** 18 December 2026  
-**Arc 2 sequence and puzzle authority:** `Musical Memories Arc 2: gameplay progression v1.2` (18 December 2026). It is newer than v4.0 and takes precedence where the two differ.  
+**Arc 2 sequence and puzzle authority:** `Musical Memories Arc 2: gameplay progression v1.3` (18 December 2026). It is newer than v4.0 and takes precedence where the two differ. v1.2 is kept in `Archive/Design history/`; section numbers are unchanged.  
 **Arc 2 story outline:** `Musical Memories Arc 2: story and progression v4.0` (17 December 2026), still the story-level reference for everything v1.2 does not change.  
 **Status:** Working outline, not player-facing canon. Contains spoilers.
 
@@ -19,11 +19,11 @@
 ## Authority and certainty
 
 - **Historical canon:** events and story already published or played, supported by the synopsis/archive.
-- **v1.2 script and v4 story proposal:** the current intended Arc 2. v1.2 is newer and wins where the two differ; v4.0 stands where v1.2 is silent. Neither is canon in play yet. Items in v1.2 marked **[Draft]** or **[Awaiting OK]** are not settled.
+- **v1.3 script and v4 story proposal:** the current intended Arc 2. v1.3 is newer and wins where the two differ; v4.0 stands where v1.3 is silent. Neither is canon in play yet. Items in v1.3 marked **[Draft]** or **[Awaiting OK]** are not settled.
 - **Open:** deliberately undecided. Do not silently fill gaps.
 - **Parked / dropped / retired:** preserved as history, not part of the Arc 2 spine.
 
-If a draft conflicts with v1.2, follow v1.2. If v1.2 is silent, follow v4.0. If either conflicts with the historical synopsis about what players were told, preserve the historical record and flag the player-facing reconciliation rather than rewriting history.
+If a draft conflicts with v1.3, follow v1.3. If v1.3 is silent, follow v4.0. If either conflicts with the historical synopsis about what players were told, preserve the historical record and flag the player-facing reconciliation rather than rewriting history.
 
 ## Current Arc 2 spine
 
@@ -42,7 +42,7 @@ If a draft conflicts with v1.2, follow v1.2. If v1.2 is silent, follow v4.0. If 
 - Hosting: Vercel through Kousei-Uchu/Botkisser and its arcade system, following the general Winter Signal approach.
 - Progression: creator expects to be around fairly often, but routine progress should work with little direct intervention.
 - Outside puzzles: a chapter-by-chapter visual map is required before implementation. v1.2 gives draft placements for each chapter and confirms where the three memory files live (website, ARG email, Discord message), but the map itself is not yet accepted.
-- Run length: about 5 weeks at a typical pace (about 3 fast, about 6 slow), 4 to 6 hours of play per player, from 24 December 2026 13:00 UTC (v1.2 Part 2 and Appendix A, draft calendar).
+- Run length: about 5 weeks at a typical pace (about 3 fast, about 6 slow), 4 to 6 hours of play per player, from 24 December 2026 13:00 UTC (v1.3 Part 2 and Appendix A, draft calendar).
 - The game is a Discord Activity, so the Discord User ID is available to the game and to Botkisser. Votes and restoration offers are counted once per User ID.
 - Music: more original songs are wanted. The current closing-song draft is accepted provisionally and may change if pacing needs it; retest the note-order puzzle after changes.
 - OQ-05: N knows the forgetting happened, but is uneasy and unsure whether it is still happening.
@@ -55,4 +55,4 @@ Older design v2/v3, the 50-theme brainstorm, superseded planning, the earlier Op
 
 ## Care and privacy
 
-Keep difficult material non-graphic and at the level established in Arc 1. Bell chooses whether to receive her memory back; players do not choose for her. Forgiveness never requires returning to someone who caused harm. Ask again before adding new real-member in-jokes or naming anyone else. v1.2 makes Difty a puzzle-giving stallholder and adds one affectionate gag line (`DIF-006`); both need the member’s yes (OQ-27). Check that no puzzle answer or clue reproduces copyrighted lyrics (OQ-28). Keep player handles and private staff material out of public exports.
+Keep difficult material non-graphic and at the level established in Arc 1. Bell chooses whether to receive her memory back; players do not choose for her. Forgiveness never requires returning to someone who caused harm. Ask again before adding new real-member in-jokes or naming anyone else. Difty agreed (reported 18 December 2026) to his puzzle role and to one affectionate gag line (`DIF-006`) (OQ-27). Check that no puzzle answer or clue reproduces copyrighted lyrics (OQ-28). Keep player handles and private staff material out of public exports.
