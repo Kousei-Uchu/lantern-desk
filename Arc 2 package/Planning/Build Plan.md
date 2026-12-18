@@ -91,4 +91,3 @@ Do not cut the hub map, gateway, shared state, journal, memory slots, memory-fil
 ## To confirm
 
 - Whether about 12 hours on a good day also holds between chapters, or only before 24 Dec.
-- Whether the five duplicated rows in the Companion Backlog (Memory slots, Soul Flame and cellar, Lamp relay, Bell's music box, Bunker terminal) should be removed.
