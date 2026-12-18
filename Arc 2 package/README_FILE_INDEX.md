@@ -12,7 +12,8 @@
 | Sudalis Tracker | `Story/References/` | Historical clue log plus current interpretations; does not replace v1.6 or v4.0. |
 | Arc 2 Planning | `Planning/` | Production decisions, risks, hosting, autonomy and build requirements. |
 | Open Questions | `Planning/` | Current decision register. The outside-puzzle map (OQ-10) is accepted. |
-| Outside Puzzle Platform Map | `Planning/` | Working template only; v4 platform suggestions are not final assignments. |
+| Outside Puzzle Platform Map | `Planning/` | The accepted chapter-by-chapter map (18 Dec 2026). |
+| Build Plan | `Planning/` | Draft sequencing of the build against the chapter calendar, with a cut line. A proposal, not a decision. |
 | Arc 3 Planning | `Planning/Future Arcs/` | Scaffold only; follows the two Arc 2 vote outcomes. |
 | Character sheets | `Characters/` | Derived profiles, with unresolved facts kept explicit. |
 | Tables and ledgers | `Project Data/` | Plotline, timeline, gameplay, puzzle, memory, player and companion data. |
