@@ -11,6 +11,18 @@ Draft, 18 December 2026. This is a proposal for sequencing the build, not a deci
 
 So chapter 1 is a porting job, not a build from scratch. The new work is wrapping the slice in the hub and making its state persist.
 
+## Where the hub lives
+
+Decided 18 Dec 2026: the Arc 2 hub lives in the Botkisser repo (Kousei-Uchu/Botkisser), as another game beside Winter Signal.
+
+From reading Botkisser's source on 18 Dec 2026:
+
+- `utils/arcade/web.py` already handles Discord login (the token exchange, the signed-in user and a server-membership check), so each player has a Discord User ID from the start.
+- The same file routes each game's calls separately (`/api/winter/*`, `/api/debrief*`), so Arc 2 can have its own `/api/arc2/*` routes in the same service.
+- `utils/arcade/deploy.py` publishes the site to Vercel with the Discord and Upstash keys already set, and the Pi bot shares the same store.
+
+What this means: Arc 2 code is written and tested in the Botkisser repo. The lantern-desk repo keeps the design, planning and the Back Door slice, which is copied into Botkisser for chapter 1. Updates to Botkisser are delivered as the same kind of patch script, with its own repo check.
+
 ## What has to be ready when each chapter opens
 
 | Opens (UTC) | Chapter | Must be ready | Biggest risk |
@@ -29,7 +41,7 @@ So chapter 1 is a porting job, not a build from scratch. The new work is wrappin
 Work in this order, because each step is a dependency of the next.
 
 1. **Hub map and codeword gateway** (backlog sizes M and S). Everything else hangs on these. Needed for chapter 0.
-2. **Shared state for Arc 2** on Botkisser's Upstash Redis store, with its own key prefix. Needed before slots, tallies, the vote and the chapter 2 flag.
+2. **Shared state for Arc 2** on Botkisser's Upstash Redis store, with its own key prefix, and the `/api/arc2/*` routes in Botkisser's web server. Needed before slots, tallies, the vote and the chapter 2 flag.
 3. **Port the slice into the hub, then add persistence, memory slots, page checksums and share codes.** The journal, Bell and the overnight edit exist in the slice. Needed for chapter 1. Decided 18 Dec 2026: the hub wraps the slice as one page for chapter 1, and it is split into separate rooms once the hub exists.
 4. **Soul Flame.** The scripted overnight edit already exists in the slice and satisfies chapter 1. The general drift engine (size L, not started) can wait or be cut.
 5. **Memory-file reader, then the stall puzzles.** Test the reader through Discord compression as early as possible, because it is a medium-likelihood, high-impact risk.
@@ -79,5 +91,5 @@ Do not cut the hub map, gateway, shared state, journal, memory slots, memory-fil
 ## To confirm
 
 - Whether about 12 hours on a good day also holds between chapters, or only before 24 Dec.
-- The minimum number of original tracks chapter 2 needs.
+- How finished the five chapter 2 tracks have to be. The puzzle itself needs five playlist entries whose titles spell TUNER (Tuning the Dark, Under the Awning, Night Market Hum, Echo at Closing Time, Rain on Empty Stalls) and their descriptions. The only audio the puzzle depends on is track 4, Echo at Closing Time, the closing tune without words (note order A C E E D C B A). The other four are required as entries on the playlist, but the plan does not say how finished their music must be.
 - Whether the five duplicated rows in the Companion Backlog (Memory slots, Soul Flame and cellar, Lamp relay, Bell's music box, Bunker terminal) should be removed.
