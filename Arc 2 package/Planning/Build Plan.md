@@ -48,7 +48,7 @@ Work in this order, because each step is a dependency of the next.
 6. **Botkisser voice, static loop, airing scheduler, stop command, chapter 2 flag.** Start before chapter 2 opens, since it is the largest unknown and cannot be tested without the Pi.
 7. **Bell's music box, restoration session and tally, body-part puzzles, cipher bench.**
 8. **Lamp relay, bunker terminal, the vote, Fight epilogue layers.**
-9. **Hint ladder UI, hint ladders and the fallback poster.** Hint ladders are blank for PC-10, PC-11, PC-12 and PC-14. Do these in parallel from chapter 1 on, not at the end.
+9. **Hint ladder UI, hint ladders and the fallback poster.** Hint ladders for PC-10, PC-11, PC-12 and PC-14 were drafted on 18 Dec 2026 and are untested. Build the hint ladder UI in parallel from chapter 1 on, not at the end, and check each ladder in playtesting.
 
 ## Suggested days until chapter 0 (a proposal, not measured)
 
