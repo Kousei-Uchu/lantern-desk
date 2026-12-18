@@ -1,6 +1,6 @@
 # Outside Puzzle Platform Map
 
-Draft for review, 18 Dec 2026. **Proposed, not decided** (OQ-10, D-17). It follows story and progression v4.0 and cannot overrule it on story. Every placement below is a suggestion until you accept or change it.
+Draft for review, updated 18 Dec 2026 to follow gameplay progression v1.2, which takes precedence over story and progression v4.0. **Proposed, not decided** (OQ-10, D-17), except where a row or note says confirmed. Every other placement is a suggestion until you accept or change it.
 
 ## How to read it
 
@@ -10,55 +10,58 @@ Rules every row must meet:
 
 - The outside puzzle can be solved without opening the environment.
 - Nothing needs one named player, or you, to be online. Timed events run from Botkisser and leave an archive.
-- A wrong guess never breaks anything.
+- A wrong guess never breaks anything. A wrong codeword at a gateway prints only `X`.
 - No platform gives two keys in a row, so the hunt moves between places.
 - The game never says whether a memory or a solution is right. Keys only open doors.
+- Glyph writing is always an image, never typed text, and the page source holds no plaintext.
 
 ## The map
 
-| Ch | Chapter | Platform (suggested) | Fallback platform | Outside puzzle | Pointer: how players find it | Key | Lock: where it is spent | Return path: what sends players back out |
+| Ch | Chapter | Platform (v1.2) | Fallback platform | Outside puzzle | Pointer: how players find it | Key | Lock: where it is spent | Return path: what sends players back out |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Arrival | Nyvix Discord account, with a post in the server | Pinned message in `heart` | N’s letter with one hidden pointer | The Winter Signal finale on 24 Dec 13:00 UTC, then the letter arrives | A pointer to the Arrival room (design needed) | Codeword gateway opens the alley | First journal page is shared in `heart`; Bell’s ballroom is the next place |
-| 1 | The Ballroom | A Discord channel | The server website | Photo of a blue tag with one line in the glyph font | Bell mentions a tag that “doesn’t belong”; the photo is posted in a channel | One line decoded with the Neon Undergrowth typesheet | Bell answers it as a phrase | Two players’ contributions within 24 hours open the Market; Bell’s page points to the YouTube channel |
-| 2 | Lamplit Market | YouTube channel | Same page mirrored on the website | A music page with five tracks | A stall notice mentions a shop that “plays on the channel” | TUNER (first letters of the five track titles) | A stall character accepts the codeword; the shop reopens | The closing song plays; a notice names a night broadcast |
-| 3 | Rain Terraces | A server voice channel, in real time | Archive on the website or YouTube | A radio broadcast with a hidden line in its spectrogram | The stall notice gives the broadcast time; a reaction role pings the Den | SECOND BENCH GREEN LIGHT (glyph decode) | The radio terminal | A pointer towards the Workshop Quarter and the maker’s ciphertext |
-| 4 | Workshop Quarter | Botkisser Arcade | The server website | The maker’s last message as ciphertext | The radio pointer names the second bench and the arcade | LISTEN, from the refrain of the maker’s song | The maker’s bench | The message names Sudalis; it points to the Archive and its website pages |
-| 5 | Hollow Archive | The server website | Both versions also shown inside the Archive | Two versions of one web page | The decrypted message and the Archive point to a page that “has two copies” | Coordinates from the differences | The Archive; pinned journals agree on three places | Lines cross at the bunker; the maker’s letter arrives on the Nyvix account |
-| 6 | Static Fog and the Bunker | Nyvix account and the game world | Same letter pinned on the website | The maker’s letter | The bunker is found; N’s account posts the letter | Dr. Silas Cantor | The bunker terminal | The vote opens for several days; Arc 3 thread stays open |
+| 0 | Arrival | Nyvix Discord account: a post in a channel and a DM to anyone who held a memory in Arc 1 | Pinned message in `heart` | N’s letter, with an attached image of N’s glyph writing (about 143 glyphs, no key) | The Winter Signal finale on 24 Dec 13:00 UTC, then the letter arrives | ALLEY (first letter of each paragraph); the glyph page is the first sample for the player-built table | Codeword gateway opens the alley door | First journal page is shared in `heart`; the Landing and the Ballroom are next |
+| 1 | The Ballroom | A Discord channel, mirrored on the server website | The server website | Photo of a blue luggage tag with one line in Neon Undergrowth | Bell mentions a tag that “doesn’t belong”; the photo is posted when the chapter opens | THE ROOM REMEMBERS, decoded with the table players built themselves (no sheet) | Bell is asked about the tag and answers a phrase; she takes a page | Two players’ contributions within 24 hours open the Market |
+| 2 | Lamplit Market | YouTube channel (a playlist of five original tracks) | Same page mirrored on the website | A music page: track titles spell TUNER, and the track descriptions carry the stallholders’ knowledge. Track 4, Echo at Closing Time, is the closing tune without words | A stall notice mentions a shop that “plays on the channel” | TUNER; the refrain note order A C E E D C B A | Sorrel accepts the codeword; the shop reopens | Three stall puzzles open the far gate. The tag line and the refrain’s first half (“Listen close”) meet, which points at the key to chapter 4 |
+| 2b | Lamplit Market, memory files | Mox’s: the Den’s website. Ines’s: an ARG email attachment. Difty’s: a Discord message attachment | Botkisser posts a hint to each location after 72 hours | Three hidden images, each with a watermarked UUID that the game reads on upload | A clue for each one (not yet written, OQ-22) | The image itself, uploaded in the Activity or attached to a bot command | The stallholder gets their knowledge back; the stall puzzle can be solved | Three solved puzzles plus the reopened shop open the far gate. YouTube is not used because it recompresses images |
+| 3 | Rain Terraces | A server voice channel, at 13:00 UTC and 01:00 UTC (two airings, played by Botkisser) | Archive on the website and YouTube within the hour | A radio broadcast with a hidden line in its spectrogram | Sorrel’s closing line at the far gate and a Botkisser announcement with a reaction role | SECOND BENCH GREEN LIGHT, read from the spectrogram with the player-built glyph table | The lamp relay (the letters set the lighting order) and the radio terminal on the top terrace | The terminal prints a pointer toward the Workshop Quarter |
+| 4 | Workshop Quarter | Botkisser Arcade | The server website | The maker’s last message as ciphertext: 114 letters grouped in fives, headed “For whoever finds the second bench.” | The radio pointer names the second bench and the arcade | LISTEN, the first word of the refrain, with a Vigenère cipher | The maker’s cabinet: the first word, SUDALIS, unlocks the last drawer | The message names only Sudalis and points to the Archive |
+| 5 | Hollow Archive | The server website | Both versions also shown inside the Archive | “The Walking Map”: an archived copy and the current page | The decrypted message and the Archive point to a page that “has two copies” | Three compass bearings per copy. The archived copy’s lines cross at one point | The Map Room: pinned journals agree on three places | The crossing is the bunker; the map’s cross glows and becomes a door icon, and the sky thickens to fog |
+| 6 | Static Fog and the Bunker | Nyvix account, pinned on the website | Same letter pinned on the website | The maker’s letter, an unsigned acrostic in the maker’s hand | Posted when the vote window opens | SILAS CANTOR (first letter of each line) | The bunker terminal, `unlock` | The vote runs 96 hours; a locked sixth drawer carries Arc 3’s question |
 
 ## Pointer chain at a glance
 
-Nyvix account → game world (0) → Discord channel (1) → YouTube channel (2) → server voice channel (3) → Botkisser Arcade (4) → server website (5) → Nyvix account and game world (6).
+Nyvix account → game world (0) → Discord channel (1) → YouTube channel (2) → Den website, ARG email and Discord message for the memory files (2b) → server voice channel (3) → Botkisser Arcade (4) → server website (5) → Nyvix account and game world (6).
 
-Each hop moves to a different platform. The Nyvix account bookends the arc: it opens with the letter and closes with the maker’s letter.
+Each hop moves to a different platform. The Nyvix account bookends the arc: it opens with the letter (ALLEY) and closes with the maker’s letter (SILAS CANTOR).
 
 ## Load on you, by platform
 
 | Platform | What it needs | Effort | How it avoids needing you live |
 | --- | --- | --- | --- |
-| Nyvix account | Two posts (the letter in ch 0, the maker’s letter in ch 6) | Low | Both can be scheduled in advance. |
-| Discord channel | One image post, one pinned note | Low | Posted once. |
+| Nyvix account | Two posts (the letter in ch 0, the maker’s letter in ch 6) and the DMs to Arc 1 memory holders | Low | Both can be scheduled in advance. |
+| Discord channel | The blue tag image, one pinned note, and Difty’s memory file in a message | Low | Posted once. |
 | YouTube channel | One page with five tracks | Medium | Posted once; the music is original and still to be made. |
-| Server voice channel | One timed broadcast | Medium | Botkisser plays recorded audio at a set time and an archive stays up. |
-| Botkisser Arcade | The ciphertext page and the Vigenère check | Medium | Runs from the arcade on Vercel (D-01). |
-| Server website | Two page versions, mirrors | Low | Static. |
-| Game world | Terminal, journals, shared state | High | Already planned in the companion backlog. |
+| Server voice channel | Two timed airings of one recorded broadcast | Medium | Botkisser plays recorded audio at 13:00 and 01:00 UTC and an archive stays up. |
+| Botkisser Arcade | The ciphertext page and the Vigenère check; the memory-file upload check | Medium | Runs from the arcade on Vercel (D-01). |
+| Server website | Mox’s memory file, two versions of the Walking Map, mirrors | Low | Static. |
+| ARG email | An email carrying Ines’s memory file | Medium | An auto-reply setup (the creator’s list of places names an auto-replying ARG email) would keep it off you; it needs a clue to find it. |
+| Game world | Terminal, journals, shared state, memory-file reader, window protections | High | Already planned in the companion backlog. |
 
 ## Easter egg and in-joke placement (optional layer)
 
-None of these is on the main path, so skipping one never blocks a chapter. All five named members have agreed (OQ-16). Ask again before naming anyone else.
+None of these is on the main path, so skipping one never blocks a chapter. All five named members agreed to their in-jokes (OQ-16). Ask again before naming anyone else. Difty’s puzzle role and `DIF-006` need a fresh yes (OQ-27).
 
 | Where | Egg |
 | --- | --- |
 | Bunker terminal | `grep hurt`, `diff`, `sudo`, edited `history`, `ls -a`, `man listen`, `whoami`, `rm`; `estrogen.exe` (Angelo); `kumik_manifesto.txt` (a pierogi recipe); error replies for arf, woof, bark and awruff (Silverpaw) |
-| Lamplit Market | A pasta stall (Difty) |
+| Lamplit Market | DIFTY’S: PASTA, BY LAMPLIGHT (Difty), which is also one of the three stall puzzles in v1.2 |
 | Nyvix account | A `hmmmmm` where the m’s are counted (Luka) |
 | Server voice channels, Botkisser Arcade, website, YouTube | Open slots for more, if you want them |
 
 ## Decisions needed
 
-1. Accept or change each chapter’s platform above.
-2. What does the Chapter 0 pointer actually look like? This is the one puzzle with no design at all.
-3. What does the blue tag’s glyph line say? Pick something short that Bell can answer.
-4. How do players get the glyph typesheet? Chapter 1 and 3 both depend on it, and it needs to be findable without the environment.
-5. Who records or schedules the night broadcast, and what time suits most of the Den?
+1. Accept or change each chapter’s platform above. v1.2 confirms the three memory-file locations and the two broadcast times; the rest is still a draft.
+2. Write a clue for each of the three hidden memory files (OQ-22).
+3. The stall answers WICK, TIE and SALT THE WATER THEN SALT, and Ines’s nine-square picture, are drafts (OQ-20).
+4. The Chapter 0 pointer is now designed as the ALLEY acrostic, and the blue tag line is THE ROOM REMEMBERS (both confirmed in v1.2). The glyph typesheet question is answered: there is no sheet, players build their own table.
+5. Who records the night broadcast? The two times are 13:00 UTC and 01:00 UTC (confirmed in v1.2); the audio itself still has to be made.

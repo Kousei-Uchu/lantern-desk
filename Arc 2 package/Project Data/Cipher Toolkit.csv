@@ -1,5 +1,5 @@
 Technique,Where used,How it works,Difficulty,Reuse idea for Arc 2,Status
-Spectrogram text,"echoes.wav, Arc 1 step 1",Text drawn in the frequency view of an audio file.,Medium,Chapter 3 broadcast: a hidden line decodes with the glyph typesheet to SECOND BENCH GREEN LIGHT.,Used in Arc 1
+Spectrogram text,"echoes.wav, Arc 1 step 1",Text drawn in the frequency view of an audio file.,Medium,"Chapter 3 broadcast: a hidden line decodes with the glyph table players build themselves to SECOND BENCH GREEN LIGHT (v1.2, 6.0).",Used in Arc 1
 Brand-colour clue,"Verplex, Arc 1 step 2",A musician’s colours point to the artist.,Easy,A character whose room uses a recognisable palette.,Used in Arc 1
 Base64 then raw DEFLATE,"Nyvix string, Arc 1 step 3",Text encoded with Base64 after compression (SAML-style).,Hard without a hint,A terminal message the cipher bench can decode once a hint is found.,Used in Arc 1
 Hex to ASCII,Memory numbers 0x41 to 0x55,Hex values map to letters.,Medium,Room numbers or lamp IDs spell a word.,Used in Arc 1
@@ -13,16 +13,21 @@ Zero-width characters,Epilogue M count,Invisible characters distort counts.,Hard
 Command-name pun,"sudo, UwUntu",A word hints at a system command.,Medium,Names that carry puns for system roles.,Used in Arc 1
 SHA-1 hash,"browns, Dec 2025",A 40-character hex string is a hash of a word.,Hard (needs lookup),Journal page checksums (compare in heart).,"Used, unresolved"
 Caretaker track titles,Hearthwild farewell,Sentences are built from album track titles.,Reference,A song-title code for letters from N.,Used in Winter Signal
-Caesar or Vigenère with a lyric key,(none),A shift or keyword cipher with a key from an in-fiction song.,Medium,"Chapter 4: the maker’s last message, keyed by LISTEN from the refrain of the maker’s song.",Proposed
+Caesar or Vigenère with a lyric key,(none),A shift or keyword cipher with a key from an in-fiction song.,Medium,"Chapter 4: the maker’s last message, 114 letters keyed by LISTEN from the refrain of the maker’s song (v1.2, 7.0).",Specified in v1.2
 Reversed or layered audio,(none),A message hidden by reversing or layering sound.,Medium,"Static fog levels: the more you decode, the clearer.",Proposed
 Image steganography,(none),Data hidden in pixel values or file metadata.,Hard,Pinned sketches that hold a hidden page.,Proposed
-Page integrity check,(none),A short checksum per journal page so two copies can be compared.,Easy to use,Chapter 5: two versions of one web page whose differences give coordinates. Pinned pages stay as they were.,Proposed
+Page integrity check,(none),A short checksum per journal page so two copies can be compared.,Easy to use,"Chapter 5: “The Walking Map” in two versions; the archived copy’s bearings cross at the bunker. Pinned pages stay as they were (v1.2, 8.0).",Specified in v1.2
 Morse by lamp,(none),Light pulses encode letters.,Easy,A lamp relay that spells a word.,Proposed
 Missing letter or word,(none),"A word never appears across a set of pages, and players notice the absence.",Medium,Sudalis’s pages never use “hurt”. The terminal’s grep hurt finds it only in genuine pages.,Proposed
-Glyph typesheet,(none),A custom glyph alphabet (Neon Undergrowth) is decoded with a typesheet.,Medium,The cipher line on the blue tag and the hidden line in the chapter 3 broadcast.,Proposed
-Track-title acrostic,(none),The first letters of a set of track titles spell a word. Compare the Caretaker track titles in the Winter Signal.,Easy,"Chapter 2: five track titles spell TUNER, the codeword.",Proposed
+Glyph typesheet,(none),A custom glyph alphabet (Neon Undergrowth) is decoded with a substitution table that players build themselves by letter frequency. No glyph sheet or typesheet is given to players.,Medium,"The blue tag (THE ROOM REMEMBERS), the broadcast’s hidden line, the lamp letters and the stall words (v1.2, 3.4a).",Specified in v1.2
+Track-title acrostic,(none),The first letters of a set of track titles spell a word. Compare the Caretaker track titles in the Winter Signal.,Easy,"Chapter 2: five track titles spell TUNER, the codeword.",Specified in v1.2
 Order-only key,(none),"A set of keys must be pressed in the order heard. Only the order matters, not the rhythm.",Easy,The music box keys: Bell’s tune opens the cellar door.,Proposed
 Missing letter or word,(none),"A word never appears across a set of pages, and players notice the absence.",Medium,Sudalis’s pages never use “hurt”. The terminal’s grep hurt finds it only in genuine pages.,Proposed
-Glyph typesheet,(none),A custom glyph alphabet (Neon Undergrowth) is decoded with a typesheet.,Medium,The cipher line on the blue tag and the hidden line in the chapter 3 broadcast.,Proposed
-Track-title acrostic,(none),The first letters of a set of track titles spell a word. Compare the Caretaker track titles in the Winter Signal.,Easy,"Chapter 2: five track titles spell TUNER, the codeword.",Proposed
+Glyph typesheet,(none),A custom glyph alphabet (Neon Undergrowth) is decoded with a substitution table that players build themselves by letter frequency. No glyph sheet or typesheet is given to players.,Medium,"The blue tag (THE ROOM REMEMBERS), the broadcast’s hidden line, the lamp letters and the stall words (v1.2, 3.4a).",Specified in v1.2
+Track-title acrostic,(none),The first letters of a set of track titles spell a word. Compare the Caretaker track titles in the Winter Signal.,Easy,"Chapter 2: five track titles spell TUNER, the codeword.",Specified in v1.2
 Order-only key,(none),"A set of keys must be pressed in the order heard. Only the order matters, not the rhythm.",Easy,The music box keys: Bell’s tune opens the cellar door.,Proposed
+Acrostic,N’s ALLEY letter; the maker’s SILAS CANTOR letter,The first letters of lines or paragraphs spell a word.,Easy,"The arc opens and closes with a hidden word in a letter (v1.2, 3.0 and 9.0).",Specified in v1.2
+Watermarked image (DWT),(none),A UUID is hidden in image data and read by the game when the image is uploaded.,Hard to build,"The three stallholder memory files (v1.2, 5.8a). Test that the watermark survives Discord and light compression.",Specified in v1.2
+Bearings on a map,(none),Compass bearings from known places are plotted on a map; one set of lines meets at a point.,Medium,"The Walking Map (v1.2, 8.0).",Specified in v1.2
+Call and response,(none),A short call is heard and the player answers on a keyboard. Only the order of notes matters.,Easy,"Fen’s two tunes in the Fight epilogue (v1.2, 9.11).",Specified in v1.2
+Fold or flip to read,(none),"A picture or word is readable only when folded or mirrored, using a character’s knowledge.",Medium,"Ines’s nine squares folded in threes and Lissa’s mirror-read blanks (v1.2, 5.8 and 7.3).",Specified in v1.2

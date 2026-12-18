@@ -8,7 +8,7 @@ Snapshot, success criteria, decisions and risks. Tick the checkboxes as criteria
 | Field | Value | Certainty | Source |
 | --- | --- | --- | --- |
 | Working title | Sudalis and The Back Door | Proposed | Design v3; this project |
-| Story source | Story and progression v4.0 (17 Dec 2026) is the current Arc 2 outline, with seven chapters (0 to 6). Where older documents disagree, it wins. Not canon. | Proposed | Story outline v4.0 |
+| Story source | Gameplay progression v1.2 (18 Dec 2026) is the current Arc 2 script and takes precedence over story and progression v4.0 (17 Dec 2026) where they differ. v4.0 stays the story-level outline where v1.2 is silent. Seven chapters (0 to 6). Items marked Draft or Awaiting OK in v1.2 are not settled. Not canon. | Proposed | Gameplay progression v1.2; creator clarification, 18 Dec 2026 |
 | Format | A companion environment that supports an ARG. Real puzzles live across the internet. Players bring findings back here. | Canon (your brief) | Chat, 16 Dec 2026 |
 | Core choice | Preservation/control vs autonomy: Help Sudalis or Fight. | Proposed | Story and progression v4.0 |
 | Underlying question | Can you trust what you remember? Changing the world can look like caring for it. | Proposed | Story and progression v4.0 |
@@ -17,13 +17,15 @@ Snapshot, success criteria, decisions and risks. Tick the checkboxes as criteria
 | Motifs | Doors, patience, rain, lanterns and lamps, music as language, the Caretaker stages 1 to 3, birds and foxes. | Canon / design motif | Synopsis; v4.0 |
 | Starting state | Arc 2 stalled on 6 Jan 2026 (“sudalis comes later”). The Hearthwild micro-plot runs 13 to 24 Dec 2026. | Canon | Synopsis |
 | Launch | N.’s letter opens Arc 2 after the Winter Signal finale on 24 Dec 2026 13:00 UTC, with one hidden pointer to the Arrival room. | Proposed (decided 17 Dec 2026, D-03) | Story outline v4.0 |
-| Run length | Open. The outline has seven chapters. Design v3 estimated 3 to 4 weeks for a server, tune after playtest. | Proposed | Design v3; story outline v4.0 |
+| Run length | About 5 weeks at a typical pace (about 3 fast, about 6 slow) and 4 to 6 hours of play per player. The draft calendar runs from Thu 24 Dec 2026 13:00 UTC to the vote closing about 26 Jan 2027; the Fight epilogue, if chosen, runs to about 2 Feb. Real-time gates (24 h edit, 12 to 24 h part builds, 96 h vote) cannot be sped up, so a very fast server still needs about 3 weeks. Design v3 had estimated 3 to 4 weeks. Tune after playtest. | Proposed (draft calendar) | Gameplay progression v1.2, Part 2 and Appendix A |
 | Capacity | Creator expects to be around fairly often at present, but routine progression should require little intervention and work when the creator is absent. | Current production direction | Creator clarification, 18 Dec 2026 |
 | Hosting | Vercel through Kousei-Uchu/Botkisser and its arcade system, following the general Winter Signal approach. Concrete shared-state details remain an implementation task. | Decided direction | Creator clarification, 18 Dec 2026 |
 | Outside-puzzle map | A chapter-by-chapter visual map is required before implementation. v4’s platform suggestions are a starting point, not final assignments. | Required production task | Creator clarification, 18 Dec 2026 |
 | Music | More original songs are wanted across the project, not only the closing song. | Creative direction | Creator clarification, 18 Dec 2026 |
+| Runtime | The game is a Discord Activity, so the Discord User ID is available to the game and to Botkisser (Kousei-Uchu/Botkisser). Votes and restoration offers are counted once per User ID. | Decided direction | Gameplay progression v1.2, Part 11 and 9.9 |
+| Window protections | In the game window, text cannot be selected, images cannot be dragged or saved and the right-click menu is off. Share codes and typed terminal and Talk text stay copyable. No hidden prompt text or image instructions aimed at AI assistants. | Decided (confirmed in v1.2) | Gameplay progression v1.2, 1.11 and Part 11 |
 | Ending states | Help Sudalis and Fight. Underneath both, Sudalis may be allowed to exist without controlling anyone’s memories. This is not a third vote option. | Proposed (decided 17 Dec 2026, D-04) | Story outline v4.0 |
-| Door left open | The maker’s letter, from Dr. Silas Cantor, stays as a thread for Arc 3. | Proposed (decided 17 Dec 2026) | Story outline v4.0 |
+| Door left open | The maker’s letter, from Dr. Silas Cantor, stays as a thread for Arc 3. In both endings a sixth, locked drawer appears in the maker’s cabinet and carries Arc 3’s starting question. | Proposed (decided 17 Dec 2026; drawer added in v1.2) | Story outline v4.0; gameplay progression v1.2, 9.10 |
 
 
 ## Success criteria for a good storyline
@@ -66,19 +68,27 @@ Snapshot, success criteria, decisions and risks. Tick the checkboxes as criteria
 | D-02 | browns | Retire quietly; decoy; give a real answer | Drop from Arc 2 | TRUE | Creator clarification, 18 Dec 2026. Preserve only as historical clue record. |
 | D-03 | Launch hook | After the Hearthwild farewell; separate date | After the farewell | TRUE | N’s letter opens Arc 2 after the Winter Signal finale on 24 Dec 13:00 UTC, which keeps the Christmas letter promise. Decided 17 Dec 2026. |
 | D-04 | Third ending (forgive, keep your own copy) | Add; leave out | Leave out as a vote option | TRUE | There are two vote outcomes only: Help Sudalis or Fight. The possibility that Sudalis exists without controlling anyone’s memories sits underneath both endings; it is not a third option. Decided 17 Dec 2026. |
-| D-05 | Sudalis presence before the bunker | Quiet edits throughout; absent until late | Quiet edits throughout | TRUE | Quiet edits throughout. His voice is unnamed in chapter 1 and he is named in chapter 4. Decided 17 Dec 2026. |
-| D-06 | Maker’s status | Dead; imprisoned in N; alive elsewhere | Imprisoned in N, with N’s belief that the maker died explained | TRUE | Imprisoned inside N. N never knew the maker. Check how the finale’s line about the maker dying fits. Decided 17 Dec 2026. |
-| D-07 | Fight restoration mechanism | Songs, lanterns, notes from the Den | Songs, one layer at a time | TRUE | Players restore colour, music and memories one returned song at a time. Decided 17 Dec 2026. |
+| D-05 | Sudalis presence before the bunker | Quiet edits throughout; absent until late | Quiet edits throughout | TRUE | Quiet edits throughout. His voice is unnamed in chapter 1 and he is named in chapter 4. Decided 17 Dec 2026. Refined in v1.2: the chapter 4 message names only Sudalis; from chapter 3 his notes read as if written to the maker, without a name; he says “Silas” only in chapter 6. Notes `SUD-021` to `SUD-023` are drafts. |
+| D-06 | Maker’s status | Dead; imprisoned in N; alive elsewhere | Imprisoned in N, with N’s belief that the maker died explained | TRUE | Imprisoned inside N. N never knew the maker. Check how the finale’s line about the maker dying fits. Decided 17 Dec 2026. Revised in v1.2: the reveal moves from the chapter 4 messages to the end of chapter 6. In both endings, just after N wakes, a second hum sounds beneath N’s own from the music box in N’s throat, with `N-024` “There are two of us in here. There always were.” The line and the second hum are drafts (OQ-23). |
+| D-07 | Fight restoration mechanism | Songs, lanterns, notes from the Den | Three layers (colour, sound, memory), two small puzzles each | TRUE | Decided 17 Dec 2026 as colour, music and memories restored one layer at a time. Specified in v1.2 (9.11): each puzzle is a conversation with a distressed character, six in all, one layer opening per day (at least 3 days), with fallback hints at 72 hours and automatic return after 7 days. The song search is dropped, so Spotify is no longer used. Epilogue characters Dill, Fen and Ember and the colour answers are drafts (OQ-18, OQ-19). |
 | D-08 | Available outside platforms | List available platforms | Game world, server website, YouTube, Discord, Botkisser Arcade, Nyvix account and server voice channels | TRUE | Platform availability is established; chapter-by-chapter assignments are not. OQ-10 requires a visual map before implementation. |
 | D-09 | The curse | N forgets N’s own purpose and identity; N forgets what Sudalis means | N forgets N’s own purpose and identity | TRUE | Arc 1 recovered N’s past but not who N is or who made them. Decided 17 Dec 2026. |
 | D-10 | Who Sudalis is | Jealous precursor; stranger; the maker’s earlier self | Jealous precursor, made to hold memories, originally Cantor One, who renamed himself after sudo | TRUE | Revenge on the maker, with kind deeds as an offset. Decided 17 Dec 2026. |
 | D-11 | The maker’s name | Open | Dr. Silas Cantor, a PhD scientist and electrical engineer fascinated by music and memory | TRUE | It is the final key at the bunker. Decided 17 Dec 2026. |
 | D-12 | Memory slots and true or false | Fixed slots; no slots | 3 slots growing to 5. A memory is true with one environment trace plus one outside source | TRUE | Players are never told the rule or given a verdict. Decided 17 Dec 2026. |
 | D-13 | Bell’s deal | Open | Sudalis removed her childhood memory if she kept his pages without question | TRUE | She does not recall the deal. Decided 17 Dec 2026. |
-| D-14 | Bunker restoration | Open | Players restore N with three memories: N’s purpose, the maker and Sudalis | TRUE | A planted, tidy version of N’s purpose restores N wrongly. Decided 17 Dec 2026. |
+| D-14 | Bunker restoration | Open | Players restore N with three memories: N’s purpose, the maker and Sudalis | TRUE | A planted, tidy version of N’s purpose restores N wrongly. Decided 17 Dec 2026. Specified in v1.2 (9.6): a 24-hour restoration session; for each slot the version offered by the most players wins; one offer per player per slot, by Discord User ID. A wrong N shows a symptom (a planted purpose offers to tidy journals; a planted maker hums an entirely wrong tune; a planted Sudalis says he “knows best”) and players fix it by reopening the session and offering the true version. |
 | D-15 | Closing song | Link an existing song; write an original | Original lyrics and a draft MIDI melody, adopted | TRUE | Final arrangement pending. Decided 17 Dec 2026. |
 | D-16 | Easter eggs and in-jokes | Include; leave out | Include, after each named member agrees | TRUE | All five named members (Silverpaw, Luka (Kitty), Angelo, Kumik and Difty) agreed, reported 17 Dec 2026. Keep every gag affectionate. Ask again before adding a gag or naming anyone else. |
-| D-17 | Platform map for outside puzzles | Accept the story outline’s chapter map; change it | Review the proposed map before implementation | FALSE | v4.0 gives a proposed chapter map across the Nyvix account, website, YouTube, server voice channels and Botkisser Arcade. It is not yet accepted as a final implementation plan. |
+| D-17 | Platform map for outside puzzles | Accept the story outline’s chapter map; change it | Review the proposed map before implementation | FALSE | v4.0 gives a proposed chapter map and v1.2 places each chapter’s outside puzzle (see the Outside Puzzle Platform Map). v1.2 confirms where the three memory files live (website, ARG email, Discord message) and the two broadcast times, but the whole map is not yet accepted as a final implementation plan. |
+| D-18 | Glyph decoding | Give players a glyph sheet or typesheet; make them build their own table | No sheet. Players build their own substitution table by letter frequency | TRUE | Confirmed in v1.1 and kept in v1.2 (3.4a). N’s letter carries a page of about 143 glyphs with no key; the alley door and plaque give K, N, O and C. Every glyph message later in the arc uses only letters already available. All glyph text is an image, never typed text. |
+| D-19 | Chapter 2 far gate | Three stall tokens; three stall puzzles | Three stall puzzles plus the reopened shop | TRUE | Confirmed in v1.2 (5.8, 5.10). Mox, Ines and Difty each hold one piece of knowledge that comes back when someone presents their hidden memory file. Fallback: after 72 hours Botkisser posts the stall hint ladders and the gate needs two of the three. Draft answers: WICK, TIE, SALT THE WATER THEN SALT (OQ-20). |
+| D-20 | Memory files | Where the three hidden images live | Mox’s on the Den’s website, Ines’s attached to an ARG email, Difty’s attached to a Discord message | TRUE | Confirmed in v1.2 (5.8a). Each image carries a UUID in a DWT watermark that the game reads when a player uploads it in the Activity or attaches it to a bot command. Each needs a clue to find (OQ-22). YouTube is not used because it recompresses images. |
+| D-21 | Lamp relay | Random waits; lamps in a fixed order from a hidden line | Ten lamps with glyph letters, lit in the order given by the broadcast’s hidden line | TRUE | Revised in v1.2 (6.2). The relay completes when N lamps are lit, N scaling from 3 to 10 with recent activity and never shown. No daily limit and no waiting time. Fallback: hint 2 at 72 hours after the second airing, the lamp order at 96 hours. |
+| D-22 | Broadcast timing | Random second airing; fixed hours | Two fixed airings at 13:00 UTC and 01:00 UTC, both archived within the hour | TRUE | Confirmed in v1.2 (6.0). Nothing depends on being in the live channel. First airing on Sat 2 Jan 2027 13:00 UTC, second on Sun 3 Jan 01:00 UTC in the draft calendar. |
+| D-23 | Chapter 4 body parts | Kind-act errands with a quality score; puzzles with no quality score | One small puzzle per part, no quality score, no errands | TRUE | Revised in v1.2 (7.3). Parts: Energy Cell (Brass, 12 h wait), Visor (Lissa, 24 h wait), Chest Plate (Hobb), Ear Fins (Cog, replacing the Left Arm) and Music Box (Bell, a gift). Fallback: after 48 hours any player can fill any remaining slot. The ending’s tone now follows the memories the Den kept (Appendix D), not part quality. Visor words RAEH, NOTP and DELG are drafts (OQ-21). |
+| D-24 | The vote | Several days; a fixed length | 96 hours, counted once per Discord User ID, changeable until close; a tie extends by 24 hours | TRUE | Confirmed in v1.2 (9.9). Votes can be cast in the terminal or in Botkisser’s Discord poll. |
+| D-25 | Window protections | None; light protection | No selecting text, no dragging or saving images, no right-click menu in the game window | TRUE | Confirmed in v1.2 (1.11). It only stops casual copying, so no puzzle relies on it alone. |
 
 
 ## Follow-up decisions — 18 Dec 2026
@@ -97,6 +107,30 @@ Snapshot, success criteria, decisions and risks. Tick the checkboxes as criteria
 | Original music (OQ-15) | More original songs | Expand original in-world music beyond the closing song. |
 | Closing song (OQ-17) | Current draft accepted for now | May change if pacing needs to slow players down; retest the puzzle after changes. |
 
+## Follow-up decisions — gameplay progression v1.2 (18 Dec 2026)
+
+Status of the items v1.2 lists in its Appendix F and Part 11. Nothing marked Open here has been answered by the creator.
+
+| Topic | Status | Notes |
+| --- | --- | --- |
+| Letter and ALLEY pointer (chapter 0) | Confirmed | The first letter of each paragraph spells ALLEY. N’s Winter Signal finale message is recorded in 3.0 and needs no change. |
+| Tag line THE ROOM REMEMBERS (chapter 1) | Confirmed | LISTEN arrives in the chapter 2 song, so the two halves of the refrain meet. |
+| Pegs: 3 until chapter 5, then 5 | Confirmed | Same as v4.0. |
+| Tuning fork, five hooks and note order A C E E D C B A (chapter 2) | Confirmed | The `Music/` folder is being filled in. |
+| Stall answers WICK, TIE, SALT THE WATER THEN SALT | Open (draft) | Also: what Ines’s nine-square picture looks like (OQ-20). |
+| Memory-file clues for the three hidden images | Open | Each needs a clue to find (OQ-22). |
+| Visor words RAEH, NOTP, DELG | Open (draft) | OQ-21. |
+| Maker’s cipher ciphertext (114 letters, key LISTEN) | Revised | Regenerated in v1.2; the message names only Sudalis. |
+| Walking Map bearings and grid (chapter 5) | Confirmed | Archived set 127, 207 and 34 degrees cross at (60, 40); current page 121, 213 and 41. |
+| Bell keeps a false page if she chooses to; the Den’s thoughts | Confirmed | N’s glyph letter (3.0) and Bell’s four replies (8.4) stay as drafted. |
+| Restoration tally and a wrong N (chapter 6) | Confirmed | See D-14. |
+| Maker’s letter as an acrostic (SILAS CANTOR) | Unchanged for now | Lab ID replacement not decided (OQ-24). |
+| Maker reveal `N-024` and the second hum | Open (draft) | OQ-23. |
+| Colour clue names and the three epilogue characters | Open (Awaiting OK) | OQ-18, OQ-19. |
+| Sound clues keyboard | Open | OQ-25. |
+| Where N ends up in each ending | Deferred to Arc 3 planning | v1.2 drafts a closing position for each ending; see Arc 3 Planning. |
+| N’s hum MIDI | Open | Attach it or leave it in the repo (OQ-26). |
+
 ## Risks
 
 | Risk | Likelihood | Impact | Mitigation |
@@ -109,3 +143,7 @@ Snapshot, success criteria, decisions and risks. Tick the checkboxes as criteria
 | Players leave an unsolved arc unfinished. | Medium | High | Short chapters. Catch-up briefings. Visible progress. |
 | The memory rules are never explained, so players may feel they are arbitrary. | Medium | Medium | The environment is the reference. Playtest chapter 2 with players who have not read the outline. |
 | Real members are named in the in-jokes. | Low | Medium | All five agreed (OQ-16). Keep every gag affectionate and ask again before adding one. |
+| Memory-file watermarks do not survive the Discord upload path or light compression, and the far gate stalls. | Medium | High | Test the watermark through Discord and light compression before build. The UUID is not in the file name or page text. After 72 hours with no progress Botkisser posts a hint to each file’s location, and the gate then needs two of the three puzzles. |
+| A real member is named in a gag or given a puzzle role without their yes (Difty’s stall and `DIF-006`). | Low | Medium | The D-16 agreement covers the pasta-stall gag. Difty as a puzzle-giver and `DIF-006` need the member’s yes (OQ-27). v1.2 says to cut `DIF-006` if it lands badly. |
+| The Ember epilogue page uses fill-in lines taken from Arc 1’s memory lines, which are lyric phrases. | Medium | Medium | Run the lyric audit before build (OQ-28). Replace the two lines with original wording if the audit fails. |
+| Fixed real-time waits make a quick server wait anyway, and a quiet one stalls. | Medium | Medium | Fixed waits are short (12 h, 24 h, 96 h) and every gate has a fallback. Thresholds scale with activity (lamp relay 3 to 10, pinned journals 2 to 5). |

@@ -2,6 +2,17 @@
 
 Working outline, version 4.0, 17 December 2026. Not canon. Contains spoilers.
 
+> **Update, 18 December 2026:** the gameplay progression v1.2 (`Story/Musical Memories Arc 2- gameplay progression v1.2.md`) is newer than this outline and takes precedence where the two differ. The text below is kept unchanged as the story-level outline. What v1.2 changes:
+>
+> - **Chapter 2 far gate:** three stall *puzzles* (Mox, Ines, Difty) plus the reopened shop, not three stall tokens. Each stallholder's puzzle needs their own knowledge, which comes back when someone presents their hidden memory file.
+> - **Chapter 3 lamp relay:** each lamp has a glyph letter and the lamps light in the order given by the broadcast's hidden line. No daily limit. The number needed still scales from 3 to 10.
+> - **Glyph decoding:** no glyph sheet or typesheet for players. They build their own substitution table by letter frequency.
+> - **Chapter 4 body parts:** puzzles, not kind-act errands. The Left Arm becomes the Ear Fins. There is no quality score; what the Den chose and kept decides how the ending feels (v1.2 Appendix D).
+> - **The maker-inside-N reveal** moves from the chapter 4 messages to the end of chapter 6, in both endings. The chapter 4 message names only Sudalis. From chapter 3 his notes read as if written to the maker, without a name, and he says “Silas” only in chapter 6.
+> - **Chapter 6 restoration and vote:** a 24-hour restoration session with one offer per player per slot, a wrong N that shows a symptom and can be corrected, a 96-hour vote counted by Discord User ID, and tie extensions of 24 hours.
+> - **Fight epilogue:** three layers (colour, sound, memory), two small puzzles each, six in all. The song search is dropped.
+> - **Window protections:** no selecting text, no dragging or saving images and no right-click menu inside the game window.
+
 ## The thread
 
 Changing the world can look like caring for it. Sudalis truly believes he is helping, and some memories do hurt. His mistake is deciding what everyone else gets to remember. Edits start small (a blue tag turns red) and end with players unable to trust their own records. The question underneath: can you trust what you remember?

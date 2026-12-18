@@ -6,9 +6,10 @@
 
 | Resource | Location | Purpose / authority |
 |---|---|---|
-| Story and progression v4.0 | `Story/` | Authoritative Arc 2 story outline; still a proposal, not player-facing canon. |
+| Gameplay progression v1.2 | `Story/` | Newest Arc 2 script (18 Dec 2026): rooms, puzzles, dialogue, timings, calendar, decision status. Wins over v4.0 where they differ. A proposal, not player-facing canon. |
+| Story and progression v4.0 | `Story/` | Arc 2 story-level outline. Carries a banner listing what v1.2 changes; otherwise kept unchanged. |
 | ARG synopsis and timeline | `Story/History/` | Historical record of Arc 1, epilogue, pause and The Hearthwild. |
-| Sudalis Tracker | `Story/References/` | Historical clue log plus current interpretations; does not replace v4.0. |
+| Sudalis Tracker | `Story/References/` | Historical clue log plus current interpretations; does not replace v1.2 or v4.0. |
 | Arc 2 Planning | `Planning/` | Production decisions, risks, hosting, autonomy and build requirements. |
 | Open Questions | `Planning/` | Current decision register. OQ-10 requires a visual outside-puzzle map. |
 | Outside Puzzle Platform Map | `Planning/` | Working template only; v4 platform suggestions are not final assignments. |
@@ -22,14 +23,14 @@
 ## Archive
 
 - `Archive/Design history/`: design v2, design v3 and the 50-theme brainstorm.
-- `Archive/Planning history/`: superseded planning, previous progress notes and superseded Open Questions snapshot.
+- `Archive/Planning history/`: superseded planning, previous progress notes and superseded Open Questions snapshots (17 Dec, and 18 Dec before v1.2), plus the Arc 2 Planning snapshot from before v1.2.
 - `Archive/Prototypes/`: first demo.
 - `Archive/Source Backups/`: original uploaded backup, retained unchanged for provenance.
 
 ## Rules
 
-- v4.0 is the Arc 2 story authority. Derived sheets must follow it.
+- v1.2 is the newest Arc 2 document and wins over v4.0 where they differ; v4.0 stands where v1.2 is silent. Derived sheets follow v1.2 first, then v4.0.
 - Historical facts stay historical; proposals do not become canon merely by appearing in a table.
 - The ending has two vote outcomes: Help Sudalis or Fight. The possibility of Sudalis existing without control is underneath both, not a third ending.
 - “browns” is dropped, the Ms are a decoy, and “nuclear fusion” is retired. Preserve these only in historical records.
-- Do not invent answers for open questions.
+- Do not invent answers for open questions. Anything marked [Draft] or [Awaiting OK] in v1.2 stays open until the creator answers (Open Questions OQ-18 to OQ-29).

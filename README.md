@@ -1,27 +1,29 @@
 # Musical Memories — project index
 
 **Updated:** 18 December 2026  
-**Arc 2 story authority:** `Musical Memories Arc 2: story and progression v4.0` (17 December 2026).  
+**Arc 2 sequence and puzzle authority:** `Musical Memories Arc 2: gameplay progression v1.2` (18 December 2026). It is newer than v4.0 and takes precedence where the two differ.  
+**Arc 2 story outline:** `Musical Memories Arc 2: story and progression v4.0` (17 December 2026), still the story-level reference for everything v1.2 does not change.  
 **Status:** Working outline, not player-facing canon. Contains spoilers.
 
 ## Start here
 
-1. **Story and progression v4.0** — authoritative Arc 2 story: Sudalis, the Maker, memory rules, chapters 0–6, Bell, the two endings and the proposed outside-puzzle map. Do not edit this document casually; derivative records should follow it.
-2. **ARG synopsis and timeline** — historical record of Arc 1, its epilogue, the 2025–26 pause and The Hearthwild. Use this for what players were actually told.
-3. **Arc 2 Planning** — production decisions, hosting direction, success criteria, risks and remaining implementation work. It cannot overrule v4.0 on story.
-4. **Open Questions** — current decisions and unresolved work. The draft chapter-by-chapter map is `Planning/Outside Puzzle Platform Map`.
-5. **Characters, Plotline and Master Timeline** — derived reference sheets. Keep certainty labels and source notes.
-6. **Fonts and Music** — all five custom fonts, their typesheet/import sources and the current `Listen Close` MIDI draft.
-7. **The Back Door prototype** — a playable slice, not the finished companion environment.
+1. **Gameplay progression v1.2** — the playable script: every room, character, puzzle, line of dialogue, time budget, calendar template and the status of every decision (Appendix F). It is the newest Arc 2 document and wins over v4.0 where they differ. Do not edit it casually; the creator sends answers to its open questions (Part 11) and the next version is 1.3.
+2. **Story and progression v4.0** — the Arc 2 story outline: Sudalis, the Maker, memory rules, chapters 0–6, Bell and the two endings. Carries a banner listing what v1.2 changes. Derivative records follow v1.2 first, then v4.0.
+3. **ARG synopsis and timeline** — historical record of Arc 1, its epilogue, the 2025–26 pause and The Hearthwild. Use this for what players were actually told.
+4. **Arc 2 Planning** — production decisions, hosting direction, success criteria, risks and remaining implementation work. It cannot overrule v1.2 or v4.0 on story or sequence.
+5. **Open Questions** — current decisions and unresolved work, including the questions v1.2 is waiting on. The draft chapter-by-chapter map is `Planning/Outside Puzzle Platform Map`.
+6. **Characters, Plotline and Master Timeline** — derived reference sheets. Keep certainty labels and source notes.
+7. **Fonts and Music** — all five custom fonts, their typesheet/import sources and the current `Listen Close` MIDI draft.
+8. **The Back Door prototype** — a playable slice, not the finished companion environment.
 
 ## Authority and certainty
 
 - **Historical canon:** events and story already published or played, supported by the synopsis/archive.
-- **v4 story proposal:** the current intended Arc 2 story. It is authoritative among design documents, but it is not yet canon in play.
+- **v1.2 script and v4 story proposal:** the current intended Arc 2. v1.2 is newer and wins where the two differ; v4.0 stands where v1.2 is silent. Neither is canon in play yet. Items in v1.2 marked **[Draft]** or **[Awaiting OK]** are not settled.
 - **Open:** deliberately undecided. Do not silently fill gaps.
 - **Parked / dropped / retired:** preserved as history, not part of the Arc 2 spine.
 
-If a draft conflicts with v4.0, follow v4.0 for Arc 2 story. If v4.0 conflicts with the historical synopsis about what players were told, preserve the historical record and flag the player-facing reconciliation rather than rewriting history.
+If a draft conflicts with v1.2, follow v1.2. If v1.2 is silent, follow v4.0. If either conflicts with the historical synopsis about what players were told, preserve the historical record and flag the player-facing reconciliation rather than rewriting history.
 
 ## Current Arc 2 spine
 
@@ -39,7 +41,9 @@ If a draft conflicts with v4.0, follow v4.0 for Arc 2 story. If v4.0 conflicts w
 
 - Hosting: Vercel through Kousei-Uchu/Botkisser and its arcade system, following the general Winter Signal approach.
 - Progression: creator expects to be around fairly often, but routine progress should work with little direct intervention.
-- Outside puzzles: a chapter-by-chapter visual map is required before implementation; v4’s platform assignments are suggestions, not final placements.
+- Outside puzzles: a chapter-by-chapter visual map is required before implementation. v1.2 gives draft placements for each chapter and confirms where the three memory files live (website, ARG email, Discord message), but the map itself is not yet accepted.
+- Run length: about 5 weeks at a typical pace (about 3 fast, about 6 slow), 4 to 6 hours of play per player, from 24 December 2026 13:00 UTC (v1.2 Part 2 and Appendix A, draft calendar).
+- The game is a Discord Activity, so the Discord User ID is available to the game and to Botkisser. Votes and restoration offers are counted once per User ID.
 - Music: more original songs are wanted. The current closing-song draft is accepted provisionally and may change if pacing needs it; retest the note-order puzzle after changes.
 - OQ-05: N knows the forgetting happened, but is uneasy and unsure whether it is still happening.
 - OQ-06: N’s body is in disrepair in the bunker; scavengers took missing parts. Their identities remain unspecified.
@@ -51,4 +55,4 @@ Older design v2/v3, the 50-theme brainstorm, superseded planning, the earlier Op
 
 ## Care and privacy
 
-Keep difficult material non-graphic and at the level established in Arc 1. Bell chooses whether to receive her memory back; players do not choose for her. Forgiveness never requires returning to someone who caused harm. Ask again before adding new real-member in-jokes or naming anyone else. Keep player handles and private staff material out of public exports.
+Keep difficult material non-graphic and at the level established in Arc 1. Bell chooses whether to receive her memory back; players do not choose for her. Forgiveness never requires returning to someone who caused harm. Ask again before adding new real-member in-jokes or naming anyone else. v1.2 makes Difty a puzzle-giving stallholder and adds one affectionate gag line (`DIF-006`); both need the member’s yes (OQ-27). Check that no puzzle answer or clue reproduces copyrighted lyrics (OQ-28). Keep player handles and private staff material out of public exports.
