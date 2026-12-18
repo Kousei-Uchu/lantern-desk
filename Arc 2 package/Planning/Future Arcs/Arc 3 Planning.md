@@ -27,11 +27,11 @@ Scaffold plus a proposed direction (18 Dec 2026). Only the lines marked Decided 
 - **Both Arc 2 endings reach the same drawer.** After Help Sudalis, the Den rebuilds the journal and checks it against archived copies on the Compare Shelf. After Fight, the layers have returned and N remembers Sudalis. The starting question differs, but the story is the same.
 - **Sudalis is heard, not absolved.** He says what he did aloud: the edited memories, Bell's sleep, the forged notes, what he took from N. His own account sits on the Compare Shelf in his hand, and he cannot tidy it. Nothing is erased, and peace means being listened to while the record stays true. Decided 18 Dec 2026 (OQ-32): afterwards he keeps a small, supervised role. He holds memories again, but only ones people choose to give him, and anything he stores cannot be edited without its owner seeing.
 - **The ending is N's choice about Silas, not a vote on good versus bad.** N decides with the Den's thoughts, as with Bell's pages. This is also where Nyvix gets a future and not only a past.
-- **Size (Proposed):** aim for well under Arc 2's five weeks, and reuse the hub.
+- **Size (Decided 18 Dec 2026, OQ-33):** about two weeks, against Arc 2's five. The recordings unlock one by one, then Silas's goodbye, then Sudalis. The hub is reused.
 
 **Decided 18 Dec 2026 (OQ-31):** Silas's story ends with N letting him go, on N's own terms, after hearing him out. Something of him stays behind, such as the second hum from the music box in N's throat remaining as one note in N's music. The Den advises and N's decision is final; the server does not vote on it.
 
-**Not yet decided:** the length and format (OQ-33), and the wording of what Sudalis says in the scene where he is heard.
+**Not yet decided:** the wording of what Sudalis says in the scene where he is heard, and the day-by-day schedule inside the two weeks.
 
 ## What each Arc 2 ending hands to Arc 3
 
