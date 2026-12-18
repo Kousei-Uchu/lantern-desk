@@ -29,7 +29,7 @@ What this means: Arc 2 code is written and tested in the Botkisser repo. The lan
 | --- | --- | --- | --- |
 | Thu 24 Dec 13:00 (Fri 25 Dec 00:00 Sydney) | 0, Arrival | N's letter posted from the Nyvix account after the Winter Signal finale, with the hidden pointer to the Arrival room. Hub map with the Arrival room only. Codeword gateway that accepts the pointer. Arc 2 keys in the shared store. | Only six days away. Cut everything that is not the letter and the first room. |
 | Fri 25 Dec | 1, The Ballroom | The slice ported into the hub as the Ballroom room: its journal, Bell, the song puzzle and the scripted overnight edit already exist. Still to build: saved state per player, memory slots, the small Soul Flame and page checksums. The luggage-tag photo in its Discord channel. DMs to Arc 1 memory holders scheduled. | Making the slice's state persist and identify each player. It is the first piece that needs shared state. |
-| Mon 28 Dec | 2, Lamplit Market | Memory-file reader tested through Discord upload and compression. The three watermarked images placed (website, Ines's ARG email, a Discord message). The three stall puzzles. The music page. The five original tracks and the YouTube page. The closing tune. | The tracks do not exist yet, and the reader has no margin for Discord compression. |
+| Mon 28 Dec | 2, Lamplit Market | Memory-file reader tested through Discord upload and compression. The three watermarked images placed (website, Ines's ARG email, a Discord message). The three stall puzzles. The music page. The YouTube playlist of five entries, with track 4 as real music and the other four as placeholders (decided 18 Dec 2026). The closing tune. | The tracks do not exist yet, and the reader has no margin for Discord compression. |
 | Fri 1 Jan | 3, Rain Terraces | Botkisser voice playback, the static loop, the airing scheduler (05:00, 13:00, 21:00 UTC), the admin stop command, and the "chapter 2 finished" flag in the shared store. Broadcast audio (a text-to-speech stand-in is allowed), checked in a spectrogram after the radio filter. Archive uploaded within the hour. Bell's music box. The in-game radio on the top terrace. | Botkisser has no voice code. This is new work on the Pi. |
 | Fri 8 Jan | 4, Workshop Quarter | The maker's cipher on Botkisser Arcade. The five body-part puzzles (largest item in the backlog). Restoration session and tally (24 hours, one offer per player per slot). | Body-part puzzles are size L, with timed waits. |
 | Sat 16 Jan | 5, Hollow Archive | The Archive and the Walking Map. Lamp relay. Edits while pages are read. Bell's choice of pages to burn. | Shared tallies need the lock helper in Botkisser's store. |
@@ -70,7 +70,7 @@ The creator can hand build work to other Claude agents (18 Dec 2026), so hours a
 ## Things only you can do
 
 - Write or finalise N's letter and the Arrival pointer (by 24 Dec).
-- Make the five original tracks, or settle how many the stall puzzles actually need (by 28 Dec).
+- Make track 4, "Echo at Closing Time" (the closing tune without words, note order A C E E D C B A), as real music by 28 Dec. The other four tracks (Tuning the Dark, Under the Awning, Night Market Hum, Rain on Empty Stalls) can be short placeholders on the playlist, with their descriptions, and be replaced later (decided 18 Dec 2026). The titles must still spell TUNER.
 - Make the three watermarked memory-file images and set up Ines's ARG email (by 28 Dec).
 - Record the broadcast, or choose the text-to-speech stand-in, and apply the radio filter (by 1 Jan).
 - Schedule the Nyvix posts (chapter 0 letter, chapter 6 letter) and the DMs to Arc 1 memory holders.
@@ -91,5 +91,4 @@ Do not cut the hub map, gateway, shared state, journal, memory slots, memory-fil
 ## To confirm
 
 - Whether about 12 hours on a good day also holds between chapters, or only before 24 Dec.
-- How finished the five chapter 2 tracks have to be. The puzzle itself needs five playlist entries whose titles spell TUNER (Tuning the Dark, Under the Awning, Night Market Hum, Echo at Closing Time, Rain on Empty Stalls) and their descriptions. The only audio the puzzle depends on is track 4, Echo at Closing Time, the closing tune without words (note order A C E E D C B A). The other four are required as entries on the playlist, but the plan does not say how finished their music must be.
 - Whether the five duplicated rows in the Companion Backlog (Memory slots, Soul Flame and cellar, Lamp relay, Bell's music box, Bunker terminal) should be removed.
