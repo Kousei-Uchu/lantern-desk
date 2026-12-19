@@ -31,6 +31,54 @@
       "size": 3441,
       "added": 1797550584625,
       "path": "Attachments/Listen Close draft.mid"
+    },
+    "a_euweieub": {
+      "id": "a_euweieub",
+      "name": "04 Echo at Closing Time.mp3",
+      "type": "audio/mpeg",
+      "size": 1775635,
+      "added": 1797652803803,
+      "path": "Arc 2 package/Audio/04 Echo at Closing Time.mp3"
+    },
+    "a_g6oftyoo": {
+      "id": "a_g6oftyoo",
+      "name": "01 Tuning the Dark.mp3",
+      "type": "audio/mpeg",
+      "size": 1489746,
+      "added": 1797652803803,
+      "path": "Arc 2 package/Audio/01 Tuning the Dark.mp3"
+    },
+    "a_id9y3b5f": {
+      "id": "a_id9y3b5f",
+      "name": "05 Rain on Empty Stalls.mp3",
+      "type": "audio/mpeg",
+      "size": 1729869,
+      "added": 1797652803803,
+      "path": "Arc 2 package/Audio/05 Rain on Empty Stalls.mp3"
+    },
+    "a_win1az18": {
+      "id": "a_win1az18",
+      "name": "02 Under the Awning.mp3",
+      "type": "audio/mpeg",
+      "size": 1283484,
+      "added": 1797652803803,
+      "path": "Arc 2 package/Audio/02 Under the Awning.mp3"
+    },
+    "a_xmxrjwim": {
+      "id": "a_xmxrjwim",
+      "name": "make_music.py",
+      "type": "application/octet-stream",
+      "size": 15912,
+      "added": 1797652803803,
+      "path": "Arc 2 package/Audio/make_music.py"
+    },
+    "a_zzm7da2m": {
+      "id": "a_zzm7da2m",
+      "name": "03 Night Market Hum.mp3",
+      "type": "audio/mpeg",
+      "size": 1464670,
+      "added": 1797652803803,
+      "path": "Arc 2 package/Audio/03 Night Market Hum.mp3"
     }
   }
 }

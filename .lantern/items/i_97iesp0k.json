@@ -1,0 +1,21 @@
+{
+  "v": 2,
+  "id": "i_97iesp0k",
+  "type": "doc",
+  "title": "Build Plan",
+  "folder": "Arc 2 package/Planning",
+  "dx": {
+    "mode": "read"
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797652803803,
+    "updated": 1797652803803
+  },
+  "path": "Arc 2 package/Planning/Build Plan.md",
+  "files": {
+    "Arc 2 package/Planning/Build Plan.md": "4e37ab529e1910677fd6dd79c42d12ed9f993ddf"
+  }
+}

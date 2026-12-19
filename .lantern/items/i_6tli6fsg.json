@@ -1,0 +1,21 @@
+{
+  "v": 2,
+  "id": "i_6tli6fsg",
+  "type": "doc",
+  "title": "AGENTS",
+  "folder": "",
+  "dx": {
+    "mode": "read"
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797652803803,
+    "updated": 1797652803803
+  },
+  "path": "AGENTS.md",
+  "files": {
+    "AGENTS.md": "6e2b781bc9f8107df52f0ca907e03a72ee5f28ed"
+  }
+}

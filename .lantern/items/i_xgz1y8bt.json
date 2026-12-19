@@ -1,0 +1,112 @@
+{
+  "v": 2,
+  "id": "i_xgz1y8bt",
+  "type": "table",
+  "title": "Open Questions — superseded snapshot (18 Dec, before v1.2)",
+  "folder": "Archive/Planning history",
+  "dx": {
+    "desc": "",
+    "cols": [
+      {
+        "id": "cfcheayhc",
+        "name": "ID",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cbswl2hqy",
+        "name": "Question",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cxklks7m0",
+        "name": "Why it matters",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "cby0auneb",
+        "name": "What we know",
+        "type": "long",
+        "w": 0
+      },
+      {
+        "id": "ch5hduf90",
+        "name": "Decision or evidence needed",
+        "type": "long",
+        "w": 0
+      },
+      {
+        "id": "cibqowdqs",
+        "name": "Priority",
+        "type": "select",
+        "w": 0,
+        "opts": [
+          {
+            "v": "High",
+            "c": "c1"
+          },
+          {
+            "v": "Medium",
+            "c": "c3"
+          },
+          {
+            "v": "Low",
+            "c": "c4"
+          }
+        ]
+      },
+      {
+        "id": "cng14krgk",
+        "name": "Owner",
+        "type": "text",
+        "w": 0
+      },
+      {
+        "id": "culkj63ds",
+        "name": "Status",
+        "type": "text",
+        "w": 0
+      }
+    ],
+    "view": {
+      "q": "",
+      "sort": null,
+      "mode": "grid",
+      "filters": {},
+      "hidden": [],
+      "group": "cibqowdqs"
+    },
+    "rowIds": [
+      "re0xox473",
+      "re0xno60w",
+      "re0xrf0jl",
+      "re0xq62de",
+      "re0xjxbib",
+      "re0xiodc4",
+      "re0xmf7ut",
+      "re0xl69om",
+      "re0xexitj",
+      "re0xdoknc",
+      "rxgrnj4j4",
+      "rxgros2pd",
+      "rxgrq10vm",
+      "rxgrr9z1v",
+      "rxgrijbuc",
+      "rxgrjsa0l",
+      "rxgrl186u"
+    ]
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797652803803,
+    "updated": 1797652803803
+  },
+  "path": "Archive/Planning history/Open Questions — superseded snapshot (18 Dec, before v1.2).csv",
+  "files": {
+    "Archive/Planning history/Open Questions — superseded snapshot (18 Dec, before v1.2).csv": "d99835ba17fb87e9a09dd003aad3e5f01777cfb5"
+  }
+}
