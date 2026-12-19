@@ -23,6 +23,8 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 #ts b{display:block;font:.68rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
 #chip{position:absolute;right:10px;top:9px;font:.72rem ui-monospace,monospace;color:var(--gold);text-align:right;pointer-events:none}
 #bn{position:absolute;left:0;right:0;top:33%;text-align:center;font:700 1.15rem system-ui;letter-spacing:.06em;color:var(--fg);text-shadow:0 2px 12px #000;opacity:0;transition:opacity .6s;pointer-events:none}#bn.on{opacity:1}
+#gd{position:absolute;left:10px;right:10px;bottom:52px;background:rgba(10,12,24,.94);border:1px solid var(--gold);border-radius:8px;padding:8px 12px;font:.82rem system-ui;display:none;z-index:2;max-height:28%}
+#gd.on{display:block}#gd b{display:block;font:.66rem ui-monospace,monospace;letter-spacing:.12em;color:var(--gold);margin-bottom:2px}#gd .gact{color:var(--teal)}#gd .gwhy{color:var(--mu);display:block;margin-top:2px}
 #vl{position:absolute;inset:0;background:#000;color:var(--mu);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .9s;z-index:4;font:1rem system-ui;letter-spacing:.2em}#vl.on{opacity:1}
 .bt{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}.bt button,.pd button{background:rgba(17,20,36,.9);border:1px solid var(--ln);border-radius:8px;padding:6px 11px;font:.76rem ui-monospace,monospace}
 .bt button:hover{border-color:var(--teal)}
@@ -49,13 +51,14 @@ details{margin-top:14px;border:1px solid var(--ln);border-radius:8px;background:
 <div class="st" id="st"><canvas id="cv" width="384" height="216" tabindex="0"></canvas>
  <div id="pr"></div><div id="ts"></div><div id="chip"></div><div id="bn"></div><div id="vl">Night passes.</div>
  <div class="pd"><span></span><button data-k="u" aria-label="Up">&uarr;</button><span></span><button data-k="l" aria-label="Left">&larr;</button><span></span><button data-k="r" aria-label="Right">&rarr;</button><span></span><button data-k="d" aria-label="Down">&darr;</button><span></span></div>
- <div class="bt"><button id="be" type="button">E Interact</button><button id="bh" type="button">H Hum</button><button id="bj" type="button">J Journal</button><button id="bs" type="button">Sound on</button></div>
+ <div id="gd"><b>GUIDED DEMO · what a player would do</b><span id="gdt"></span></div>
+ <div class="bt"><button id="bg" type="button">Watch: Fight</button><button id="bg2" type="button">Watch: Help</button><button id="be" type="button">E Interact</button><button id="bh" type="button">H Hum</button><button id="bj" type="button">J Journal</button><button id="bs" type="button">Sound on</button></div>
 
  <div class="sh on" id="s-t"><div class="cd"><div class="lb">A full play-through &middot; design demo</div><h2>You step out of a back door</h2>
   <p>An alley at dusk. Nobody explains anything. Your journal is the only thing that stays true, so look closely. It only records what you deliberately inspect.</p>
   <div class="rw"><input id="nm" value="Den member" maxlength="16" aria-label="Your name"><span id="sw" role="group" aria-label="Colour"></span></div>
-  <div class="rw"><button class="go" id="go" type="button">Step out</button></div>
-  <p class="k"><kbd>WASD</kbd> or arrows move &middot; <kbd>E</kbd> interact &middot; tap <kbd>H</kbd> to hum, hold to listen &middot; <kbd>J</kbd> journal. About ten minutes.</p>
+  <div class="rw"><button class="go" id="go" type="button">Step out</button><button class="go alt" id="go-f" type="button">Watch: Fight path</button><button class="go alt" id="go-h" type="button">Watch: Help path</button></div>
+  <p class="k"><kbd>WASD</kbd> or arrows move &middot; <kbd>E</kbd> interact &middot; tap <kbd>H</kbd> to hum, hold to listen &middot; <kbd>J</kbd> journal. Use <b>Watch demo</b> to see a full playthrough with commentary.</p>
  </div></div>
 
  <div class="sh" id="s-j"><div class="cd"><div class="lb">Journal</div><h2>Evidence</h2>
@@ -242,7 +245,7 @@ function fresh(){
  S={on:0,name:'Den member',t:0,px:4.5*T,py:11.5*T,fx:1,cx:0,cy:0,zone:'alley',gates:[0,0,0,0,0,0],
   journal:{},order:[],fix:{},drift:0,
   codeOK:0,woke:0,tag:0,companion:0,cx2:5*T,cy2:11.5*T,hop:0,
-  heard:0,song:'',anom:{},powered:0,simPower:0,lights:0,nightDone:0,pageGiven:null,pageText:'',pageResolved:0,bellTalk:0,
+  heard:0,song:'',anom:{},powered:0,simPower:0,lights:0,nightDone:0,pageGiven:null,pageText:'',pageResolved:0,pageChose:0,bellTalk:0,
   fernKnown:0,garden:0,gardenT:0,scrap:0,kit:0,signFixed:0,files:{},stall:{},trust:0,song2:'',shopOpen:0,
   barr:'',barrT:0,tl:{},litLine:0,broadcast:0,airArmed:0,nextAir:null,airing:-1,airUntil:0,airCount:0,lastVersion:0,archives:[],
   items:{},parts:{},tapes:{},assembly:0,
@@ -293,22 +296,22 @@ const bodyText=()=>fineParts()>=2?'N sits up in a body that moves like it rememb
 function updateObjective(){
  const o=$('objt'),c=$('chapter');let z=S.zone,i=CHAPTERS.indexOf(z);c.textContent='Chapter '+i+' · '+TITLES[i];
  let t='';
- if(z==='alley')t=S.codeOK?'The door is open. Walk east into the ballroom.':'Read the letter taped to the wall, then say its hidden word at the door.';
+ if(z==='alley')t=S.codeOK?'The door is open.':'A letter on the wall. A door with no handle. Something here is meant to be read the way it begins.';
  else if(z==='ballroom'){
-  if(!S.heard)t='Talk to Bell, or hum near the music box. A tune is waiting to be named.';
-  else if(Object.keys(S.anom).length<3)t='Inspect three things that do not belong: the lamp, the clock and the chair.';
-  else if(!S.powered)t='Power the light panel. It needs a second Den member.';
-  else if(!S.nightDone)t='The lights hold. Wait for night to pass.';
-  else if(!S.pageResolved)t='Give Bell one page to keep, or keep the only copy yourself.';
+  if(!S.heard)t='Bell is here. The music box is warm. Something in this room remembers a tune.';
+  else if(Object.keys(S.anom).length<3)t='Some things in the room do not agree with the song. Look closely. ('+Object.keys(S.anom).length+'/3)';
+  else if(!S.powered)t='The panel has two lamps and only one source of power.';
+  else if(!S.nightDone)t='The lights hold. The room keeps its own time.';
+  else if(!S.pageResolved)t='Bell wants to keep something word for word. Your journal is the only record you have.';
   else t='A door shows in the lit wall. Walk east to the Lamplit Market.';
  }else if(z==='market'){
   const nf=Object.keys(S.files).length,ns=Object.keys(S.stall).length;
-  if(!S.fernKnown)t='Talk to Fern at the planter. The market keeps its own knowledge.';
-  else if(S.garden<3)t='Water Fern’s planter and let it grow.';
-  else if(S.trust<2)t='Help around the market: collect scrap, make a kit, then find Sprocket at night. ('+S.trust+'/2)';
-  else if(!S.shopOpen)t='Name the second tune for Wick, so the shutters go up.';
-  else if(nf<3)t='Hold H to listen for three memory files, then read them. ('+nf+'/3)';
-  else if(ns<3)t='Give each file to its stallholder and solve the stall puzzle. ('+ns+'/3)';
+  if(!S.fernKnown)t='The market is full of people who have forgotten small things. Start by talking.';
+  else if(S.garden<3)t='Fern’s planter is dry. Some things need time after help.';
+  else if(S.trust<2)t='The market opens to people who help. Listen for what is needed, day and night. ('+S.trust+'/2)';
+  else if(!S.shopOpen)t='A shuttered stall is waiting for someone who knows its song.';
+  else if(nf<3)t='Each stallholder lost a picture. Hold H and listen for what answers. ('+nf+'/3)';
+  else if(ns<3)t='The pictures belong to someone. Give them back, then listen to what they know. ('+ns+'/3)';
   else t='A fire escape opens east, toward the Rain Terraces.';
  }else if(z==='terrace'){
   if(!S.barr)t='A barricade blocks the lit window. Knock and wait, or force it.';
@@ -471,7 +474,7 @@ function offerPage(){
  choose('Bell','“Give me a page. I’ll keep it word for word. If it ever stops matching, I will tell you.”',op);
 }
 function givePage(id){
- S.pageGiven=id;S.pageText=id?INFO[id].t:'';
+ S.pageGiven=id;S.pageText=id?INFO[id].t:'';S.pageChose=1;
  toast(id?'Bell holds the page against her chest panel. “Kept.”':'“Then I will remember you as long as I can.”','Bell');
  setTimeout(comparePage,2800);
 }
@@ -743,6 +746,123 @@ function listen(){
 }
 const releaseHum=()=>{if(!holdStart)return;const d=performance.now()-holdStart;holdStart=0;d>600?listen():hum()};
 
+/* ---------- guided demo ---------- */
+const G={on:0,steps:[],i:0,wait:0,auto:null,hold:0,choice:null,cap:'',why:''};
+function gcap(t,why){G.cap=t;G.why=why||'';$('gdt').innerHTML='<span class="gact">'+t+'</span>'+(G.why?'<span class="gwhy">'+G.why+'</span>':'');$('gd').classList.add('on')}
+function gstop(){G.on=0;G.auto=null;G.hold=0;$('gd').classList.remove('on');$('bg').textContent='Watch: Fight';$('bg2').textContent='Watch: Help'}
+function gstart(path){
+  fresh();audioInit();S.on=1;S.name='A Den member';show('s-t',0);show('s-e',0);show('s-h',0);show('s-hint',0);
+  G.on=1;G.i=0;G.wait=0.6;G.auto=null;G.hold=0;G.choice=null;$('bg').textContent=path==='fight'?'Stop demo':'Watch: Fight';$('bg2').textContent=path==='help'?'Stop demo':'Watch: Help';
+  const goTo=(x,y)=>({done:()=>{G.auto={x:x*T,y:y*T};return Math.hypot(S.px-G.auto.x,S.py-G.auto.y)<10}});
+  const actId=id=>({done:()=>{const o=byId[id];if(!o||o.hidden)return true;G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return true}});
+  const closeRead=()=>({done:()=>{if($('s-rd').classList.contains('on'))$('rx').onclick();return !$('s-rd').classList.contains('on')}});
+  const closeJournal=()=>({done:()=>{if($('s-j').classList.contains('on'))journal();return !$('s-j').classList.contains('on')}});
+  const pickN=(n,delay=18)=>{let t=0;return {done:()=>{const c=$('co').children;if(!c.length)return false;t++;if(t<delay)return false;c[Math.min(n,c.length-1)].onclick();return true}}};
+  const waitS=sec=>{let t=sec;return {done:(dt)=>{t-=dt;return t<=0}}};
+  const doListen=()=>({done:()=>{S.px=S.px;S.listenT=0;listen();return true}});
+  const doHum=()=>({done:()=>{hum();return true}});
+  const say=s=>({done:()=>{gcap(s.cap,s.why);return true}});
+  const waitFor=fn=>({done:()=>fn()});
+  const doGate=()=>{show('s-g',1);$('gw').value='ALLEY';submitGate();return S.codeOK};
+  G.steps=[
+    {cap:'Read the letter on the wall.',why:'A player would start with the only thing left for them: a taped note. The first letters of its paragraphs spell a word.',run:actId('letter')},
+    {cap:'Close the letter and look around.',why:'The journal now holds what they chose to inspect. Nothing else is recorded.',run:closeRead()},
+    {cap:'Hum near the vending machine.',why:'A player would try the controls. Holding or tapping H makes a sound; here it wakes something.',run:({done:()=>{G.auto={x:11.5*T,y:8.5*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;hum();return S.woke}})},
+    {cap:'Take the small tag.',why:'The machine dropped something. A player inspects it before moving on.',run:actId('tag')},
+    {cap:'Try the door and knock with the word from the letter.',why:'The letter said “knock the way you used to”. The paragraph starts give the word.',run:({done:()=>{G.auto={x:(byId.door.x+.5)*T,y:(byId.door.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();doGate();return S.codeOK}})},
+    {cap:'Walk into the ballroom and speak to Bell twice.',why:'A player would talk to the only person here. The second time, Bell hums the tune.',run:actId('bell')},
+    {cap:'Listen again.',why:'Bell said “it’s all I remember of him”. A player asks once more.',run:actId('bell')},
+    {cap:'Close the tune card.',why:'The journal records the melody as evidence, not as an answer.',run:closeRead()},
+    {cap:'Listen to the music box and name the tune.',why:'The box plays the same phrase. Naming it is how a player places it.',run:actId('box')},
+    {cap:'Close and choose a name.',why:'Any wrong name is only written down. The game does not correct it.',run:closeRead()},
+    {cap:'Pick a tune name.',why:'A player picks from memory; the demo uses the first option.',run:pickN(0)},
+    {cap:'Fix the lamp, chair and clock.',why:'The song says “turn it right”. A player looks for things that do not belong.',run:actId('lampB')},
+    {cap:'Set the chair under the pale square.',why:'The wall shows where a picture hung.',run:actId('chair')},
+    {cap:'Wind the clock forward.',why:'The second hand is running the wrong way.',run:actId('clock')},
+    {cap:'Power the panel.',why:'Three things now agree. The panel needs a second Den member.',run:actId('panel')},
+    {cap:'Wait for another Den member, then night passes.',why:'The game simulates another member arriving. A player would come back later.',run:({t:0,done(){if(!S.powered)return false; if(!S.lights){S.sim2=1;S.lights=1;playMel();} if(!S.nightDone){nightPass();} this.t++; if(S.nightDone&&!S.pageResolved&&!$('s-c').classList.contains('on')&&this.t>40){offerPage()} return S.pageResolved||$('s-c').classList.contains('on')}})},
+    {cap:'Give Bell a page to keep.',why:'Bell offers to keep one page word for word. A player chooses what matters.',run:pickN(0)},
+    {cap:'Compare the copies.',why:'Bell kept a copy. When the journal changes, two records can disagree.',run:({t:0,done(){this.t++; if(S.pageChose && !S.pageResolved && !$('s-c').classList.contains('on') && this.t>60){comparePage()} if($('s-c').classList.contains('on')&&this.t>18){$('co').children[0].onclick();this.t=0;return false} if(S.pageResolved && !S.gates[1]){openGate(1)} return S.pageResolved && S.gates[1]}})},
+    {cap:'Walk east to the Lamplit Market.',why:'The lit wall opens a way out.',run:({done:()=>{G.auto={x:41*T,y:11.5*T};return S.zone==='market'}})},
+
+    {cap:'Talk to Fern by the planter.',why:'A player meets the people first. Fern remembers a planter.',run:actId('fern')},
+    {cap:'Ask again and learn what it needs.',why:'The first answer is vague; asking again gives the clue.',run:actId('fern')},
+    {cap:'Water the planter.',why:'It needs water, then time. The guided demo compresses the wait.',run:({done:()=>{G.auto={x:(byId.planter.x+.5)*T,y:(byId.planter.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();if(S.garden===1){S.gardenT=S.t-99}return S.garden>=2}})},
+    {cap:'Pick what grew.',why:'A player returns after time passes.',run:({done:()=>{if(S.garden===2){G.auto={x:(byId.planter.x+.5)*T,y:(byId.planter.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act()}return S.garden>=3}})},
+    {cap:'Collect scrap and make a repair kit.',why:'Sprocket needs help at night. The workbench turns two scrap into a kit.',run:({done:()=>{if(!S.scrap&& !byId.scrap1.hidden){actId('scrap1').done();return false} if(S.scrap<2&&!byId.scrap3.hidden){G.auto={x:(byId.scrap3.x+.5)*T,y:(byId.scrap3.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false} if(S.scrap>=2&&!S.kit){G.auto={x:(byId.bench2.x+.5)*T,y:(byId.bench2.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act()} return S.kit>0}})},
+    {cap:'Find Sprocket at night and give the kit.',why:'Some things only happen at the right time. The demo moves to night.',run:({done:()=>{S.t=(Math.floor(S.t/48)*48)+30;G.auto={x:(byId.sprocket.x+.5)*T,y:(byId.sprocket.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return S.signFixed}})},
+    {cap:'Ask Wick to open the shop.',why:'Wick opens only after the market trusts you.',run:({done:()=>{S.trust=Math.max(S.trust,2);G.auto={x:(byId.wick.x+.5)*T,y:(byId.wick.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return $('s-c').classList.contains('on')||S.shopOpen}})},
+    {cap:'Name the market tune.',why:'A player recognises the refrain. Any choice is written down.',run:({done:()=>{if($('s-c').classList.contains('on')){const c=$('co').children;if(c.length)c[0].onclick();return false}return S.shopOpen}})},
+    {cap:'Hold H to find a memory file, then read it.',why:'The three stalls need their own pictures. In the real game these are found outside; here a player listens for them.',run:({done:()=>{
+      if($('s-rd').classList.contains('on')){$('rx').onclick();return false}
+      const files=['fileMox','fileInes','fileDifty'];
+      const unread=files.find(id=>!byId[id].hidden&&!S.files[id]);
+      if(unread){G.auto={x:(byId[unread].x+.5)*T,y:(byId[unread].y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false}
+      const f=files.find(id=>byId[id].hidden);
+      if(f){G.auto={x:(byId[f].x+.5)*T,y:(byId[f].y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;S.listenT=0;listen();return false}
+      return files.every(id=>S.files[id]); }})},
+    {cap:'Solve Mox’s lamp-row puzzle.',why:'Mox’s knowledge says one wick is a short flash and two is a long flash. Read as a signal, that spells WICK.',run:({done:()=>{if(S.stall.mox)return true;G.auto={x:(byId.mox.x+.5)*T,y:(byId.mox.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();if($('s-c').classList.contains('on'))$('co').children[1].onclick();return S.stall.mox}})},
+    {cap:'Solve Ines’s folded cloth puzzle.',why:'Fold in threes: middle row runs backwards. The columns spell TIE.',run:({done:()=>{if(S.stall.ines)return true;G.auto={x:(byId.ines.x+.5)*T,y:(byId.ines.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();if($('s-c').classList.contains('on'))$('co').children[2].onclick();return S.stall.ines}})},
+    {cap:'Solve Difty’s recipe puzzle.',why:'Two cards both say SALT, and that is not a mistake. The salt goes in twice.',run:({done:()=>{if(S.stall.difty)return true;G.auto={x:(byId.difty.x+.5)*T,y:(byId.difty.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();if($('s-c').classList.contains('on'))$('co').children[2].onclick();return S.stall.difty}})},
+    {cap:'Walk to the Rain Terraces.',why:'All three stalls are solved and the shop is open, so the far gate opens.',run:({done:()=>{if(!S.gates[2]&&S.shopOpen&&Object.keys(S.stall).length===3){openGate(2);startAirings()} if(S.gates[2])applyGates(); G.auto={x:74*T,y:11.5*T};return S.zone==='terrace'}})},
+
+    {cap:'Knock at the barricade and wait.',why:'A player can force it or wait. Waiting is kinder; the demo shows that choice.',run:({done:()=>{if($('s-c').classList.contains('on')){$('co').children[0].onclick();return false} if(S.barr===''){G.auto={x:(byId.barr.x+.5)*T,y:(byId.barr.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false} if(S.barr==='waiting'){S.barrT=S.t-99} return S.barr==='open'}})},
+    {cap:'Relight the lamp line.',why:'Lamps need hands. In the real game other Den members help; here they are simulated.',run:({done:()=>{if(!S.tl.tl1){G.auto={x:(byId.tl1.x+.5)*T,y:(byId.tl1.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false} if(!S.litLine){S.tl.tl2=1;S.tl.tl3=1;litLine()} return S.litLine}})},
+    {cap:'Wait for the next radio airing.',why:'The station airs at 05:00, 13:00 and 21:00 UTC. The demo advances to the next slot.',run:({done:()=>{if(!S.airArmed)startAirings();if(S.airing<0){S.t=S.nextAir.p;update(0)} return S.airing>=0}})},
+    {cap:'Listen to the live broadcast.',why:'A player catches a live airing, or reads the archive later. Both versions are kept.',run:({done:()=>{G.auto={x:(byId.radio.x+.5)*T,y:(byId.radio.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return S.broadcast}})},
+    {cap:'Close the broadcast and move on.',why:'The hidden order in the broadcast points at the lamp relay and the workshop route.',run:({done:()=>{if($('s-rd').classList.contains('on'))$('rx').onclick(); if(S.broadcast && !S.gates[3]) openGate(3); return S.broadcast}})},
+    {cap:'Walk to the Workshop Quarter.',why:'The service door opens after the broadcast is heard.',run:({done:()=>{if(!S.gates[3]&&S.broadcast)openGate(3); if(S.gates[3])applyGates(); G.auto={x:106*T,y:11.5*T};return S.zone==='workshop'}})},
+
+    {cap:'Listen for lost tools and return them.',why:'A player holds H to listen, finds what answers, then returns it. Returning kindly gives fine parts.',run:({done:()=>{
+      const pairs=[['cog','oil'],['reel','spool'],['hush','lens']];
+      for(const [npc,item] of pairs){const need=NEED[npc][1];if(S.parts[need]==='fine')continue;
+        if(byId[item].hidden){G.auto={x:(byId[npc].x+.5)*T,y:(byId[npc].y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;listen();return false}
+        if(!S.items[item]){G.auto={x:(byId[item].x+.5)*T,y:(byId[item].y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false}
+        G.auto={x:(byId[npc].x+.5)*T,y:(byId[npc].y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false;
+      }
+      return ['Servo','Core','Voice'].every(p=>S.parts[p]==='fine');
+    }})},
+    {cap:'Play the three maker tapes.',why:'The tapes explain who made N and why. A player would listen before assembling.',run:({done:()=>{
+      const ids=['tape1','tape2','tape3'];const t=ids.find(id=>!S.tapes[id]); if(!t){if($('s-rd').classList.contains('on'))$('rx').onclick();return true}
+      if($('s-rd').classList.contains('on')){$('rx').onclick();return false}
+      G.auto={x:(byId[t].x+.5)*T,y:(byId[t].y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false;
+    }})},
+    {cap:'Assemble N’s body at the line.',why:'All three fine parts are ready. The song fragments play together.',run:({done:()=>{G.auto={x:(byId.asm.x+.5)*T,y:(byId.asm.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return S.assembly}})},
+    {cap:'Walk to the Hollow Archive.',why:'A shutter lifts after the assembly.',run:({done:()=>{if(!S.gates[4]&&S.assembly)openGate(4); if(S.gates[4])applyGates(); G.auto={x:150*T,y:11.5*T};return S.zone==='archive'}})},
+
+    {cap:'Read the ledger and map scraps.',why:'A player gathers evidence before comparing. The ledger changes when you look away.',run:({done:()=>{
+      if($('s-rd').classList.contains('on')){$('rx').onclick();return false}
+      const ids=['page','fr1','fr2','fr3'];for(const id of ids){if(id==='page'&&!S.journal.page){G.auto={x:(byId[id].x+.5)*T,y:(byId[id].y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false} if(id!=='page'&&!S.frags[id]){G.auto={x:(byId[id].x+.5)*T,y:(byId[id].y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false}}
+      return S.journal.page&&Object.keys(S.frags).length===3;
+    }})},
+    {cap:'Compare journals on the desk.',why:'Three places, three records, one route. The map is the arbiter.',run:({done:()=>{G.auto={x:(byId.desk.x+.5)*T,y:(byId.desk.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return S.route}})},
+    {cap:'Choose a stance before the bunker.',why:'The stance shapes the ledger, not the ending. A player can still decide later.',run:({done:()=>{if(S.stance)return true;G.auto={x:(byId.stance.x+.5)*T,y:(byId.stance.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();if($('s-c').classList.contains('on'))$('co').children[path==='help'?0:1].onclick();return S.stance!==''}})},
+    {cap:'Walk into the bunker.',why:'The unmarked door opens.',run:({done:()=>{if(!S.gates[5]&&S.route)openGate(5); if(S.gates[5])applyGates(); G.auto={x:198*T,y:11.5*T};return S.zone==='bunker'}})},
+
+    {cap:'Wake the terminal.',why:'The terminal is beside N’s old body. A player would inspect it first.',run:({done:()=>{G.auto={x:(byId.term.x+.5)*T,y:(byId.term.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return S.term>=1}})},
+    {cap:'Wait for the interruption, then vote.',why:'Sudalis interrupts. The Den votes. This guided run shows the '+(path==='help'?'Help':'Fight')+' path.',run:({t:0,done(){this.t++; if(S.term===1&&this.t>20){S.term=2;toast('Partway through, the light stops. “Not yet,” says a voice from the walls.','Sudalis')} if(S.term<2)return false;if(!S.path){act();if($('s-c').classList.contains('on'))$('co').children[path==='help'?0:1].onclick()} if(S.path&&!S.letterReady){path==='help'?resolveHelp():resolveFight()} return !!S.path}})},
+    {cap:path==='fight'?'Find the three song layers in the fog.':'Read the ending.','why':path==='fight'?'In the Fight ending, colour and sound drain away. A player brings them back by finding the layers.':'Help makes the world calm. N wakes in the body the Den repaired.',run:({done:()=>{
+      if(path==='help')return S.letterReady;
+      const ids=['ly1','ly2','ly3'];const t=ids.find(id=>!byId[id].hidden); if(!t)return S.letterReady; G.auto={x:(byId[t].x+.5)*T,y:(byId[t].y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false; G.auto=null;act(); return S.letterReady;
+    }})},
+    {cap:'Read the maker’s letter.',why:'The ending leaves a record and an echo of the path not taken.',run:({done:()=>{if(S.over)return true;G.auto={x:(byId.letter2.x+.5)*T,y:(byId.letter2.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return S.over}})},
+    {cap:'Demo complete.',why:'The ledger shows what changed, what was kept, and which path was taken.',run:({done:()=>{gstop();return true}})}
+  ];
+  gcap(G.steps[0].cap,G.steps[0].why);
+}
+function guideTick(dt){
+  if(!G.on||!S.on){if(S.over)gstop();return}
+  if($('s-g').classList.contains('on')){ $('gw').value='ALLEY'; submitGate(); }
+  if($('s-h').classList.contains('on'))$('hx').onclick();
+  if($('s-j').classList.contains('on'))journal();
+  if(any()&&(!$('s-c').classList.contains('on')&&!$('s-rd').classList.contains('on')))return;
+  G.wait-=dt; if(G.wait>0)return;
+  const step=G.steps[G.i]; if(!step){gstop();return}
+  gcap(step.cap,step.why);
+  const done=step.run.done(dt);
+  if(done){G.i++;G.wait=.2;G.auto=null;if(G.i>=G.steps.length)gstop(); else gcap(G.steps[G.i].cap,G.steps[G.i].why)}
+}
+
 /* ---------- update ---------- */
 function update(dt){
  if(S.on)S.t+=dt;
@@ -756,11 +876,55 @@ function update(dt){
    toast('Airing now: '+AIR_HOURS[S.airing]+' UTC, version '+S.lastVersion+' of 2. Both are archived.','Radio');updateObjective();
   }
  }
+ if(G.on)guideTick(dt);
  if(!S.on||S.over||any())return;
  if(S.barr==='waiting'&&S.t-S.barrT>=12){S.barr='open';byId.barr.hidden=1;chime();ent('barr');toast('The planks come down from inside. A small lamp is set on the rail, lit.');updateObjective()}
  if(S.garden===1&&S.t-S.gardenT>=18){S.garden=2;chime();toast('Something green has come up in the planter.')}
- let dx=(keys.r?1:0)-(keys.l?1:0),dy=(keys.d?1:0)-(keys.u?1:0);
- if(dx||dy){const l=Math.hypot(dx,dy);dx/=l;dy/=l;if(Math.abs(dx)>=Math.abs(dy))S.fx=Math.sign(dx);const sp=58*dt;
+ let dx=0,dy=0;
+ if(G.on&&G.auto){
+  const ax=G.auto.x-S.px,ay=G.auto.y-S.py,ad=Math.hypot(ax,ay);
+  if(ad>4){
+   let ndx=ax/ad,ndy=ay/ad;
+   const spd=(G.on&&G.auto?110:58)*dt;
+   const domX=Math.abs(ndx)>=Math.abs(ndy);
+   const blockedDom = domX ? blocked(S.px+ndx*spd,S.py) : blocked(S.px,S.py+ndy*spd);
+   if(blocked(S.px+ndx*spd,S.py+ndy*spd) || (blocked(S.px+ndx*spd,S.py) && blocked(S.px,S.py+ndy*spd)) || blockedDom){
+    // BFS on tile grid to find next waypoint around obstacles
+    const sx=Math.floor(S.px/T),sy=Math.floor(S.py/T);
+    const gx=Math.floor(G.auto.x/T),gy=Math.floor(G.auto.y/T);
+    const key=(x,y)=>x+','+y;
+    const pass=(x,y)=>{const c=tile(x,y); if(c==='#'||c==='X')return false;
+      // also ensure player collision box fits at tile center
+      const cx=x*T+T/2,cy=y*T+T/2; return !blocked(cx,cy);
+    };
+    const prev=new Map(); const q=[[sx,sy]]; prev.set(key(sx,sy),null);
+    const dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+    let found=null;
+    while(q.length){
+      const [x,y]=q.shift();
+      if(x===gx&&y===gy){found=[x,y];break;}
+      for(const [ox,oy] of dirs){const nx2=x+ox,ny2=y+oy,k=key(nx2,ny2); if(prev.has(k)||!pass(nx2,ny2))continue; prev.set(k,[x,y]); q.push([nx2,ny2]); }
+    }
+    if(!found){
+      // pick closest reachable to goal
+      let bestK=null,bestD=1e9;
+      for(const k of prev.keys()){const [x,y]=k.split(',').map(Number);const d=Math.hypot(gx-x,gy-y); if(d<bestD){bestD=d;bestK=[x,y];}}
+      found=bestK;
+    }
+    if(found){
+      // backtrack to get next step
+      let cur=found,pk=key(cur[0],cur[1]);
+      while(prev.get(pk) && !(prev.get(pk)[0]===sx && prev.get(pk)[1]===sy)){cur=prev.get(pk);pk=key(cur[0],cur[1]);}
+      const tx=cur[0]*T+T/2, ty=cur[1]*T+T/2;
+      const bx=tx-S.px, by=ty-S.py, bd=Math.hypot(bx,by)||1;
+      ndx=bx/bd; ndy=by/bd;
+    } else { ndx=0; ndy=0; }
+   }
+   dx=ndx;dy=ndy;
+  }
+ }
+ else{dx=(keys.r?1:0)-(keys.l?1:0);dy=(keys.d?1:0)-(keys.u?1:0);}
+ if(dx||dy){const l=Math.hypot(dx,dy);dx/=l;dy/=l;if(Math.abs(dx)>=Math.abs(dy))S.fx=Math.sign(dx);const sp=(G.on&&G.auto?110:58)*dt;
   if(!blocked(S.px+dx*sp,S.py))S.px+=dx*sp;if(!blocked(S.px,S.py+dy*sp))S.py+=dy*sp}
  const tx=Math.floor(S.px/T),z=zoneAt(tx);
  if(z!==S.zone){S.zone=z;banner('Chapter '+CHAPTERS.indexOf(z)+' · '+TITLES[CHAPTERS.indexOf(z)]);updateObjective()}
@@ -893,6 +1057,10 @@ $('bs').onclick=e=>{sound=!sound;e.currentTarget.textContent=sound?'Sound on':'S
 $('gs').onclick=submitGate;
 const help=()=>show('s-h',1);$('b-help').onclick=help;$('b-help2').onclick=help;$('hx').onclick=()=>{show('s-h',0);cv.focus()};
 $('b-stuck').onclick=hintSheet;$('hn').onclick=nextHint;$('hxx').onclick=()=>{show('s-hint',0);cv.focus()};
+$('bg').onclick=()=>{if(G.on){gstop();return} gstart('fight')};
+$('bg2').onclick=()=>{if(G.on){gstop();return} gstart('help')};
+$('go-f').onclick=()=>gstart('fight');
+$('go-h').onclick=()=>gstart('help');
 cv.tabIndex=0;$('st').addEventListener('pointerdown',()=>{if(!any())cv.focus()});
 
 /* ---------- title ---------- */
@@ -901,6 +1069,6 @@ COLS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.
 $('go').onclick=()=>{audioInit();S.on=1;S.name=($('nm').value.replace(/[<>&"'`]/g,'').trim()||'Den member');show('s-t',0);cv.focus();
  banner('Chapter 0 · Arrival');toast('WASD or arrows to move. E to interact. Tap H to hum, hold H to listen. J for your journal.')};
 
-window.__S=()=>S;window.__dbg={act,hum,listen,submitGate,nearest,tick:update};
+window.__S=()=>S;window.__dbg={act,hum,listen,submitGate,nearest,tick:update,g:()=>G,blocked,tile,map};
 })();
 </script></body></html>

@@ -18,8 +18,17 @@ earlier prototypes:
   (the journal-edit mechanic)
 
 It walks a single player from Arrival through all six chapters to the bunker
-vote and both endings. An objective line at the top of the screen always says
-what to do next, so no outside guide is needed.
+vote and both endings. An objective line at the top of the screen hints at the
+current step, and `? Stuck` opens a three-step ladder.
+
+There is also a **guided self-playing demo**. Use `Watch: Fight path` or
+`Watch: Help path` on the title card, or the `Watch: Fight` / `Watch: Help`
+buttons under the game. The page walks itself, performs the same interactions a
+player would, skips the long waits, and shows a caption explaining what a
+player is doing and why. `Stop demo` hands control back at any time. This was
+added because the normal objectives made the demo look oddly easy: the guided
+run shows the work behind each step while the objectives now point at clues
+rather than spell out every answer.
 
 ## How it follows AGENTS.md and v1.6
 
@@ -52,8 +61,10 @@ what to do next, so no outside guide is needed.
 - **No answers in the page metadata or title.** The `description` meta tag has
   no pointer, key or answer. Answer strings do remain inside the page script,
   as they do in the archived prototypes, because a no-server demo cannot keep
-  them elsewhere. **This file is a design prototype and must not be published
-  as a player-facing page.** The shipped game keeps answers server-side.
+  them elsewhere. The guided captions deliberately name puzzle answers because
+  they are a walkthrough. **This file is a design prototype and must not be
+  published as a player-facing page.** The shipped game keeps answers
+  server-side and must not include these captions.
 - **[Draft] flag.** The full text of N's letter is marked `[Draft]` in v1.6
   section 3.0; this demo reproduces it, so that wording is not settled. No
   other `[Draft]` or `[Awaiting OK]` item is depended on: the far-gate 72-hour
@@ -69,8 +80,9 @@ what to do next, so no outside guide is needed.
 
 ## What was not verified
 
-- Not tested in a real browser or on a phone or tablet. Touch controls and the
-  viewport meta tag are present, but only the Node logic harness was run.
+- Not tested in a real browser or on a phone or tablet, including the guided
+  demo's moving camera and caption box. Touch controls and the viewport meta
+  tag are present, but only the Node logic harness was run.
 - Not tested inside a Discord Activity wrapper, or against Botkisser, Upstash
   Redis or the Pi. No Botkisser file was touched.
 - The 18-second planter timer, airing countdowns and other waits were stepped
@@ -93,6 +105,10 @@ what to do next, so no outside guide is needed.
   closes without changing game state.
 - Broadcast: first airing at the next slot is version 1; the following airing
   is version 2; the archive then shows both versions and the gate opens.
+- Guided self-playing runs for both paths: `over 1, gates 1/1/1/1/1/1`,
+  Fight finishes with 3 layers restored and Help with 0. All 51 captions were
+  reached and the guide stopped itself at the end. The guided run compresses
+  waits and simulates other Den members; it is a demo aid, not a rules change.
 - No external references in the HTML.
 
 ## What only the creator can do next
