@@ -1,0 +1,21 @@
+{
+  "v": 2,
+  "id": "i_282q9a0j",
+  "type": "demo",
+  "title": "musical_memories_arc2_full_demo",
+  "folder": "Arc 2 package/Prototypes/Full Arc Demo",
+  "dx": {
+    "companions": []
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797725664638,
+    "updated": 1797725664638
+  },
+  "path": "Arc 2 package/Prototypes/Full Arc Demo/musical_memories_arc2_full_demo.html",
+  "files": {
+    "Arc 2 package/Prototypes/Full Arc Demo/musical_memories_arc2_full_demo.html": "6ec66148da7179bf5ad0e0e1ae7340e710c94b9b"
+  }
+}

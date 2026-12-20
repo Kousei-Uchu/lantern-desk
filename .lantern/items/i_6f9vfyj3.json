@@ -1,0 +1,21 @@
+{
+  "v": 2,
+  "id": "i_6f9vfyj3",
+  "type": "doc",
+  "title": "Wiki",
+  "folder": "Arc 2 package/Story",
+  "dx": {
+    "mode": "read"
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797725664638,
+    "updated": 1797725664638
+  },
+  "path": "Arc 2 package/Story/Wiki.md",
+  "files": {
+    "Arc 2 package/Story/Wiki.md": "c73d55b4182183cbc03ca131ed93d8c9524bf081"
+  }
+}
