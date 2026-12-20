@@ -1,0 +1,567 @@
+{
+  "title": "Listen Close",
+  "song_ends": 71.94,
+  "lines": [
+    {
+      "start": 0.0,
+      "words": [
+        {
+          "t": 0.0,
+          "w": "The"
+        },
+        {
+          "t": 0.75,
+          "w": "lamps"
+        },
+        {
+          "t": 1.5,
+          "w": "go"
+        },
+        {
+          "t": 1.88,
+          "w": "low"
+        },
+        {
+          "t": 2.25,
+          "w": "along"
+        },
+        {
+          "t": 3.38,
+          "w": "the"
+        },
+        {
+          "t": 3.75,
+          "w": "row,"
+        }
+      ],
+      "end": 4.5,
+      "stanza": 0,
+      "text": "The lamps go low along the row,"
+    },
+    {
+      "start": 4.5,
+      "words": [
+        {
+          "t": 4.5,
+          "w": "the"
+        },
+        {
+          "t": 5.25,
+          "w": "stall-cloths"
+        },
+        {
+          "t": 6.38,
+          "w": "fold,"
+        },
+        {
+          "t": 6.75,
+          "w": "the"
+        },
+        {
+          "t": 7.5,
+          "w": "bells"
+        },
+        {
+          "t": 7.88,
+          "w": "hang"
+        },
+        {
+          "t": 8.25,
+          "w": "slow."
+        }
+      ],
+      "end": 9.0,
+      "stanza": 0,
+      "text": "the stall-cloths fold, the bells hang slow."
+    },
+    {
+      "start": 9.0,
+      "words": [
+        {
+          "t": 9.0,
+          "w": "I"
+        },
+        {
+          "t": 9.75,
+          "w": "wipe"
+        },
+        {
+          "t": 10.5,
+          "w": "the"
+        },
+        {
+          "t": 10.88,
+          "w": "keys,"
+        },
+        {
+          "t": 11.25,
+          "w": "I"
+        },
+        {
+          "t": 12.0,
+          "w": "trim"
+        },
+        {
+          "t": 12.38,
+          "w": "the"
+        },
+        {
+          "t": 12.75,
+          "w": "flame,"
+        }
+      ],
+      "end": 13.5,
+      "stanza": 0,
+      "text": "I wipe the keys, I trim the flame,"
+    },
+    {
+      "start": 13.5,
+      "words": [
+        {
+          "t": 13.5,
+          "w": "and"
+        },
+        {
+          "t": 14.25,
+          "w": "call"
+        },
+        {
+          "t": 15.0,
+          "w": "the"
+        },
+        {
+          "t": 15.38,
+          "w": "quiet"
+        },
+        {
+          "t": 16.5,
+          "w": "by"
+        },
+        {
+          "t": 16.88,
+          "w": "its"
+        },
+        {
+          "t": 17.25,
+          "w": "name."
+        }
+      ],
+      "end": 18.0,
+      "stanza": 0,
+      "text": "and call the quiet by its name."
+    },
+    {
+      "start": 18.0,
+      "words": [
+        {
+          "t": 18.0,
+          "w": "Listen"
+        },
+        {
+          "t": 19.5,
+          "w": "close,"
+        },
+        {
+          "t": 19.88,
+          "w": "the"
+        },
+        {
+          "t": 20.25,
+          "w": "room"
+        },
+        {
+          "t": 21.0,
+          "w": "remembers."
+        }
+      ],
+      "end": 22.5,
+      "stanza": 1,
+      "text": "Listen close, the room remembers."
+    },
+    {
+      "start": 22.5,
+      "words": [
+        {
+          "t": 22.5,
+          "w": "Dust"
+        },
+        {
+          "t": 23.25,
+          "w": "keeps"
+        },
+        {
+          "t": 24.0,
+          "w": "the"
+        },
+        {
+          "t": 24.38,
+          "w": "shape"
+        },
+        {
+          "t": 24.75,
+          "w": "of"
+        },
+        {
+          "t": 25.5,
+          "w": "every"
+        },
+        {
+          "t": 26.25,
+          "w": "song."
+        }
+      ],
+      "end": 27.0,
+      "stanza": 1,
+      "text": "Dust keeps the shape of every song."
+    },
+    {
+      "start": 27.0,
+      "words": [
+        {
+          "t": 27.0,
+          "w": "Listen"
+        },
+        {
+          "t": 28.5,
+          "w": "close,"
+        },
+        {
+          "t": 28.88,
+          "w": "the"
+        },
+        {
+          "t": 29.25,
+          "w": "room"
+        },
+        {
+          "t": 30.0,
+          "w": "remembers"
+        }
+      ],
+      "end": 31.5,
+      "stanza": 1,
+      "text": "Listen close, the room remembers"
+    },
+    {
+      "start": 31.5,
+      "words": [
+        {
+          "t": 31.5,
+          "w": "who"
+        },
+        {
+          "t": 32.25,
+          "w": "played"
+        },
+        {
+          "t": 33.0,
+          "w": "here,"
+        },
+        {
+          "t": 33.38,
+          "w": "and"
+        },
+        {
+          "t": 33.75,
+          "w": "who"
+        },
+        {
+          "t": 34.5,
+          "w": "stayed"
+        },
+        {
+          "t": 35.25,
+          "w": "on."
+        }
+      ],
+      "end": 36.0,
+      "stanza": 1,
+      "text": "who played here, and who stayed on."
+    },
+    {
+      "start": 36.0,
+      "words": [
+        {
+          "t": 36.0,
+          "w": "Somewhere"
+        },
+        {
+          "t": 37.5,
+          "w": "past"
+        },
+        {
+          "t": 37.88,
+          "w": "the"
+        },
+        {
+          "t": 38.25,
+          "w": "last"
+        },
+        {
+          "t": 39.0,
+          "w": "of"
+        },
+        {
+          "t": 39.38,
+          "w": "the"
+        },
+        {
+          "t": 39.75,
+          "w": "lamps"
+        }
+      ],
+      "end": 40.5,
+      "stanza": 2,
+      "text": "Somewhere past the last of the lamps"
+    },
+    {
+      "start": 40.5,
+      "words": [
+        {
+          "t": 40.5,
+          "w": "is"
+        },
+        {
+          "t": 41.25,
+          "w": "someone"
+        },
+        {
+          "t": 42.0,
+          "w": "I"
+        },
+        {
+          "t": 42.38,
+          "w": "would"
+        },
+        {
+          "t": 42.75,
+          "w": "walk"
+        },
+        {
+          "t": 43.12,
+          "w": "the"
+        },
+        {
+          "t": 43.5,
+          "w": "dark"
+        },
+        {
+          "t": 43.88,
+          "w": "to"
+        },
+        {
+          "t": 44.25,
+          "w": "find."
+        }
+      ],
+      "end": 45.0,
+      "stanza": 2,
+      "text": "is someone I would walk the dark to find."
+    },
+    {
+      "start": 45.0,
+      "words": [
+        {
+          "t": 45.0,
+          "w": "I"
+        },
+        {
+          "t": 45.75,
+          "w": "leave"
+        },
+        {
+          "t": 46.12,
+          "w": "the"
+        },
+        {
+          "t": 46.5,
+          "w": "door"
+        },
+        {
+          "t": 46.88,
+          "w": "off"
+        },
+        {
+          "t": 47.25,
+          "w": "its"
+        },
+        {
+          "t": 48.0,
+          "w": "latch"
+        },
+        {
+          "t": 48.38,
+          "w": "tonight"
+        }
+      ],
+      "end": 49.5,
+      "stanza": 2,
+      "text": "I leave the door off its latch tonight"
+    },
+    {
+      "start": 49.5,
+      "words": [
+        {
+          "t": 49.5,
+          "w": "in"
+        },
+        {
+          "t": 50.25,
+          "w": "case"
+        },
+        {
+          "t": 50.62,
+          "w": "you're"
+        },
+        {
+          "t": 51.0,
+          "w": "only"
+        },
+        {
+          "t": 51.75,
+          "w": "a"
+        },
+        {
+          "t": 52.5,
+          "w": "step"
+        },
+        {
+          "t": 52.88,
+          "w": "behind."
+        }
+      ],
+      "end": 54.0,
+      "stanza": 2,
+      "text": "in case you're only a step behind."
+    },
+    {
+      "start": 54.0,
+      "words": [
+        {
+          "t": 54.0,
+          "w": "Listen"
+        },
+        {
+          "t": 55.5,
+          "w": "close,"
+        },
+        {
+          "t": 55.88,
+          "w": "the"
+        },
+        {
+          "t": 56.25,
+          "w": "room"
+        },
+        {
+          "t": 57.0,
+          "w": "remembers."
+        }
+      ],
+      "end": 58.5,
+      "stanza": 3,
+      "text": "Listen close, the room remembers."
+    },
+    {
+      "start": 58.5,
+      "words": [
+        {
+          "t": 58.5,
+          "w": "Dust"
+        },
+        {
+          "t": 59.25,
+          "w": "keeps"
+        },
+        {
+          "t": 60.0,
+          "w": "the"
+        },
+        {
+          "t": 60.38,
+          "w": "shape"
+        },
+        {
+          "t": 60.75,
+          "w": "of"
+        },
+        {
+          "t": 61.5,
+          "w": "every"
+        },
+        {
+          "t": 62.25,
+          "w": "song."
+        }
+      ],
+      "end": 63.0,
+      "stanza": 3,
+      "text": "Dust keeps the shape of every song."
+    },
+    {
+      "start": 63.0,
+      "words": [
+        {
+          "t": 63.0,
+          "w": "Listen"
+        },
+        {
+          "t": 64.5,
+          "w": "close,"
+        },
+        {
+          "t": 64.88,
+          "w": "the"
+        },
+        {
+          "t": 65.25,
+          "w": "room"
+        },
+        {
+          "t": 66.0,
+          "w": "remembers"
+        }
+      ],
+      "end": 67.5,
+      "stanza": 3,
+      "text": "Listen close, the room remembers"
+    },
+    {
+      "start": 67.5,
+      "words": [
+        {
+          "t": 67.5,
+          "w": "who"
+        },
+        {
+          "t": 68.25,
+          "w": "played"
+        },
+        {
+          "t": 69.0,
+          "w": "here,"
+        },
+        {
+          "t": 69.38,
+          "w": "and"
+        },
+        {
+          "t": 69.75,
+          "w": "who's"
+        },
+        {
+          "t": 70.5,
+          "w": "still"
+        },
+        {
+          "t": 71.25,
+          "w": "gone."
+        }
+      ],
+      "end": 71.94,
+      "stanza": 3,
+      "text": "who played here, and who's still gone."
+    }
+  ],
+  "note": "Times are seconds from the start of the file. The voice in the audio is wordless."
+}
