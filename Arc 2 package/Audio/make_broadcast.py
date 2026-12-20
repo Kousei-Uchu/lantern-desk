@@ -180,7 +180,10 @@ def loud_norm(wav, out, title, tmp, target=-18.0):
     """Two-pass linear loudness normalisation, then MP3."""
     cmd = ["ffmpeg", "-nostats", "-i", str(wav), "-af", f"loudnorm=I={target}:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"]
     err = subprocess.run(cmd, capture_output=True, text=True).stderr
-    m = json.loads(err[err.rindex("{"):])
+    # ffmpeg prints other JSON/stats; take the last JSON object
+    start = err.rindex("{")
+    dec = json.JSONDecoder()
+    m, _ = dec.raw_decode(err[start:])
     af = (f"loudnorm=I={target}:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
           f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", af, "-ar", str(SR),
