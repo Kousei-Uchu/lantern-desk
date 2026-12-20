@@ -1,0 +1,21 @@
+{
+  "v": 2,
+  "id": "i_7j3kbzvo",
+  "type": "doc",
+  "title": "README",
+  "folder": "Arc 2 package/Audio/Broadcast",
+  "dx": {
+    "mode": "read"
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797768489012,
+    "updated": 1797768489012
+  },
+  "path": "Arc 2 package/Audio/Broadcast/README.md",
+  "files": {
+    "Arc 2 package/Audio/Broadcast/README.md": "5509cd23241f12b430b16969b1d3f65b79da34d6"
+  }
+}

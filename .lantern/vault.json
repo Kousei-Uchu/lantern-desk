@@ -18,13 +18,89 @@
     "Arc 2 package/Prototypes/The Back Door",
     "Arc 2 package/Story/History",
     "Arc 2 package/Story/References",
-    "Arc 2 package/Prototypes/Full Arc Demo"
+    "Arc 2 package/Prototypes/Full Arc Demo",
+    "Arc 2 package/Audio",
+    "Arc 2 package/Audio/Broadcast",
+    "Arc 2 package/Audio/Broadcast/voice",
+    "Arc 2 package/Audio/Game Sounds"
   ],
   "gone": [
     "i_3phd8bjc",
     "i_fakz8qtr"
   ],
   "assets": {
+    "a_0w7mkidq": {
+      "id": "a_0w7mkidq",
+      "name": "make_vocal.py",
+      "type": "application/octet-stream",
+      "size": 7122,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/make_vocal.py"
+    },
+    "a_106dk37g": {
+      "id": "a_106dk37g",
+      "name": "Music box wind.flac",
+      "type": "audio/flac",
+      "size": 123980,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Music box wind.flac"
+    },
+    "a_2mm1651y": {
+      "id": "a_2mm1651y",
+      "name": "make_song.py",
+      "type": "application/octet-stream",
+      "size": 10892,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/make_song.py"
+    },
+    "a_2t7o728n": {
+      "id": "a_2t7o728n",
+      "name": "N hum wrong tune.flac",
+      "type": "audio/flac",
+      "size": 201210,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/N hum wrong tune.flac"
+    },
+    "a_2vdljac0": {
+      "id": "a_2vdljac0",
+      "name": "Hook A.flac",
+      "type": "audio/flac",
+      "size": 44669,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Hook A.flac"
+    },
+    "a_31hn5jx5": {
+      "id": "a_31hn5jx5",
+      "name": "Trapdoor.flac",
+      "type": "audio/flac",
+      "size": 147550,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Trapdoor.flac"
+    },
+    "a_32f9oeor": {
+      "id": "a_32f9oeor",
+      "name": "N hum ambient 40s.flac",
+      "type": "audio/flac",
+      "size": 229951,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/N hum ambient 40s.flac"
+    },
+    "a_3kuwkom8": {
+      "id": "a_3kuwkom8",
+      "name": "R-45 fork 2.flac",
+      "type": "audio/flac",
+      "size": 78052,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/R-45 fork 2.flac"
+    },
+    "a_3l1da3xw": {
+      "id": "a_3l1da3xw",
+      "name": "Music box key 5.flac",
+      "type": "audio/flac",
+      "size": 35698,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Music box key 5.flac"
+    },
     "a_45b4hr30": {
       "id": "a_45b4hr30",
       "name": "Listen Close draft.mid",
@@ -33,13 +109,181 @@
       "added": 1797550584625,
       "path": "Attachments/Listen Close draft.mid"
     },
+    "a_49sj8vgi": {
+      "id": "a_49sj8vgi",
+      "name": "make_broadcast.py",
+      "type": "application/octet-stream",
+      "size": 13990,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/make_broadcast.py"
+    },
+    "a_6puwvcsn": {
+      "id": "a_6puwvcsn",
+      "name": "Radio static loop.flac",
+      "type": "audio/flac",
+      "size": 1352703,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Radio static loop.flac"
+    },
+    "a_72k0rudz": {
+      "id": "a_72k0rudz",
+      "name": "N hum N-002.flac",
+      "type": "audio/flac",
+      "size": 173788,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/N hum N-002.flac"
+    },
+    "a_80uq3r3h": {
+      "id": "a_80uq3r3h",
+      "name": "Hook D.flac",
+      "type": "audio/flac",
+      "size": 46488,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Hook D.flac"
+    },
+    "a_8lt35gjc": {
+      "id": "a_8lt35gjc",
+      "name": "N hum N-001.flac",
+      "type": "audio/flac",
+      "size": 111404,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/N hum N-001.flac"
+    },
+    "a_9ul9ww4p": {
+      "id": "a_9ul9ww4p",
+      "name": "render_closing_song_soulx.ps1",
+      "type": "application/octet-stream",
+      "size": 7608,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/render_closing_song_soulx.ps1"
+    },
+    "a_abhv4stn": {
+      "id": "a_abhv4stn",
+      "name": "Listen Close.mp3",
+      "type": "audio/mpeg",
+      "size": 2361800,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Closing Song/Listen Close.mp3"
+    },
+    "a_axdnzwp9": {
+      "id": "a_axdnzwp9",
+      "name": "Counter bell.flac",
+      "type": "audio/flac",
+      "size": 50517,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Counter bell.flac"
+    },
+    "a_azfa10cy": {
+      "id": "a_azfa10cy",
+      "name": "make_vocal_ds.py",
+      "type": "application/octet-stream",
+      "size": 13158,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/make_vocal_ds.py"
+    },
+    "a_b2yon3f2": {
+      "id": "a_b2yon3f2",
+      "name": "N second hum.flac",
+      "type": "audio/flac",
+      "size": 114218,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/N second hum.flac"
+    },
+    "a_b4maxdua": {
+      "id": "a_b4maxdua",
+      "name": "Broadcast 2 window.mp3",
+      "type": "audio/mpeg",
+      "size": 5761275,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Broadcast/Broadcast 2 window.mp3"
+    },
+    "a_c0ojdvit": {
+      "id": "a_c0ojdvit",
+      "name": "N hum N-004.flac",
+      "type": "audio/flac",
+      "size": 113613,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/N hum N-004.flac"
+    },
+    "a_c31b2r0h": {
+      "id": "a_c31b2r0h",
+      "name": "Listen Close vocal stem (DiffSinger).flac",
+      "type": "audio/flac",
+      "size": 4131510,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Closing Song/Listen Close vocal stem (DiffSinger).flac"
+    },
+    "a_cyz97i5r": {
+      "id": "a_cyz97i5r",
+      "name": "Hook B.flac",
+      "type": "audio/flac",
+      "size": 45271,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Hook B.flac"
+    },
+    "a_d42vkwuz": {
+      "id": "a_d42vkwuz",
+      "name": "Door unlatch.flac",
+      "type": "audio/flac",
+      "size": 27752,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Door unlatch.flac"
+    },
+    "a_dixbv5a5": {
+      "id": "a_dixbv5a5",
+      "name": "R-45 fork 5.flac",
+      "type": "audio/flac",
+      "size": 77520,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/R-45 fork 5.flac"
+    },
+    "a_eixayfu3": {
+      "id": "a_eixayfu3",
+      "name": "Tuning fork.flac",
+      "type": "audio/flac",
+      "size": 69359,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Tuning fork.flac"
+    },
+    "a_en8you4v": {
+      "id": "a_en8you4v",
+      "name": "N hum chorus slow.flac",
+      "type": "audio/flac",
+      "size": 429453,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/N hum chorus slow.flac"
+    },
     "a_euweieub": {
       "id": "a_euweieub",
       "name": "04 Echo at Closing Time.mp3",
       "type": "audio/mpeg",
-      "size": 1775635,
+      "size": 2330476,
       "added": 1797652803803,
       "path": "Arc 2 package/Audio/04 Echo at Closing Time.mp3"
+    },
+    "a_f62d966f": {
+      "id": "a_f62d966f",
+      "name": "make_sounds.py",
+      "type": "application/octet-stream",
+      "size": 18960,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/make_sounds.py"
+    },
+    "a_fi3di6tv": {
+      "id": "a_fi3di6tv",
+      "name": "Music box key 6.flac",
+      "type": "audio/flac",
+      "size": 35712,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Music box key 6.flac"
+    },
+    "a_fzr0la2e": {
+      "id": "a_fzr0la2e",
+      "name": "Music box key 3.flac",
+      "type": "audio/flac",
+      "size": 35201,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Music box key 3.flac"
     },
     "a_g6oftyoo": {
       "id": "a_g6oftyoo",
@@ -49,6 +293,22 @@
       "added": 1797652803803,
       "path": "Arc 2 package/Audio/01 Tuning the Dark.mp3"
     },
+    "a_gfd2zj1k": {
+      "id": "a_gfd2zj1k",
+      "name": "make_vocal_soulx.py",
+      "type": "application/octet-stream",
+      "size": 9454,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/make_vocal_soulx.py"
+    },
+    "a_i8uesdak": {
+      "id": "a_i8uesdak",
+      "name": "Music box tune.flac",
+      "type": "audio/flac",
+      "size": 120383,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Music box tune.flac"
+    },
     "a_id9y3b5f": {
       "id": "a_id9y3b5f",
       "name": "05 Rain on Empty Stalls.mp3",
@@ -57,21 +317,213 @@
       "added": 1797652803803,
       "path": "Arc 2 package/Audio/05 Rain on Empty Stalls.mp3"
     },
+    "a_joe9zkk4": {
+      "id": "a_joe9zkk4",
+      "name": "Listen Close lyric timing.json",
+      "type": "application/json",
+      "size": 9526,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Closing Song/Listen Close lyric timing.json"
+    },
+    "a_k94t8axn": {
+      "id": "a_k94t8axn",
+      "name": "N answers N-009.flac",
+      "type": "audio/flac",
+      "size": 73134,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/N answers N-009.flac"
+    },
+    "a_kpqjlszc": {
+      "id": "a_kpqjlszc",
+      "name": "Music box key 1.flac",
+      "type": "audio/flac",
+      "size": 34057,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Music box key 1.flac"
+    },
+    "a_ksdpvol2": {
+      "id": "a_ksdpvol2",
+      "name": "N hum N-003.flac",
+      "type": "audio/flac",
+      "size": 64160,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/N hum N-003.flac"
+    },
+    "a_lqof7lak": {
+      "id": "a_lqof7lak",
+      "name": "Hook E.flac",
+      "type": "audio/flac",
+      "size": 46512,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Hook E.flac"
+    },
+    "a_nuh1g4k1": {
+      "id": "a_nuh1g4k1",
+      "name": "Bell hum.flac",
+      "type": "audio/flac",
+      "size": 420742,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Bell hum.flac"
+    },
+    "a_o79643kj": {
+      "id": "a_o79643kj",
+      "name": "N hum N-006.flac",
+      "type": "audio/flac",
+      "size": 130605,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/N hum N-006.flac"
+    },
+    "a_phql7t1n": {
+      "id": "a_phql7t1n",
+      "name": "Listen Close vocal stem.flac",
+      "type": "audio/flac",
+      "size": 3077025,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Closing Song/Listen Close vocal stem.flac"
+    },
+    "a_pqi9qnw4": {
+      "id": "a_pqi9qnw4",
+      "name": "N hum N-005.flac",
+      "type": "audio/flac",
+      "size": 216143,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/N hum N-005.flac"
+    },
+    "a_qn9bx9p5": {
+      "id": "a_qn9bx9p5",
+      "name": "make_arrangement.py",
+      "type": "application/octet-stream",
+      "size": 8800,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/make_arrangement.py"
+    },
+    "a_qnqhu3sp": {
+      "id": "a_qnqhu3sp",
+      "name": "Broadcast 1 banister spectrogram check.png",
+      "type": "image/png",
+      "size": 1310028,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Broadcast/Broadcast 1 banister spectrogram check.png"
+    },
+    "a_qoszkaj2": {
+      "id": "a_qoszkaj2",
+      "name": "Hook C.flac",
+      "type": "audio/flac",
+      "size": 45514,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Hook C.flac"
+    },
+    "a_ro8m9f0f": {
+      "id": "a_ro8m9f0f",
+      "name": "R-45 fork 3.flac",
+      "type": "audio/flac",
+      "size": 65531,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/R-45 fork 3.flac"
+    },
+    "a_rof3u6dx": {
+      "id": "a_rof3u6dx",
+      "name": "Music box key 4.flac",
+      "type": "audio/flac",
+      "size": 35321,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Music box key 4.flac"
+    },
+    "a_s15rub3d": {
+      "id": "a_s15rub3d",
+      "name": "Listen Close arrangement.mid",
+      "type": "audio/midi",
+      "size": 3971,
+      "added": 1797768489012,
+      "path": "Attachments/Listen Close arrangement.mid"
+    },
+    "a_su9ujgn5": {
+      "id": "a_su9ujgn5",
+      "name": "soulx_target.json",
+      "type": "application/json",
+      "size": 4484,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Closing Song/soulx_target.json"
+    },
+    "a_tzenj145": {
+      "id": "a_tzenj145",
+      "name": "manifest.json",
+      "type": "application/json",
+      "size": 7809,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/manifest.json"
+    },
+    "a_ut4rwrcw": {
+      "id": "a_ut4rwrcw",
+      "name": "Broadcast 2 window spectrogram check.png",
+      "type": "image/png",
+      "size": 1305606,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Broadcast/Broadcast 2 window spectrogram check.png"
+    },
+    "a_uxorg48a": {
+      "id": "a_uxorg48a",
+      "name": "Hook dull.flac",
+      "type": "audio/flac",
+      "size": 14613,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Hook dull.flac"
+    },
+    "a_we859xxd": {
+      "id": "a_we859xxd",
+      "name": "R-45 fork 1.flac",
+      "type": "audio/flac",
+      "size": 46117,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/R-45 fork 1.flac"
+    },
+    "a_weni4ryg": {
+      "id": "a_weni4ryg",
+      "name": "Listen Close (instrumental).mp3",
+      "type": "audio/mpeg",
+      "size": 2301002,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Closing Song/Listen Close (instrumental).mp3"
+    },
     "a_win1az18": {
       "id": "a_win1az18",
       "name": "02 Under the Awning.mp3",
       "type": "audio/mpeg",
-      "size": 1283484,
+      "size": 1293515,
       "added": 1797652803803,
       "path": "Arc 2 package/Audio/02 Under the Awning.mp3"
+    },
+    "a_wmsikxp3": {
+      "id": "a_wmsikxp3",
+      "name": "Music box key 2.flac",
+      "type": "audio/flac",
+      "size": 34616,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Music box key 2.flac"
+    },
+    "a_wvvs8xcu": {
+      "id": "a_wvvs8xcu",
+      "name": "R-45 fork 4.flac",
+      "type": "audio/flac",
+      "size": 103232,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/R-45 fork 4.flac"
     },
     "a_xmxrjwim": {
       "id": "a_xmxrjwim",
       "name": "make_music.py",
       "type": "application/octet-stream",
-      "size": 15912,
+      "size": 18704,
       "added": 1797652803803,
       "path": "Arc 2 package/Audio/make_music.py"
+    },
+    "a_zubnno3v": {
+      "id": "a_zubnno3v",
+      "name": "Broadcast 1 banister.mp3",
+      "type": "audio/mpeg",
+      "size": 5761277,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Broadcast/Broadcast 1 banister.mp3"
     },
     "a_zzm7da2m": {
       "id": "a_zzm7da2m",
@@ -80,6 +532,14 @@
       "size": 1464670,
       "added": 1797652803803,
       "path": "Arc 2 package/Audio/03 Night Market Hum.mp3"
+    },
+    "a_zzysrlwc": {
+      "id": "a_zzysrlwc",
+      "name": "Chime.flac",
+      "type": "audio/flac",
+      "size": 61559,
+      "added": 1797768489012,
+      "path": "Arc 2 package/Audio/Game Sounds/Chime.flac"
     }
   }
 }

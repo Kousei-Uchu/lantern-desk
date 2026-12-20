@@ -1,0 +1,21 @@
+{
+  "v": 2,
+  "id": "i_sdai0r1x",
+  "type": "doc",
+  "title": "README",
+  "folder": "Arc 2 package/Audio/Game Sounds",
+  "dx": {
+    "mode": "read"
+  },
+  "x": {
+    "tags": [],
+    "props": {},
+    "attachments": [],
+    "created": 1797768489012,
+    "updated": 1797768489012
+  },
+  "path": "Arc 2 package/Audio/Game Sounds/README.md",
+  "files": {
+    "Arc 2 package/Audio/Game Sounds/README.md": "5e5ea1f80b71818f31238c860c0cc104bfb67340"
+  }
+}
