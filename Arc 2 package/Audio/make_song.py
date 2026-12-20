@@ -15,6 +15,7 @@ The voice is a sung stem when one exists, first choice "Listen Close vocal stem 
 make_vocal_ds.py (a neural singing-voice model), then "Listen Close vocal stem.flac" from make_vocal.py (a speech
 model made to sing). Without either, the voice is wordless ("ooh" and "ah" only).
 """
+import bisect
 import json
 import re
 import subprocess
@@ -119,11 +120,25 @@ def check_against_script(lines):
     assert want == got, f"lyrics differ from v1.6:\n{want}\n{got}"
 
 
+def brighten(x):
+    """Lift the consonant range of the vocal stem (presence and air) so the words carry over the piano."""
+    from scipy.signal import butter, sosfilt
+    air = butter(2, 4500, "high", fs=SR, output="sos")
+    presence = butter(2, [1800, 4200], "band", fs=SR, output="sos")
+    return x + 0.7 * sosfilt(air, x) + 0.35 * sosfilt(presence, x)
+
+
 def build(with_voice):
     mid = mido.MidiFile(str(MIDI))
     tempo = next(m.tempo for m in mid.tracks[0] if m.type == "set_tempo")
     mel = read_track(mid.tracks[1], tempo)
     acc = read_track(mid.tracks[2], tempo)
+    lead_notes = read_track(mid.tracks[3], tempo) if len(mid.tracks) > 3 else []  # intro and interlude lead
+    line_starts = sorted(s for s, _, _, w in mel if w and w.startswith("/"))
+
+    def sec(t):  # which sung line a moment belongs to: -1 is the intro, an interlude counts as the line before it
+        return bisect.bisect_right(line_starts, t + 0.01) - 1
+
     end = max(s + d for s, d, _, _ in mel)
     total = end + 13.0
     mix = Mix(total)
@@ -140,14 +155,14 @@ def build(with_voice):
         sing = max(d, nxt - s - (0.02 if new_phrase else 0.05))
         if i + 1 == len(mel):
             sing = 5.0
-        refrain = 18 <= s < 27 or 27 <= s < 36 or 54 <= s < 72
-        mix.add(piano(m, min(sing, 3.0), vel=0.72 if refrain else 0.62), s, pan=0.05, gain=0.32 if sung else 0.5)
+        refrain = 4 <= sec(s) < 8 or sec(s) >= 12
+        mix.add(piano(m, min(sing, 3.0), vel=0.72 if refrain else 0.62), s, pan=0.05, gain=0.24 if sung else 0.5)
         if with_voice:
-            level = 0.33 if s < 18 else 0.5 if s < 36 else 0.45 if s < 54 else 0.7
+            level = 0.33 if sec(s) < 4 else 0.5 if sec(s) < 8 else 0.45 if sec(s) < 12 else 0.7
             if sung:
                 if not refrain:
                     continue
-                level *= 0.35  # a soft wordless choir under the sung lead in the refrains
+                level *= 0.28  # a soft wordless choir under the sung lead in the refrains
             vowel = "ah" if (m >= 74 and sing > 0.6) else "oh" if refrain else "oo"
             mix.add(voice(m, sing, vel=level, vowel=vowel), s, pan=-0.1)
             if refrain:
@@ -155,10 +170,14 @@ def build(with_voice):
 
     for i, (s, d, m, _) in enumerate(acc):
         mix.add(piano(m, 0.9, vel=0.36), s, pan=-0.25, gain=0.5)
+    for s, d, m, _ in lead_notes:
+        mix.add(piano(m, min(d * 1.3 + 0.4, 2.5), vel=0.62), s, pan=0.1, gain=0.42)
+        if sec(s) >= 0:  # the interlude: a wordless voice joins the piano
+            mix.add(voice(m, d * 1.2, vel=0.22, vowel="ah"), s, pan=-0.1)
     bars = [acc[i:i + 3] for i in range(0, len(acc), 3)]
     for bar in bars:
         s = bar[0][0]
-        refrain = 18 <= s < 36 or 54 <= s < 72
+        refrain = 4 <= sec(s) < 8 or sec(s) >= 12
         root = min(n[2] for n in bar)
         mix.add(piano(root - 12, 2.2, vel=0.42), s, pan=-0.1, gain=0.5)
         for n in bar:
@@ -167,15 +186,16 @@ def build(with_voice):
     if sung:
         lead, sr_ = sf.read(str(stem_path))
         assert sr_ == SR
-        g = 0.55 if "DiffSinger" in stem_path.name else 1.9  # the singing-voice stem is rendered louder
+        g = 0.7 if "DiffSinger" in stem_path.name else 1.9  # the singing-voice stem is rendered louder
+        if "DiffSinger" in stem_path.name:
+            lead = brighten(lead)  # the vocoder leaves little above 4 kHz, which is where consonants live
         mix.add(lead, 0.0, pan=-0.02, gain=g)
-        mix.add(lead * 0.35, 0.021, pan=0.25, gain=g * 0.74)  # a close, quiet double
     last = mel[-1]
     ring_to = last[0] + 5.0
     if with_voice:
         # N answers: a held note joins the last note of the song, then silence (N-009).
         mix.add(taper(hum(69, 3.6, vel=0.30), 0.4), ring_to - 1.4, pan=0.0)
-    left, right = reverb(mix, wet=0.28, rt60=2.2)
+    left, right = reverb(mix, wet=0.22, rt60=2.2)
     st = np.stack([left, right], axis=1)
     quiet = np.where(np.max(np.abs(st), axis=1) > 0.004)[0]
     st = st[: min(len(st), quiet[-1] + int(0.6 * SR))]

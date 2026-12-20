@@ -143,6 +143,8 @@ def build_timeline(syls, total):
         sc = on_len / clen(sy["on"]) if sy["on"] else 1.0
         t = sy["s"] - on_len
         prev_end = syls[i - 1]["e"] if i else 0.0
+        if i == 0 and sy["s"] > 1.0:  # a breath before the first word when an intro comes first
+            ev.append(("AP", max(0.05, t - 0.32)))
         if i and (sy["s"] - prev_end > 0.6 or syls[i - 1].get("breath")):  # a breath before a phrase after a rest
             ev.append(("AP", max(prev_end + 0.04, t - 0.24)))
         for p in sy["on"]:
@@ -169,7 +171,7 @@ def build_timeline(syls, total):
     return clean
 
 
-def f0_curve(words, n_frames, octave):
+def f0_curve(words, n_frames, octave, human=1.0):
     reseed(11)
     notes = [(s, s + d, m) for w in words for s, d, m in w["notes"]]
     t = np.arange(n_frames) * FT
@@ -179,17 +181,22 @@ def f0_curve(words, n_frames, octave):
     k = int(0.06 / FT)  # glide between notes
     midi = np.convolve(np.pad(midi, k, mode="edge"), np.ones(2 * k + 1) / (2 * k + 1), "valid")
     cents = np.zeros(n_frames)
+    for s, e, m in notes:  # every note sits a few cents off true, the way a voice does
+        cents[int(s / FT):int(e / FT)] += rng.normal(0, 5.0 * human)
     for s, e, m in notes:
         a, b = int(s / FT), int(e / FT)
         n = b - a
         if n < 4:
             continue
         age = np.arange(n) * FT
-        depth = np.clip((age - 0.3) / 0.5, 0, 1) * 26 * min(1.0, (e - s) / 0.9)
-        cents[a:b] += depth * np.sin(2 * np.pi * 5.4 * age + rng.uniform(0, 6.28))
+        depth = np.clip((age - 0.45) / 0.7, 0, 1) * 24 * min(1.0, (e - s) / 0.9) * (1 + human * rng.uniform(-0.25, 0.25))
+        rate = 5.4 + human * (rng.uniform(-0.5, 0.5) + 0.3 * np.sin(2 * np.pi * 0.35 * age))  # the rate drifts
+        phase = 2 * np.pi * np.cumsum(np.full(n, rate) * FT)
+        cents[a:b] += depth * np.sin(phase + rng.uniform(0, 6.28))
         sc = min(n, int(0.07 / FT))
-        cents[a:a + sc] -= np.linspace(45, 0, sc)
+        cents[a:a + sc] -= np.linspace(rng.uniform(25, 55) if human else 45, 0, sc)
     drift = np.convolve(rng.standard_normal(n_frames), np.ones(30) / 30, "same") * 6.0
+    drift += np.convolve(rng.standard_normal(n_frames), np.ones(5) / 5, "same") * 5.0 * human  # fast tremor
     return (440.0 * 2 ** ((midi + octave - 69) / 12.0 + (cents + drift) / 1200.0)).astype(np.float32)
 
 
@@ -197,13 +204,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--octave", type=int, default=0, help="semitones from the written pitch (-12 = an octave lower)")
     ap.add_argument("--speaker", default="fresh")
-    ap.add_argument("--steps", type=int, default=40, help="diffusion steps (more is slower and cleaner)")
+    ap.add_argument("--steps", type=int, default=100, help="diffusion steps (more is slower and cleaner)")
+    ap.add_argument("--consonants", type=float, default=1.3, help="scale consonant lengths (1.0 = the old render)")
+    ap.add_argument("--human", type=float, default=1.0, help="pitch imperfection and drifting vibrato (0 = the old render)")
+    ap.add_argument("--gender", type=float, default=0.0, help="model gender input, -1..1")
+    ap.add_argument("--velocity", type=float, default=1.0, help="model velocity input (consonant speed)")
     ap.add_argument("--only-lines", type=int, default=0, help="test: render only the first N lines")
     ap.add_argument("--out", default="")
     a = ap.parse_args()
     bank = Path(os.environ.get("TIGER_DIR", "."))
     if not (bank / "dsconfig.yaml").exists():
         bank = next(bank.glob("**/dsconfig.yaml")).parent
+    for k in LEN:
+        LEN[k] *= a.consonants
     dic = load_dictionary(bank)
     phon = (bank / "dsacoustic" / "phonemes.txt").read_text().split()
     pid = {p: i for i, p in enumerate(phon)}
@@ -225,7 +238,7 @@ def main():
     toks = [pid[p] for p, _ in ev]
     durs = [max(1, bounds[i + 1] - bounds[i]) for i in range(len(ev))]
     n_frames = sum(durs)
-    f0 = f0_curve(words, n_frames, a.octave)
+    f0 = f0_curve(words, n_frames, a.octave, a.human)
     spk = np.fromfile(bank / "dsacoustic" / f"tiger_{a.speaker}.emb", dtype=np.float32)
     opts = ort.SessionOptions()
     opts.intra_op_num_threads = os.cpu_count() or 1
@@ -238,7 +251,7 @@ def main():
     t0 = time.time()
     mel_out = ac.run(None, {
         "tokens": np.array([toks], dtype=np.int64), "durations": np.array([durs], dtype=np.int64),
-        "f0": f0[None], "gender": np.zeros((1, n_frames), np.float32), "velocity": np.ones((1, n_frames), np.float32),
+        "f0": f0[None], "gender": np.full((1, n_frames), a.gender, np.float32), "velocity": np.full((1, n_frames), a.velocity, np.float32),
         "spk_embed": np.tile(spk, (1, n_frames, 1)), "depth": np.array(depth, dtype=np.int64),
         "speedup": np.array(speedup, dtype=np.int64)})[0]
     print(f"acoustic model: {n_frames} frames, {len(toks)} phonemes, {time.time() - t0:.0f}s")
