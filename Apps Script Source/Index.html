@@ -1924,12 +1924,183 @@ VIEWER.home = host => {
     h('div', { class: 'vbody' }, dashboard));
 };
 VIEWER.library = host => { viewHead(host, 'Files', btn('Upload', 'ul', async () => { await uploadAssets(''); reopen(); }, 'sm pri'), btn('Download ZIP', 'dl', downloadFilesZip, 'sm')); body(host, h('div', { class: 'glist' }, Object.values(V.assets).map(a => assetCard(a, () => previewAsset(a))))); };
-VIEWER.graph = host => { viewHead(host, 'Graph'); buildIndex();
-  const n = itemList().map((i, k, a) => ({ i, x: Math.cos(k / a.length * 6.283) * 400, y: Math.sin(k / a.length * 6.283) * 400 })), by = Object.fromEntries(n.map(p => [p.i.id, p])), E = n.flatMap(p => (LINKS.out[p.i.id] || []).map(t => [p, by[t]])).filter(e => e[1]);
-  for (let s = 0; s < 200; s++) { for (const a of n) for (const b of n) if (a !== b) { const dx = a.x - b.x, dy = a.y - b.y, f = 900 / (dx * dx + dy * dy + 40); a.x += dx * f; a.y += dy * f; } for (const [a, b] of E) { const dx = (b.x - a.x) * .02, dy = (b.y - a.y) * .02; a.x += dx; a.y += dy; b.x -= dx; b.y -= dy; } for (const a of n) { a.x *= .99; a.y *= .99; } }
-  const m = Math.max(200, ...n.map(p => Math.max(Math.abs(p.x), Math.abs(p.y)))) + 60, b = body(host);
-  b.innerHTML = `<svg viewBox="${-m} ${-m} ${2 * m} ${2 * m}" style="width:100%;height:100%">` + E.map(([a, c]) => `<line x1="${a.x}" y1="${a.y}" x2="${c.x}" y2="${c.y}" stroke="var(--line)"/>`).join('') + n.map(p => `<g data-id="${p.i.id}" style="cursor:pointer"><circle cx="${p.x}" cy="${p.y}" r="7" fill="${TYPES[p.i.type].color}"/><text x="${p.x + 10}" y="${p.y + 4}" font-size="11" fill="currentColor">${esc(p.i.title.slice(0, 28))}</text></g>`).join('') + '</svg>';
-  b.onclick = e => { const g = e.target.closest('g'); if (g) openItem(g.dataset.id); }; };
+/* ---------- graph view: folders, files, headings, rows, chapters and cross-links ---------- */
+const GV = { sig: '', xy: {}, W: 3840, H: 2160,
+  COL: { root: '#ffffff', Story: '#b794f6', Planning: '#5ec8e5', 'Project Data': '#7ee08a', Characters: '#ffb86b', Fonts: '#ff7eb6', Music: '#f6e05e', Prototypes: '#ff8a65', archive: '#6b7089', Operational: '#4dd0c4', 'Apps Script Source': '#8ea0ff', hist: '#9aa3c7', future: '#9aa3c7', chapter: '#ffffff' },
+  EDGE: { tree: [.34, 1.5, '#8d93b8'], row: [.14, .7, '#8d93b8'], seq: [.2, .8, '#9aa3d6'], chain: [.8, 3, '#ffffff'], chapter: [.22, .8, '#c9b8ff'], xref: [.4, 1, '#7fd6ff'], char: [.07, .55, '#ffb86b'] },
+  WT: { tree: 1, row: .55, chain: 1.5, chapter: 1, xref: 1.6, char: .3, seq: 1.1 },
+  LEG: [['Story', 'Story'], ['Planning', 'Planning'], ['Project Data', 'Data'], ['Characters', 'Characters'], ['Fonts', 'Fonts'], ['Music', 'Music'], ['Prototypes', 'Prototype'], ['Operational', 'Operations'], ['Apps Script Source', 'Tools'], ['archive', 'Archive']],
+  HUB: new Set(['A2 Puzzle Cards', 'Puzzle Ledger', 'Cipher Toolkit', 'Plotline', 'Master Timeline', 'Gameplay Ledger', 'A2 Beats', 'A2 Companion Backlog', 'Characters', 'Players & Roles', 'Memory Ledger 1', 'Memory Ledger 2', 'Memory Ledger 3', 'Canon & Content Care', 'Hearthwild Implications', 'Open Questions', 'Build Plan', 'Arc 2 Planning', 'Arc 3 Planning', 'Outside Puzzle Platform Map', 'README_FILE_INDEX', 'README']),
+  HUBRE: /gameplay progression|story and progression|synopsis|tracker|back door|listen close/i };
+
+function graphBuild() {
+  const N = [], E = [], ix = {}, seen = new Set(), tx = {}, idn = {}, gby = {}, fileOf = {};
+  const add = (id, k, g, r, lab, tip, item) => { ix[id] = N.length; N.push({ id, k, g, r, lab: lab || '', tip: tip || lab || '', item: item || '' }); };
+  const link = (a, b, kind = 'tree') => { if (a === b || !(a in ix) || !(b in ix)) return; const i = ix[a], j = ix[b], key = i < j ? i + ',' + j : j + ',' + i; if (seen.has(key)) return; seen.add(key); E.push([i, j, kind, GV.WT[kind]]); };
+  const grp = it => { const p = String(it.folder || '').split('/').filter(Boolean); if (p[0] === 'Arc 2 package') p.shift(); return p[0] || ''; };
+  const gkey = g => g === 'Archive' ? 'archive' : g || 'Project Data';
+  const items = itemList().filter(i => !/^_|\.lantern/.test(i.title));
+  add('ROOT', 'root', 'root', 15, 'Arc 2'); add('ARC1', 'ctx', 'hist', 8, 'Arc 1'); add('ARC3', 'ctx', 'future', 7, 'Arc 3');
+  link('ROOT', 'ARC1'); link('ROOT', 'ARC3');
+  for (let i = 0; i < 7; i++) { add('CH' + i, 'chapter', 'chapter', 8, 'Chapter ' + i); link('ROOT', 'CH' + i, 'chapter'); if (i) link('CH' + (i - 1), 'CH' + i, 'chain'); }
+  [...new Set(items.map(grp).filter(Boolean))].sort().forEach(g => { add('F:' + g, 'folder', gkey(g), 9, g); link('ROOT', 'F:' + g); });
+  const mk = (id, k, g, r, tip, par, kind, item) => { add(id, k, g, r, '', tip, item); link(par, id, kind || 'row'); };
+  for (const it of items) {
+    const g0 = grp(it), g = gkey(g0), t = it.title, d = it.data || {}, fid = 'I:' + it.id, hub = g !== 'archive' && (GV.HUB.has(t) || GV.HUBRE.test(t));
+    add(fid, 'file', g, it.type === 'character' ? 5.5 : hub ? 6.5 : 3.6, (it.type === 'character' && g !== 'archive') || hub ? t : '', t, it.id);
+    link(g0 ? 'F:' + g0 : 'ROOT', fid, 'tree'); fileOf[fid] = it;
+    if (it.type === 'table' && d.cols) {
+      let prev = '';
+      (d.rows || []).forEach((r, i) => {
+        const cells = d.cols.map(c => String(r[c.id] ?? '').trim()), rn = fid + '#' + i;
+        mk(rn, 'row', g, 2.55, t + ': ' + cells.filter(Boolean).slice(0, 4).join(' · ').slice(0, 170), fid, 'row', it.id);
+        if (prev) link(prev, rn, 'seq'); prev = rn; tx[rn] = cells.join(' ');
+        if (/^[A-Z]{1,3}-?\d+$/.test(cells[0])) idn[cells[0]] = rn;
+        if (t === 'A2 Puzzle Cards' && /^\d+$/.test(cells[1] || '') && +cells[1] < 7) link('CH' + +cells[1], rn, 'chapter');
+        if (t === 'A2 Beats') { const m = /\b(?:Ch(?:apter)?\.? ?|CH ?)(\d)\b/.exec(cells.slice(0, 3).join(' ')); if (m && +m[1] < 7) link('CH' + m[1], rn, 'chapter'); }
+        if (/^(Plotline|Master Timeline|Gameplay Ledger)$/.test(t) && /Arc 1/.test(cells[0])) link('ARC1', rn, 'chapter');
+      });
+    } else if (d.text != null) {
+      tx[fid] = d.text; let prev = '';
+      [...d.text.matchAll(/^(#{1,4}) (.+)$/gm)].forEach((m, i) => { const hn = fid + '@' + i; mk(hn, 'head', g, (m[1].length > 2 ? 1.9 : 2.4) * 1.7, t + ': ' + m[2].slice(0, 150), fid, 'row', it.id); if (prev) link(prev, hn, 'seq'); prev = hn; tx[hn] = m[2]; });
+    } else if (it.type === 'font') {
+      let prev = ''; for (const gl of d.glyphs || []) { const gn = fid + '!' + gl.ch; mk(gn, 'glyph', g, 2.2, t + ' glyph ' + gl.ch, fid, 'row', it.id); if (prev) link(prev, gn, 'seq'); prev = gn; (gby[gl.ch] = gby[gl.ch] || []).push(gn); }
+    } else {
+      const sub = it.type === 'character' ? (d.fields || []).map(f => f.k) : it.type === 'rules' ? (d.rules || []).map(r => r.rule) : it.type === 'flow' ? (d.nodes || []).map(n => n.title) : it.type === 'tracker' ? d.steps || [] : [];
+      sub.slice(0, 60).forEach((s, i) => mk(fid + '.' + i, 'row', g, 2.55, t + ': ' + String(s).slice(0, 150), fid, 'row', it.id));
+    }
+  }
+  for (const a of Object.values(V.assets || {})) { const p = String(a.path || '').split('/').filter(Boolean); if (p[0] === 'Arc 2 package') p.shift(); const g0 = p.length > 1 ? p[0] : '', g = gkey(g0), fid = 'A:' + a.id; add(fid, 'file', g, /listen close/i.test(a.name || '') ? 6.5 : 3.6, /listen close/i.test(a.name || '') ? a.name.replace(/\.[^.]+$/, '') : '', a.name || 'File'); link(g0 && ('F:' + g0) in ix ? 'F:' + g0 : 'ROOT', fid, 'tree'); }
+  for (const ch in gby) { const L = gby[ch]; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) link(L[i], L[j], 'seq'); }
+  const arch = id => N[ix[id]].g === 'archive', pf = id => id.split(/[#@!.]/)[0];
+  for (const id in tx) { if (arch(id)) continue; for (const m of new Set(tx[id].match(/\b(PC-\d+|OQ-\d+|BL-?\d+|ML-?\d+)\b/g) || [])) { const t2 = idn[m]; if (t2 && pf(t2) !== pf(id)) link(id, t2, 'xref'); } }
+  const files = Object.keys(fileOf).filter(f => !arch(f));
+  for (const f of files) if (tx[f]) for (const f2 of files) { const s = fileOf[f2].title; if (f2 !== f && s.length > 6 && tx[f].includes(s.split('.')[0])) link(f, f2, 'xref'); }
+  const chars = {}; for (const f of Object.keys(fileOf)) if (fileOf[f].type === 'character') for (const n of ['Synergy', 'Sudalis', 'Bell', 'Botkisser', 'Nyvix', 'Tuner', 'Den']) if (fileOf[f].title.includes(n)) chars[n] = f;
+  for (const id in tx) { const k = N[ix[id]].k; if ((k !== 'row' && k !== 'head') || arch(id)) continue; for (const n in chars) if (new RegExp('\\b' + n + '\\b').test(tx[id])) link(id, chars[n], 'char'); }
+  for (const a in LINKS.out) for (const b of LINKS.out[a]) link('I:' + a, 'I:' + b, 'xref');
+  const T = t => Object.keys(fileOf).find(f => fileOf[f].title === t);
+  [['A2 Puzzle Cards', 'Cipher Toolkit'], ['A2 Puzzle Cards', 'Puzzle Ledger'], ['Build Plan', 'A2 Companion Backlog'], ['Build Plan', 'Open Questions']].forEach(([a, b]) => link(T(a), T(b), 'xref'));
+  return { N, E };
+}
+
+function gvLayout(N, E, init, iters, t0, step, frame, done) {
+  const n = N.length, k = .075, px = new Float64Array(n), py = new Float64Array(n), dx = new Float64Array(n), dy = new Float64Array(n);
+  let s = 42; const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+  N.forEach((o, i) => { const p = init[o.id]; px[i] = p ? p[0] : rnd(); py[i] = p ? p[1] : rnd(); });
+  let it = 0, dead = false; const dt = t0 / (iters + 1), W = GV.W, H = GV.H;
+  const place = () => { const q = (a, f) => { const b = [...a].sort((x, y) => x - y); return b[Math.floor(f * (b.length - 1))]; }, mx = q(px, .5), my = q(py, .5), x0 = q(px, .01) - mx, x1 = q(px, .99) - mx, y0 = q(py, .01) - my, y1 = q(py, .99) - my;
+    N.forEach((o, i) => { const u = Math.min(Math.max((px[i] - mx - x0) / (x1 - x0), -.03), 1.03), v = Math.min(Math.max((py[i] - my - y0) / (y1 - y0), -.03), 1.03); o.x = 110 + u * (W - 220); o.y = 90 + v * (H - 180); GV.xy[o.id] = [u, v]; }); };
+  const quad = () => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (let i = 0; i < n; i++) { x0 = Math.min(x0, px[i]); y0 = Math.min(y0, py[i]); x1 = Math.max(x1, px[i]); y1 = Math.max(y1, py[i]); }
+    const root = { x: x0, y: y0, s: Math.max(x1 - x0, y1 - y0) + 1e-6, m: 0, cx: 0, cy: 0, c: null, b: -1 };
+    const sub = (nd, i) => { const h = nd.s / 2, qx = px[i] >= nd.x + h ? 1 : 0, qy = py[i] >= nd.y + h ? 1 : 0, q = qy * 2 + qx; const c = nd.c[q] || (nd.c[q] = { x: nd.x + qx * h, y: nd.y + qy * h, s: h, m: 0, cx: 0, cy: 0, c: null, b: -1 }); put(c, i); };
+    const put = (nd, i) => { if (!nd.m) { nd.b = i; nd.m = 1; nd.cx = px[i]; nd.cy = py[i]; return; }
+      if (!nd.c) { if (nd.s < 1e-6) { nd.m++; return; } nd.c = [null, null, null, null]; const j = nd.b; nd.b = -1; sub(nd, j); }
+      nd.cx = (nd.cx * nd.m + px[i]) / (nd.m + 1); nd.cy = (nd.cy * nd.m + py[i]) / (nd.m + 1); nd.m++; sub(nd, i); };
+    for (let i = 0; i < n; i++) put(root, i); return root; };
+  const tick = () => {
+    if (dead) return;
+    for (let r = 0; r < step && it < iters; r++, it++) {
+      const t = t0 - it * dt, root = quad(); dx.fill(0); dy.fill(0);
+      for (let i = 0; i < n; i++) { let ax = 0, ay = 0;
+        const rep = nd => { if (!nd || !nd.m) return; let ex = px[i] - nd.cx, ey = py[i] - nd.cy, d2 = ex * ex + ey * ey;
+          if (!nd.c) { if (nd.b === i) return; if (d2 < 1e-6) { ex = (rnd() - .5) * .002; ey = (rnd() - .5) * .002; d2 = 1e-6; } const f = nd.m * k * k / d2; ax += ex * f; ay += ey * f; return; }
+          if (nd.s * nd.s < .64 * d2) { const f = nd.m * k * k / d2; ax += ex * f; ay += ey * f; return; }
+          for (const c of nd.c) rep(c); };
+        rep(root); dx[i] = ax; dy[i] = ay; }
+      for (const [a, b, , w] of E) { const ex = px[a] - px[b], ey = py[a] - py[b], f = w * Math.hypot(ex, ey) / k; dx[a] -= ex * f; dy[a] -= ey * f; dx[b] += ex * f; dy[b] += ey * f; }
+      for (let i = 0; i < n; i++) { const l = Math.max(Math.hypot(dx[i], dy[i]), .01); px[i] += dx[i] * t / l; py[i] += dy[i] * t / l; }
+    }
+    place(); frame(it / iters);
+    if (it < iters) requestAnimationFrame(tick); else done();
+  };
+  tick(); return () => { dead = true; };
+}
+
+function gvStyle() {
+  if (document.getElementById('gv-css')) return;
+  document.head.append(h('style', { id: 'gv-css' }, `.gv{background:radial-gradient(ellipse at 50% 48%,#232334 0,#101018 75%);overflow:hidden;color:#c9cde8;font-family:Inter,system-ui,sans-serif;user-select:none}
+.gv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}.gv canvas.drag{cursor:grabbing}
+.gv .ov{position:absolute;pointer-events:none}.gv #gt{top:14px;left:18px}.gv #gt b{display:block;font-size:30px;color:#fff;line-height:1.1}.gv #gt span{font-size:15px;color:#b9c0e8}
+.gv #gs{top:84px;left:18px;display:flex;gap:26px}.gv .st b{display:block;font-size:22px;color:#fff;line-height:1}.gv .st span{font-size:10px;color:#8f96bd;letter-spacing:.08em;text-transform:uppercase}
+.gv #gl{left:14px;bottom:14px;pointer-events:auto;display:flex;flex-direction:column;gap:2px;background:rgba(16,16,24,.62);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:8px 10px}
+.gv .lg{display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;min-height:22px}.gv .lg i{width:10px;height:10px;border-radius:50%}.gv .lg.off{opacity:.3}
+.gv #gc{top:12px;right:14px;pointer-events:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.gv #gc button,.gv #gq,.gv #gsel button{background:rgba(16,16,24,.7);color:#d3d8f5;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}.gv #gc button.on{background:rgba(120,130,200,.3)}
+.gv #gq{width:170px;cursor:text;outline:none}.gv #gq:focus{border-color:#7fd6ff}
+.gv #gtip{position:absolute;display:none;max-width:360px;pointer-events:none;background:rgba(16,16,24,.92);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:6px 10px;font-size:12px;color:#e6e9ff;z-index:3}
+.gv #gsel{right:14px;bottom:34px;pointer-events:auto;display:none;max-width:340px;background:rgba(16,16,24,.85);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 10px;font-size:12px;gap:10px;align-items:center;color:#e6e9ff}
+.gv #gh{right:14px;bottom:10px;font-size:11px;color:#6f7699}.gv #gbusy{top:50%;left:50%;transform:translate(-50%,-50%);font-size:13px;color:#8f96bd;letter-spacing:.06em}
+@media(max-width:700px){.gv #gs,.gv #gh{display:none}}`));
+}
+
+VIEWER.graph = host => {
+  viewHead(host, 'Graph'); buildIndex(); gvStyle();
+  const { N, E } = graphBuild(), wrap = h('div', { class: 'vbody gv' }), W = GV.W, H = GV.H, COL = GV.COL, colOf = g => COL[g] || '#9aa3c7';
+  const present = new Set(N.map(n => n.g)), nf = N.filter(n => n.k === 'file').length;
+  wrap.innerHTML = `<canvas></canvas><div class="ov" id="gt"><b>Lantern Desk</b><span>Musical Memories · Arc 2</span></div><div class="ov" id="gs">${[[N.length, 'Nodes'], [E.length, 'Links'], [nf, 'Files'], [7, 'Chapters']].map(([v, l]) => `<div class="st"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+<div class="ov" id="gl">${GV.LEG.filter(([g]) => present.has(g)).map(([g, l]) => `<div class="lg" data-g="${g}"><i style="background:${COL[g]}"></i>${l}</div>`).join('')}</div>
+<div class="ov" id="gc"><input id="gq" placeholder="Search nodes…" autocomplete="off"><button id="gf">Reset view</button><button id="gb" class="on">Labels</button><button id="ge" class="on">Links</button><button id="gr">Re-layout</button></div>
+<div class="ov" id="gsel"></div><div class="ov" id="gh">Drag to pan · scroll or pinch to zoom · click a node to trace its links · double-click to open</div><div class="ov" id="gbusy">Laying out…</div><div id="gtip"></div>`;
+  host.append(wrap);
+  const cv = wrap.querySelector('canvas'), ctx = cv.getContext('2d'), tip = wrap.querySelector('#gtip'), selEl = wrap.querySelector('#gsel'), q = wrap.querySelector('#gq');
+  const adj = N.map(() => []); E.forEach(([a, b]) => { adj[a].push(b); adj[b].push(a); });
+  const hidden = new Set(); let showL = true, showE = true, k = 1, tx = 0, ty = 0, dpr = 1, hover = -1, sel = -1, dirty = true, match = null, stop = null, raf = 0, wd = 1, ht = 1, fitted = false;
+  const vis = i => !hidden.has(N[i].g), BG = '#17171f';
+  const lsz = n => ({ root: 58, folder: 34, chapter: 32 }[n.k] || (n.r >= 6 ? 25 : 22));
+  const fit = () => { k = Math.min(wd / W, ht / H) * .98; tx = (wd - W * k) / 2; ty = (ht - H * k) / 2; dirty = true; };
+  const resize = () => { dpr = devicePixelRatio || 1; wd = wrap.clientWidth || 1; ht = wrap.clientHeight || 1; cv.width = wd * dpr; cv.height = ht * dpr; if (fitted) dirty = true; else fit(); };
+  const ro = new ResizeObserver(resize); ro.observe(wrap);
+  const act = () => sel >= 0 ? sel : hover;
+  function draw() {
+    dirty = false; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * tx, dpr * ty);
+    const a = act(); let A = null; if (a >= 0) { A = new Set(adj[a]); A.add(a); } const dim = !!(A || match), lit = i => (A && A.has(i)) || (match && match.has(i));
+    if (showE) { const by = {}; E.forEach(([x, y, kd]) => { if (vis(x) && vis(y)) (by[kd] = by[kd] || []).push([x, y]); });
+      for (const kd in by) { const [op, w, cl] = GV.EDGE[kd]; ctx.strokeStyle = cl; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.globalAlpha = dim ? op * .28 : op; ctx.beginPath(); const hi = [];
+        for (const [x, y] of by[kd]) { if (A && (x === a || y === a)) { hi.push([x, y]); continue; } ctx.moveTo(N[x].x, N[x].y); ctx.lineTo(N[y].x, N[y].y); } ctx.stroke();
+        if (hi.length) { ctx.globalAlpha = Math.min(1, op * 3 + .35); ctx.lineWidth = w * 1.8 + .6; ctx.strokeStyle = '#fff'; ctx.beginPath(); for (const [x, y] of hi) { ctx.moveTo(N[x].x, N[x].y); ctx.lineTo(N[y].x, N[y].y); } ctx.stroke(); } } }
+    N.forEach((n, i) => { if (n.r < 6 || !vis(i)) return; const c = colOf(n.g); ctx.fillStyle = c; ctx.globalAlpha = dim && !lit(i) ? .04 : .09; ctx.beginPath(); ctx.arc(n.x, n.y, n.r * 3, 0, 6.2832); ctx.fill(); ctx.globalAlpha *= 1.6; ctx.beginPath(); ctx.arc(n.x, n.y, n.r * 1.8, 0, 6.2832); ctx.fill(); });
+    const ord = N.map((_, i) => i).sort((x, y) => N[x].r - N[y].r);
+    for (const i of ord) { if (!vis(i)) continue; const n = N[i]; let al = /^(root|folder|chapter|file)$/.test(n.k) ? .95 : .78; if (n.g === 'archive') al *= .6; if (dim && !lit(i)) al *= .22;
+      ctx.globalAlpha = al; ctx.fillStyle = colOf(n.g); ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.2832); ctx.fill();
+      if (i === a || (match && match.has(i))) { ctx.globalAlpha = 1; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2 / k + .6; ctx.beginPath(); ctx.arc(n.x, n.y, n.r + 4 / k + 1, 0, 6.2832); ctx.stroke(); } }
+    if (showL) for (const i of ord) { const n = N[i]; if (!n.lab || !vis(i)) continue; const sz = lsz(n), f = Math.max(1, Math.min(3.2, 11 / (sz * k))), oy = n.y + (n.r + sz * .62 + 6) * Math.min(f, 1.6);
+      ctx.globalAlpha = dim && !lit(i) ? .3 : 1; ctx.font = `${sz * .85 * f}px Inter,system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 5 * f; ctx.strokeStyle = BG;
+      const t = n.lab.length > 28 ? n.lab.slice(0, 26).trimEnd() + '…' : n.lab; ctx.strokeText(t, n.x, oy); ctx.fillStyle = n.k === 'file' ? '#d3d8f5' : '#f2f4ff'; ctx.fillText(t, n.x, oy); }
+    ctx.globalAlpha = 1;
+  }
+  const loop = () => { if (dirty) draw(); raf = requestAnimationFrame(loop); }; loop();
+  const pick = (x, y) => { const wx = (x - tx) / k, wy = (y - ty) / k, R = 14 / k; let best = -1, bd = 1e9; N.forEach((n, i) => { if (!vis(i)) return; const d = Math.hypot(n.x - wx, n.y - wy) - n.r; if (d < R && d < bd) { bd = d; best = i; } }); return best; };
+  const zoomAt = (x, y, f) => { const nk = Math.max(.12, Math.min(14, k * f)); f = nk / k; tx = x - (x - tx) * f; ty = y - (y - ty) * f; k = nk; dirty = true; };
+  const rect = () => cv.getBoundingClientRect(), pos = e => { const r = rect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener('wheel', e => { e.preventDefault(); const [x, y] = pos(e); zoomAt(x, y, Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016))); }, { passive: false });
+  let drag = null, moved = 0, pinch = null; const ptrs = new Map();
+  const showSel = () => { if (sel < 0) { selEl.style.display = 'none'; return; } const n = N[sel]; selEl.style.display = 'flex'; selEl.innerHTML = `<span>${esc(n.tip)}</span>`; if (n.item) { const b = h('button', { onclick: () => openItem(n.item) }, 'Open'); selEl.append(b); } };
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, pos(e)); moved = 0; if (ptrs.size === 1) drag = [...pos(e), tx, ty]; else if (ptrs.size === 2) { const p = [...ptrs.values()]; pinch = [Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]), k]; drag = null; } });
+  cv.addEventListener('pointermove', e => { const [x, y] = pos(e); if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, [x, y]);
+    if (ptrs.size === 2 && pinch) { const p = [...ptrs.values()]; zoomAt((p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2, pinch[1] * Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) / pinch[0] / k); moved = 9; return; }
+    if (drag && ptrs.size === 1) { const ddx = x - drag[0], ddy = y - drag[1]; moved = Math.max(moved, Math.abs(ddx) + Math.abs(ddy)); if (moved > 4) { cv.classList.add('drag'); tx = drag[2] + ddx; ty = drag[3] + ddy; dirty = true; } }
+    else if (e.pointerType === 'mouse') { const i = pick(x, y); if (i !== hover) { hover = i; dirty = true; } if (i >= 0) { tip.textContent = N[i].tip; tip.style.display = 'block'; tip.style.left = Math.min(wd - 370, x + 14) + 'px'; tip.style.top = y + 16 + 'px'; } else tip.style.display = 'none'; } });
+  const up = e => { const [x, y] = pos(e); ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) { cv.classList.remove('drag'); if (moved <= 4) { const i = pick(x, y); sel = i >= 0 && i !== sel ? i : -1; showSel(); dirty = true; } drag = null; } };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', () => { if (hover >= 0) { hover = -1; dirty = true; } tip.style.display = 'none'; });
+  cv.addEventListener('dblclick', e => { const [x, y] = pos(e), i = pick(x, y); if (i >= 0 && N[i].item) openItem(N[i].item); else { sel = -1; showSel(); fit(); } });
+  wrap.querySelector('#gf').onclick = () => { sel = -1; showSel(); fit(); };
+  wrap.querySelector('#gb').onclick = e => { showL = !showL; e.target.classList.toggle('on', showL); dirty = true; };
+  wrap.querySelector('#ge').onclick = e => { showE = !showE; e.target.classList.toggle('on', showE); dirty = true; };
+  wrap.querySelectorAll('.lg').forEach(el => el.onclick = () => { const g = el.dataset.g; hidden.has(g) ? hidden.delete(g) : hidden.add(g); el.classList.toggle('off', hidden.has(g)); dirty = true; });
+  q.addEventListener('input', () => { const s = q.value.trim().toLowerCase(); if (!s) match = null; else { match = new Set(); N.forEach((n, i) => { if (vis(i) && n.tip.toLowerCase().includes(s)) match.add(i); }); } dirty = true; });
+  q.addEventListener('keydown', e => { if (e.key === 'Enter' && match && match.size) { const i = [...match][0], n = N[i]; k = Math.max(k, 1.6); tx = wd / 2 - n.x * k; ty = ht / 2 - n.y * k; sel = i; showSel(); dirty = true; } });
+  const key = e => { if (!wrap.isConnected || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return; if (e.key === 'f') fit(); if (e.key === 'Escape') { sel = -1; match = null; q.value = ''; showSel(); dirty = true; } };
+  addEventListener('keydown', key);
+  const busy = wrap.querySelector('#gbusy'), sig = N.length + ':' + E.length;
+  const run = full => { if (stop) stop(); busy.style.display = 'block'; const known = N.filter(n => GV.xy[n.id]).length, warm = !full && known > N.length * .8;
+    stop = gvLayout(N, E, full ? {} : GV.xy, warm ? 90 : 500, warm ? .02 : .1, 10, p => { busy.textContent = 'Laying out… ' + Math.round(p * 100) + '%'; if (!fitted) { fit(); } dirty = true; }, () => { busy.style.display = 'none'; GV.sig = sig; fitted = true; fit(); }); };
+  run(false);
+  wrap.querySelector('#gr').onclick = () => { fitted = false; run(true); };
+  return () => { cancelAnimationFrame(raf); ro.disconnect(); removeEventListener('keydown', key); if (stop) stop(); };
+};
+
 VIEWER.tools = host => { viewHead(host, 'Cipher bench'); const i = h('textarea', { rows: 4, placeholder: 'Type here' }), o = h('div', { class: 'col' }), sh = (s, n) => s.replace(/[a-z]/gi, c => { const b = c <= 'Z' ? 65 : 97; return String.fromCharCode((c.charCodeAt(0) - b + n) % 26 + b); });
   i.oninput = () => { const s = i.value; let b64 = ''; try { b64 = btoa(unescape(encodeURIComponent(s))); } catch (e) { } o.replaceChildren(...[['Atbash', s.replace(/[a-z]/gi, c => String.fromCharCode((c <= 'Z' ? 155 : 219) - c.charCodeAt(0)))], ['A1Z26', (s.toLowerCase().match(/[a-z]/g) || []).map(c => c.charCodeAt(0) - 96).join('-')], ['Reverse', [...s].reverse().join('')], ['Base64', b64], ['Binary', [...s].map(c => c.charCodeAt(0).toString(2).padStart(8, '0')).join(' ')], ...Array.from({ length: 25 }, (_, k) => ['Caesar ' + (k + 1), sh(s, k + 1)])].map(([l, v]) => h('div', { class: 'card' }, h('b', {}, l + ' '), h('span', { class: 'mono' }, v)))); };
   body(host, i, o); };
