@@ -144,7 +144,8 @@ def build(with_voice):
     total = end + 13.0
     mix = Mix(total)
     reseed(7)
-    stem_path = next((q for q in (OUT / "Listen Close vocal stem (SoulX).flac",
+    stem_path = next((q for q in (OUT / "Listen Close vocal stem (eSpeak).flac",
+                                  OUT / "Listen Close vocal stem (SoulX).flac",
                                   OUT / "Listen Close vocal stem (DiffSinger).flac",
                                   OUT / "Listen Close vocal stem.flac") if q.exists()),
                      OUT / "Listen Close vocal stem.flac")
@@ -158,20 +159,20 @@ def build(with_voice):
         if i + 1 == len(mel):
             sing = 5.0
         refrain = 4 <= sec(s) < 8 or sec(s) >= 12
-        mix.add(piano(m, min(sing, 3.0), vel=0.72 if refrain else 0.62), s, pan=0.05, gain=0.24 if sung else 0.5)
+        mix.add(piano(m, min(sing, 3.0), vel=0.72 if refrain else 0.62), s, pan=0.05, gain=0.3 if sung else 0.5)
         if with_voice:
             level = 0.33 if sec(s) < 4 else 0.5 if sec(s) < 8 else 0.45 if sec(s) < 12 else 0.7
             if sung:
                 if not refrain:
                     continue
-                level *= 0.28  # a soft wordless choir under the sung lead in the refrains
+                level *= 0.3  # a soft wordless choir under the sung lead in the refrains
             vowel = "ah" if (m >= 74 and sing > 0.6) else "oh" if refrain else "oo"
             mix.add(voice(m, sing, vel=level, vowel=vowel), s, pan=-0.1)
             if refrain:
                 mix.add(voice(m, sing, vel=level * 0.6, vowel=vowel), s + 0.012, pan=0.2)
 
     for i, (s, d, m, _) in enumerate(acc):
-        mix.add(piano(m, 0.9, vel=0.36), s, pan=-0.25, gain=0.5)
+        mix.add(piano(m, 0.9, vel=0.36), s, pan=-0.25, gain=0.95)
     for s, d, m, _ in lead_notes:
         mix.add(piano(m, min(d * 1.3 + 0.4, 2.5), vel=0.62), s, pan=0.1, gain=0.42)
         if sec(s) >= 0:  # the interlude: a wordless voice joins the piano
@@ -181,14 +182,14 @@ def build(with_voice):
         s = bar[0][0]
         refrain = 4 <= sec(s) < 8 or sec(s) >= 12
         root = min(n[2] for n in bar)
-        mix.add(piano(root - 12, 2.2, vel=0.42), s, pan=-0.1, gain=0.5)
+        mix.add(piano(root - 12, 2.2, vel=0.42), s, pan=-0.1, gain=0.9)
         for n in bar:
-            mix.add(pad(n[2] - 12, 2.25, vel=0.55 if refrain else 0.32), s, pan=0.0)
+            mix.add(pad(n[2] - 12, 2.25, vel=0.55 if refrain else 0.32), s, pan=0.0, gain=1.6)
 
     if sung:
         lead, sr_ = sf.read(str(stem_path))
         assert sr_ == SR
-        g = 0.7 if ("DiffSinger" in stem_path.name or "SoulX" in stem_path.name) else 1.9  # the singing-voice stem is rendered louder
+        g = (0.85 if "eSpeak" in stem_path.name else 0.7) if any(k in stem_path.name for k in ("eSpeak", "DiffSinger", "SoulX")) else 1.9  # the singing-voice stem is rendered louder
         if "DiffSinger" in stem_path.name:
             lead = brighten(lead)  # the vocoder leaves little above 4 kHz, which is where consonants live
         mix.add(lead, 0.0, pan=-0.02, gain=g)
