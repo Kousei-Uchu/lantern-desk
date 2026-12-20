@@ -114,12 +114,13 @@ instruments (`make_music.py`) and run from the repository root. Needs python3, n
 | --- | --- |
 | `make_music.py` | The five music-page tracks (chapter 2 outside puzzle). |
 | `make_song.py` | `Closing Song/`: "Listen Close" (sung lead, a faint wordless choir in the refrains, then N's hum joins the last note), an instrumental, and `Listen Close lyric timing.json` for the on-screen lines. |
+| `make_arrangement.py` | `Attachments/Listen Close arrangement.mid`, written from `Listen Close draft.mid` (kept as drafted): varied line rhythms, a short rest after lines 4, 8 and 12, a held last note with a slowing final bar. Pitches, lyrics, line starts (0, 4.5 ... 67.5 s) and the refrain lines 5, 7, 13, 15 are unchanged. Re-render order after changing it: `make_arrangement.py`, `make_music.py`, `make_vocal_ds.py` (needs the voicebank), `make_song.py`. |
 | `make_vocal_ds.py` | `Closing Song/Listen Close vocal stem (DiffSinger).flac`: the lyrics sung by DiffSinger with the TIGER DS v102 voicebank (free for non-commercial use, no redistribution: download it, never commit it). `make_vocal.py` is the older speech-model fallback. |
 | `make_sounds.py` | `Game Sounds/`: 37 FLAC files (N's hum phrasings, chime, music box, Bell's hum, hooks, fork, R-45 tones, static loop) plus `manifest.json` and a README. |
 | `make_broadcast.py` | `Broadcast/`: both radio broadcasts, with SECOND BENCH GREEN LIGHT drawn into the pauses in N's glyphs. Needs the voice lines (`Broadcast/voice/README.md`). |
 
 ### The music page
-- **Track 4** is read from `Attachments/Listen Close draft.mid`, so it follows the draft melody exactly, without words. The other four are original, instrumental, in the same key and mood.
+- **Track 4** is read from `Attachments/Listen Close arrangement.mid` (the draft retimed by `make_arrangement.py`: same pitches, lyrics, line starts and refrain rhythm), so it follows the song's melody exactly, without words. The other four are original, instrumental, in the same key and mood.
 - **Constraints (v1.6 section 5.0 and 5.6):** titles and order follow the music page spec; **only track 4** may contain the refrain note order (A C E E D C B A); the script asserts both. If the melody or arrangement changes, re-run it and **retest the note-order puzzle** (OQ-17).
 - 192 kbps MP3, about -16 LUFS, tagged.
 

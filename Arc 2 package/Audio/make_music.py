@@ -21,7 +21,7 @@ from scipy.signal import butter, fftconvolve, sosfilt
 SR = 44100
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-MIDI = ROOT / "Attachments" / "Listen Close draft.mid"
+MIDI = ROOT / "Attachments" / "Listen Close arrangement.mid"  # the draft retimed by make_arrangement.py
 REFRAIN = [69, 72, 76, 76, 74, 72, 71, 69]
 rng = np.random.default_rng(20261224)
 

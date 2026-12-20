@@ -84,14 +84,16 @@ def syllables(ph):
 
 
 def words_with_notes(mel):
-    words, cur, notes = [], "", []
+    words, cur, notes, new_line = [], "", [], False
     for start, dur, m, lyr in mel:
         piece = lyr.lstrip("/").strip()
+        if not notes:
+            new_line = lyr.startswith("/")
         notes.append((start, dur, m))
         if piece.endswith("-"):
             cur += piece[:-1]
             continue
-        words.append({"text": JOIN_FIX.get(cur + piece, cur + piece), "notes": notes})
+        words.append({"text": JOIN_FIX.get(cur + piece, cur + piece), "notes": notes, "new_line": new_line})
         cur, notes = "", []
     return words
 
@@ -102,8 +104,11 @@ def clen(ps):
 
 def assign(words, dic):
     """One entry per syllable: onset, vowel, coda, vowel start, end of its last note."""
-    out = []
-    for w in words:
+    out, line_no = [], 0
+    for wi, w in enumerate(words):
+        if w["new_line"] and wi:
+            line_no += 1
+            out[-1]["line_end"] = line_no  # the line that just finished is number line_no (1-based)
         sy = syllables(phonemes_for(w["text"], dic))
         notes = w["notes"]
         while len(sy) > len(notes):  # more syllables than notes: fold the extra one into the previous coda
@@ -112,26 +117,39 @@ def assign(words, dic):
             print(f"  note: {w['text']!r} has more syllables than notes; folded", file=sys.stderr)
         for k, (on, v, co) in enumerate(sy):
             last = notes[-1] if k == len(sy) - 1 else notes[k]
-            out.append({"on": list(on), "v": v, "co": list(co), "s": notes[k][0], "e": last[0] + last[1]})
+            out.append({"on": list(on), "v": v, "co": list(co), "s": notes[k][0], "e": last[0] + last[1],
+                        "line_end": 0})
     return out
 
 
+BREATH_TRIM = 0.30  # seconds taken off the last note of every second line, for an audible breath
+SHORT_TRIM = 0.10  # and off the other lines, for a clean gap without a breath
+
+
 def build_timeline(syls, total):
+    for i, sy in enumerate(syls):
+        if sy["line_end"]:
+            sy["breath"] = sy["line_end"] % 2 == 0
+            want = BREATH_TRIM if sy["breath"] else SHORT_TRIM
+            gap = syls[i + 1]["s"] - sy["e"] if i + 1 < len(syls) else want
+            sy["e"] -= max(0.0, want - gap)  # a written rest already gives the gap; trim only what is missing
     ev = [("SP", 0.0)]
     for i, sy in enumerate(syls):
         nxt = syls[i + 1] if i + 1 < len(syls) else None
+        if i == 0:  # leave room for the first word's opening consonant before the first beat
+            sy["s"] = max(sy["s"], min(clen(sy["on"]), 0.45 * max(0.1, sy["e"] - sy["s"])) + 0.03)
         span = max(0.1, sy["e"] - sy["s"])
         on_len = min(clen(sy["on"]), 0.45 * span)
         sc = on_len / clen(sy["on"]) if sy["on"] else 1.0
         t = sy["s"] - on_len
         prev_end = syls[i - 1]["e"] if i else 0.0
-        if i and sy["s"] - prev_end > 0.6:  # a breath before a phrase that follows a rest
-            ev.append(("AP", max(prev_end + 0.1, t - 0.28)))
+        if i and (sy["s"] - prev_end > 0.6 or syls[i - 1].get("breath")):  # a breath before a phrase after a rest
+            ev.append(("AP", max(prev_end + 0.04, t - 0.24)))
         for p in sy["on"]:
             ev.append((p, t))
             t += LEN[KIND[p]] * sc
         ev.append((sy["v"], sy["s"]))
-        connected = nxt is not None and nxt["s"] - sy["e"] < 0.25
+        connected = nxt is not None and nxt["s"] - sy["e"] < 0.25 and not sy["line_end"]
         co_len = min(clen(sy["co"]), 0.4 * span)
         sc = co_len / clen(sy["co"]) if sy["co"] else 1.0
         if connected:
