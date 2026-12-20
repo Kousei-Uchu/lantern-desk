@@ -11,7 +11,8 @@ Output, in "Arc 2 package/Audio/Closing Song/":
 
 The melody, accompaniment and timing are read from Attachments/Listen Close draft.mid, so the song
 follows the draft exactly (about 72 seconds). The lyric lines are checked against the lyrics in v1.6.
-Nothing is sung with words: the voice sings "ooh" and "ah" only.
+The voice is the sung stem from make_vocal.py (a speech model made to sing the lyrics) when
+"Listen Close vocal stem.flac" exists; without it the voice is wordless ("ooh" and "ah" only).
 """
 import json
 import re
@@ -22,9 +23,10 @@ from pathlib import Path
 
 import mido
 import numpy as np
+import soundfile as sf
 from scipy.io import wavfile
 
-from make_music import MIDI, ROOT, SR, Mix, bandpass, hum, hz, lowpass, pad, piano, reverb, rng
+from make_music import MIDI, ROOT, SR, Mix, bandpass, hum, hz, lowpass, pad, piano, reverb, reseed, rng
 
 OUT = Path(__file__).resolve().parent / "Closing Song"
 SCRIPT = ROOT / "Arc 2 package" / "Story" / "Musical Memories Arc 2- gameplay progression v1.6.md"
@@ -124,6 +126,9 @@ def build(with_voice):
     end = max(s + d for s, d, _, _ in mel)
     total = end + 13.0
     mix = Mix(total)
+    reseed(7)
+    stem_path = OUT / "Listen Close vocal stem.flac"
+    sung = with_voice and stem_path.exists()  # words sung by make_vocal.py, else the wordless voice below
 
     starts = [s for s, _, _, _ in mel]
     for i, (s, d, m, w) in enumerate(mel):
@@ -133,25 +138,34 @@ def build(with_voice):
         if i + 1 == len(mel):
             sing = 5.0
         refrain = 18 <= s < 27 or 27 <= s < 36 or 54 <= s < 72
-        mix.add(piano(m, min(sing, 3.0), vel=0.72 if refrain else 0.62), s, pan=0.05)
+        mix.add(piano(m, min(sing, 3.0), vel=0.72 if refrain else 0.62), s, pan=0.05, gain=0.32 if sung else 0.5)
         if with_voice:
             level = 0.33 if s < 18 else 0.5 if s < 36 else 0.45 if s < 54 else 0.7
+            if sung:
+                if not refrain:
+                    continue
+                level *= 0.35  # a soft wordless choir under the sung lead in the refrains
             vowel = "ah" if (m >= 74 and sing > 0.6) else "oh" if refrain else "oo"
             mix.add(voice(m, sing, vel=level, vowel=vowel), s, pan=-0.1)
             if refrain:
                 mix.add(voice(m, sing, vel=level * 0.6, vowel=vowel), s + 0.012, pan=0.2)
 
     for i, (s, d, m, _) in enumerate(acc):
-        mix.add(piano(m, 0.9, vel=0.36), s, pan=-0.25)
+        mix.add(piano(m, 0.9, vel=0.36), s, pan=-0.25, gain=0.5)
     bars = [acc[i:i + 3] for i in range(0, len(acc), 3)]
     for bar in bars:
         s = bar[0][0]
         refrain = 18 <= s < 36 or 54 <= s < 72
         root = min(n[2] for n in bar)
-        mix.add(piano(root - 12, 2.2, vel=0.42), s, pan=-0.1)
+        mix.add(piano(root - 12, 2.2, vel=0.42), s, pan=-0.1, gain=0.5)
         for n in bar:
             mix.add(pad(n[2] - 12, 2.25, vel=0.55 if refrain else 0.32), s, pan=0.0)
 
+    if sung:
+        lead, sr_ = sf.read(str(stem_path))
+        assert sr_ == SR
+        mix.add(lead, 0.0, pan=-0.02, gain=1.9)
+        mix.add(lead * 0.35, 0.021, pan=0.25, gain=1.4)  # a close, quiet double
     last = mel[-1]
     ring_to = last[0] + 5.0
     if with_voice:
@@ -195,7 +209,7 @@ def main():
         ln["stanza"] = i // 4
         ln["text"] = " ".join(w["w"] for w in ln["words"])
     data = {"title": "Listen Close", "song_ends": round(end, 2), "lines": lines,
-            "note": "Times are seconds from the start of the file. The voice in the audio is wordless."}
+            "note": "Times are seconds from the start of the file."}
     (OUT / "Listen Close lyric timing.json").write_text(
         json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("lyrics match v1.6:", len(lines), "lines")

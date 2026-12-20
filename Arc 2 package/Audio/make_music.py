@@ -26,6 +26,11 @@ REFRAIN = [69, 72, 76, 76, 74, 72, 71, 69]
 rng = np.random.default_rng(20261224)
 
 
+def reseed(k):
+    """Each track starts from its own fixed random state, so one track's change never moves another."""
+    rng.bit_generator.state = np.random.default_rng(20261224 + k).bit_generator.state
+
+
 def hz(m, cents=0.0):
     return 440.0 * 2 ** ((m - 69 + cents / 100.0) / 12.0)
 
@@ -38,13 +43,23 @@ def bandpass(x, lo, hi, order=2):
     return sosfilt(butter(order, [lo, hi], btype="band", fs=SR, output="sos"), x)
 
 
+def rubato(t):
+    """A slow, smooth drift in timing (seconds), so a track breathes instead of ticking on a grid."""
+    return 0.045 * np.sin(2 * np.pi * t / 19.0) + 0.025 * np.sin(2 * np.pi * t / 7.3 + 1.0)
+
+
 class Mix:
-    def __init__(self, seconds):
+    def __init__(self, seconds, human=False):
         self.n = int(seconds * SR)
         self.L = np.zeros(self.n)
         self.R = np.zeros(self.n)
+        self.human = human  # True: rubato, small timing slips and uneven touch
 
     def add(self, x, t, pan=0.0, gain=1.0):
+        if self.human:
+            t = t + rubato(t) + rng.normal(0, 0.009)
+            gain = gain * (1.0 + rng.normal(0, 0.07))
+            t = max(0.0, t)
         i = int(t * SR)
         if i >= self.n or i < 0:
             return
@@ -55,43 +70,67 @@ class Mix:
 
 
 def piano(m, dur, vel=0.7, cents=0.0):
+    """A soft felt-hammer upright: gentle attack, darker when played quietly, a quick first decay
+    into a long tail, three slightly detuned strings, and a pedal-like release. No hammer click."""
     f = hz(m, cents)
-    rel = 0.4
-    n = int((dur + rel + 0.1) * SR)
+    n = int((dur + 1.0) * SR)
     t = np.arange(n) / SR
-    tau0 = float(np.clip(3.4 * (261.6 / f) ** 0.55, 0.6, 5.5))
+    bright = 0.3 + 0.7 * vel ** 1.4
+    tau_slow = float(np.clip(4.2 * (261.6 / f) ** 0.5, 1.0, 7.0))
+    tau_fast = 0.7 * (261.6 / f) ** 0.35
     out = np.zeros(n)
-    for k in range(1, 14):
-        fk = k * f * np.sqrt(1 + 0.00025 * k * k)
-        if fk > 9500:
+    for k in range(1, 13):
+        fk = k * f * np.sqrt(1 + 0.00012 * k * k)
+        if fk > 7000:
             break
-        amp = k ** -1.1 * vel ** ((k - 1) * 0.15)
-        tau = tau0 / (1 + 0.9 * (k - 1) ** 0.8)
-        env = np.exp(-t / tau)
-        ph = rng.uniform(0, 2 * np.pi)
-        out += amp * env * (np.sin(2 * np.pi * fk * t + ph)
-                            + 0.55 * np.sin(2 * np.pi * (fk + 0.35 + 0.05 * k) * t + ph))
-    out *= 1 - np.exp(-t / 0.003)
-    hammer = lowpass(rng.standard_normal(n), 2500) * np.exp(-t / 0.012)
-    out += hammer * 0.03 * vel * (f / 261.6) ** -0.3
-    out *= np.where(t > dur, np.exp(-(t - dur) / 0.11), 1.0)
-    return out * vel * 0.3
+        amp = k ** -1.35 * np.exp(-(k - 1) * (1.15 - bright) * 0.5)
+        ef = np.exp(-t / (tau_fast / (1 + 0.5 * (k - 1))))
+        es = np.exp(-t / (tau_slow / (1 + 0.55 * (k - 1) ** 0.8)))
+        env = 0.55 * ef + 0.45 * es
+        for c in (-1.6, 0.0, 1.3):  # three strings, beating gently
+            fs = fk * 2 ** (c / 1200.0)
+            out += amp * env * np.sin(2 * np.pi * fs * t + rng.uniform(0, 2 * np.pi)) / 3.0
+    out *= 1 - np.exp(-t / 0.011)
+    out *= np.clip(t / 0.006, 0, 1)  # no sudden start
+    thud = lowpass(rng.standard_normal(n), 500) * np.exp(-t / 0.025)
+    out += thud * 0.05 * vel
+    out *= np.where(t > dur, np.exp(-(t - dur) / 0.32), 1.0)
+    out = lowpass(out, 6000, 1)
+    return out * vel * 0.68
 
 
 def pluck(m, dur, vel=0.6, cents=0.0):
+    """A nylon-string pluck: rounded attack, darker tone, a little body."""
     f = hz(m, cents)
-    n = int((dur + 0.5) * SR)
+    n = int((dur + 0.6) * SR)
     t = np.arange(n) / SR
     out = np.zeros(n)
-    for k in range(1, 15):
+    for k in range(1, 11):
         fk = k * f * np.sqrt(1 + 0.0002 * k * k)
-        if fk > 8500:
+        if fk > 6000:
             break
-        tau = (1.5 * (261.6 / f) ** 0.3) / (k ** 0.95)
-        out += (1.0 / k) * np.exp(-t / tau) * np.sin(2 * np.pi * fk * t + rng.uniform(0, 6.28))
-    out *= 1 - np.exp(-t / 0.002)
-    out *= np.where(t > dur, np.exp(-(t - dur) / 0.2), 1.0)
-    return out * vel * 0.35
+        tau = (1.7 * (261.6 / f) ** 0.3) / (k ** 0.9)
+        out += (1.0 / k ** 1.25) * np.exp(-t / tau) * np.sin(2 * np.pi * fk * t + rng.uniform(0, 6.28))
+    out *= 1 - np.exp(-t / 0.005)
+    out += lowpass(rng.standard_normal(n), 900) * np.exp(-t / 0.03) * 0.025
+    out *= np.where(t > dur, np.exp(-(t - dur) / 0.25), 1.0)
+    out = lowpass(out, 3800, 1)
+    return out * vel * 0.4
+
+
+def strings(m, dur, vel=0.4):
+    """A bowed-string bed: detuned voices, a slow bow, vibrato that blooms late. Low, warm, in the back."""
+    f = hz(m)
+    n = int((dur + 1.4) * SR)
+    t = np.arange(n) / SR
+    vib = 0.004 * np.sin(2 * np.pi * 5.0 * t + rng.uniform(0, 6)) * np.clip((t - 0.8) / 1.2, 0, 1)
+    out = np.zeros(n)
+    for c in (-9, -3, 4, 10):
+        ph = 2 * np.pi * np.cumsum(f * 2 ** (c / 1200.0) * (1 + vib)) / SR + rng.uniform(0, 6.28)
+        for k in range(1, 14):
+            out += np.sin(k * ph) / k ** 1.1
+    env = np.clip(t / 0.7, 0, 1) ** 1.5 * np.where(t > dur, np.exp(-(t - dur) / 0.55), 1.0)
+    return lowpass(out, 1600, 2) * env * vel * 0.07
 
 
 def flute(m, dur, vel=0.6):
@@ -171,7 +210,7 @@ def rain(seconds, level=0.2):
     return chans
 
 
-def reverb(mix, wet=0.25, rt60=1.8, dark=5200):
+def reverb(mix, wet=0.25, rt60=1.8, dark=5200, pre=0.022):
     outs = []
     n_ir = int(rt60 * 1.2 * SR)
     t = np.arange(n_ir) / SR
@@ -180,6 +219,7 @@ def reverb(mix, wet=0.25, rt60=1.8, dark=5200):
         ir = lowpass(ir, dark, 1)
         ir[: int(0.012 * SR)] *= np.linspace(0, 1, int(0.012 * SR))
         ir /= np.sqrt(np.sum(ir ** 2))
+        ir = np.concatenate([np.zeros(int(pre * SR)), ir])
         outs.append(dry + wet * fftconvolve(dry, ir)[: len(dry)] * 3.0)
     return outs
 
@@ -187,7 +227,10 @@ def reverb(mix, wet=0.25, rt60=1.8, dark=5200):
 def finish(name, left, right, tail_fade=3.0, head_fade=0.05):
     st = np.stack([left, right], axis=1)
     peak = np.max(np.abs(st)) + 1e-9
-    st = st / peak * 0.89
+    st = st / peak * 0.7
+    st = np.tanh(1.6 * st) / 1.6  # soft tape-style saturation
+    st = np.stack([lowpass(st[:, 0], 9500, 1), lowpass(st[:, 1], 9500, 1)], axis=1)
+    st = st / (np.max(np.abs(st)) + 1e-9) * 0.89
     n = len(st)
     end = n
     quiet = np.where(np.max(np.abs(st), axis=1) > 0.004)[0]
@@ -236,7 +279,8 @@ def track1():
     """Tuning the Dark: lute-like plucks, an A string tuned up from flat, then a steady figure."""
     beat = 60 / 66
     eighth = beat / 2
-    mix = Mix(62)
+    reseed(1)
+    mix = Mix(62, human=True)
     melody = []
     for i, (c, t) in enumerate(((-38, 0.5), (-22, 2.4), (-9, 4.3), (0, 6.2))):
         mix.add(pluck(57, 1.8, 0.55, c), t, -0.15)
@@ -269,9 +313,10 @@ def track1():
 
 def track2():
     """Under the Awning: a waltz in threes. Eight bars, folded three times."""
+    reseed(2)
     beat = 60 / 84
     bar = 3 * beat
-    mix = Mix(62)
+    mix = Mix(62, human=True)
     chords = ["Am", "Am", "F", "F", "C", "G", "E", "Am"]
     groups = [(76, 74, 72), (74, 72, 71), (72, 69, 72), (69, 72, 69), (79, 76, 72), (74, 71, 67),
               (71, 68, 64), (69,)]
@@ -298,12 +343,16 @@ def track2():
                     mix.add(piano(m, dur, 0.38), t0 + j * beat, 0.15)
         if cyc == 2:
             mix.add(pad(45, 8, 0.4), cyc * 8 * bar + 0.3, 0, 0.8)
+        if cyc >= 1:
+            for b in range(0, 8, 2):
+                mix.add(strings(CH[chords[b]][0] + 12, bar * 2, 0.45), (cyc * 8 + b) * bar + 0.3, 0.0, 0.8)
     l, r = reverb(mix, 0.22, 1.5)
     return finish("02 Under the Awning", l, r, 4.0), melody
 
 
 def track3():
     """Night Market Hum: low drone, a soft hand drum, and a hummed phrase that is said twice."""
+    reseed(3)
     beat = 60 / 72
     bar = 4 * beat
     mix = Mix(66)
@@ -334,9 +383,10 @@ def track3():
 
 def track5():
     """Rain on Empty Stalls: rain, sparse piano, and an ending left open."""
+    reseed(5)
     beat = 60 / 54
     bar = 3 * beat
-    mix = Mix(72)
+    mix = Mix(72, human=True)
     rl, rr = rain(72, 0.28)
     swell = np.clip(np.arange(mix.n) / SR / 5.0, 0, 1) * np.clip((72 - np.arange(mix.n) / SR) / 8.0, 0, 1)
     mix.L += rl * swell
@@ -366,17 +416,23 @@ def track5():
 
 
 def track4():
-    """Echo at Closing Time: the closing tune from the MIDI draft, on a piano, without words."""
+    """Echo at Closing Time: the closing tune from the MIDI draft, on a soft piano, without words."""
+    reseed(4)
     melody_notes, accomp = read_midi(MIDI)[:2]
     last = max(s + d for s, d, _, _ in melody_notes)
-    mix = Mix(last + 9)
+    mix = Mix(last + 11, human=True)
     seq = [m for _, _, m, _ in melody_notes]
     for s, d, m, v in melody_notes:
-        j = rng.uniform(-0.006, 0.006)
-        mix.add(piano(m, max(0.2, d * 1.12), 0.5 + 0.3 * (v / 127.0)), max(0, s + j), 0.08, 1.0)
+        mix.add(piano(m, max(0.4, d * 1.45), 0.36 + 0.26 * (v / 127.0)), max(0, s), 0.08, 1.0)
     for s, d, m, v in accomp:
-        mix.add(piano(m, max(0.2, d * 1.4), 0.32 + 0.12 * (v / 127.0)), s, -0.12, 0.62)
-    l, r = reverb(mix, 0.32, 2.0)
+        mix.add(piano(m, max(0.3, d * 1.6), 0.26 + 0.1 * (v / 127.0)), s + 0.01, -0.12, 0.6)
+    for i in range(0, len(accomp), 3):
+        bar = accomp[i:i + 3]
+        s0 = bar[0][0]
+        root = min(n[2] for n in bar)
+        mix.add(strings(root, 2.6, 0.5), s0, -0.05, 0.9)
+        mix.add(strings(root + 7, 2.6, 0.3), s0 + 0.05, 0.1, 0.8)
+    l, r = reverb(mix, 0.34, 2.2)
     return finish("04 Echo at Closing Time", l, r, 5.0), seq
 
 
