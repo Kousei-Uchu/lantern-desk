@@ -113,7 +113,8 @@ instruments (`make_music.py`) and run from the repository root. Needs python3, n
 | Folder or script | What it makes |
 | --- | --- |
 | `make_music.py` | The five music-page tracks (chapter 2 outside puzzle). |
-| `make_song.py` | `Closing Song/`: "Listen Close" (soft wordless voice, then N's hum joins the last note), an instrumental, and `Listen Close lyric timing.json` for the on-screen lines. |
+| `make_song.py` | `Closing Song/`: "Listen Close" (sung lead, a faint wordless choir in the refrains, then N's hum joins the last note), an instrumental, and `Listen Close lyric timing.json` for the on-screen lines. |
+| `make_vocal_ds.py` | `Closing Song/Listen Close vocal stem (DiffSinger).flac`: the lyrics sung by DiffSinger with the TIGER DS v102 voicebank (free for non-commercial use, no redistribution: download it, never commit it). `make_vocal.py` is the older speech-model fallback. |
 | `make_sounds.py` | `Game Sounds/`: 37 FLAC files (N's hum phrasings, chime, music box, Bell's hum, hooks, fork, R-45 tones, static loop) plus `manifest.json` and a README. |
 | `make_broadcast.py` | `Broadcast/`: both radio broadcasts, with SECOND BENCH GREEN LIGHT drawn into the pauses in N's glyphs. Needs the voice lines (`Broadcast/voice/README.md`). |
 

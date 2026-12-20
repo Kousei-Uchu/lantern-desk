@@ -11,8 +11,9 @@ Output, in "Arc 2 package/Audio/Closing Song/":
 
 The melody, accompaniment and timing are read from Attachments/Listen Close draft.mid, so the song
 follows the draft exactly (about 72 seconds). The lyric lines are checked against the lyrics in v1.6.
-The voice is the sung stem from make_vocal.py (a speech model made to sing the lyrics) when
-"Listen Close vocal stem.flac" exists; without it the voice is wordless ("ooh" and "ah" only).
+The voice is a sung stem when one exists, first choice "Listen Close vocal stem (DiffSinger).flac" from
+make_vocal_ds.py (a neural singing-voice model), then "Listen Close vocal stem.flac" from make_vocal.py (a speech
+model made to sing). Without either, the voice is wordless ("ooh" and "ah" only).
 """
 import json
 import re
@@ -127,8 +128,10 @@ def build(with_voice):
     total = end + 13.0
     mix = Mix(total)
     reseed(7)
-    stem_path = OUT / "Listen Close vocal stem.flac"
-    sung = with_voice and stem_path.exists()  # words sung by make_vocal.py, else the wordless voice below
+    stem_path = next((q for q in (OUT / "Listen Close vocal stem (DiffSinger).flac",
+                                  OUT / "Listen Close vocal stem.flac") if q.exists()),
+                     OUT / "Listen Close vocal stem.flac")
+    sung = with_voice and stem_path.exists()  # words sung by a vocal script, else the wordless voice below
 
     starts = [s for s, _, _, _ in mel]
     for i, (s, d, m, w) in enumerate(mel):
@@ -164,8 +167,9 @@ def build(with_voice):
     if sung:
         lead, sr_ = sf.read(str(stem_path))
         assert sr_ == SR
-        mix.add(lead, 0.0, pan=-0.02, gain=1.9)
-        mix.add(lead * 0.35, 0.021, pan=0.25, gain=1.4)  # a close, quiet double
+        g = 0.55 if "DiffSinger" in stem_path.name else 1.9  # the singing-voice stem is rendered louder
+        mix.add(lead, 0.0, pan=-0.02, gain=g)
+        mix.add(lead * 0.35, 0.021, pan=0.25, gain=g * 0.74)  # a close, quiet double
     last = mel[-1]
     ring_to = last[0] + 5.0
     if with_voice:

@@ -20,7 +20,7 @@
 | Fonts and typesheet | `Fonts/` | Five font designs, typesheet and original font import JSONs. |
 | Listen Close MIDI | `../Attachments/` | Working original-song melody draft. Arrangement may change for pacing. |
 | Music page tracks | `Audio/` | The five chapter 2 tracks and `make_music.py`, which renders them (track 4 from the MIDI). Re-run and retest the note-order puzzle if the melody changes. |
-| Closing song | `Audio/Closing Song/` | "Listen Close" (soft wordless voice, and an instrumental to sing over) and the lyric timing for the on-screen lines. Rendered by `Audio/make_song.py`. |
+| Closing song | `Audio/Closing Song/` | "Listen Close" (sung by a neural singing-voice model, TIGER DS, over the piano; plus an instrumental to sing over) and the lyric timing for the on-screen lines. Rendered by `Audio/make_song.py`; the sung stem comes from `Audio/make_vocal_ds.py` (the voicebank is non-commercial and is not stored here). |
 | Game sounds | `Audio/Game Sounds/` | The short sounds v1.6 lists: N's six hum phrasings, the chime, the music box and Bell's hum, the hooks and tuning fork, R-45's tones, the static loop. `manifest.json` lists each with its spec section. |
 | Radio broadcast | `Audio/Broadcast/` | `make_broadcast.py` builds both versions, with the hidden line in the pauses. Needs the six voice lines (see the README there). |
 | The Back Door slice | `Prototypes/The Back Door/` | Active playable prototype; not the final product. |
