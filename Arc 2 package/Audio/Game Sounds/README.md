@@ -27,8 +27,8 @@ Each sound is peak-normalised for its type; the game sets playback volume (the h
 | Music box tune.flac | 8.7 s |  | v1.6 6.7 | The whole six-note tune on the box (for cutscenes, not the puzzle) |
 | Bell hum.flac | 7.7 s |  | v1.6 6.7 | Bell hums the six-note tune: long short long short long longer |
 | Trapdoor.flac | 3.4 s |  | v1.6 6.7 | A click beneath the floor, then the hidden trapdoor rises |
-| Door unlatch.flac | 1.2 s |  | v1.6 5.6 | The right note order: a sound like a door unlatching, then the shop is there |
-| Counter bell.flac | 3.2 s |  | v1.6 5.7 | The bell on the shop counter: a low, soft note |
+| Door unlatch.flac | 1.4 s |  | v1.6 5.6 | The right note order: a sound like a door unlatching, then the shop is there |
+| Counter bell.flac | 2.6 s |  | v1.6 5.7 | The bell on the shop counter: a bright, high, soft note |
 | Tuning fork.flac | 5.0 s |  | v1.6 5.6 | Striking the tuning fork |
 | Hook A.flac | 2.6 s |  | v1.6 5.6 | Hook A, tuned with the fork (A4 B4 C5 D5 E5) |
 | Hook B.flac | 2.6 s |  | v1.6 5.6 | Hook B, tuned with the fork (A4 B4 C5 D5 E5) |

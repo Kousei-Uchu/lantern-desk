@@ -258,17 +258,39 @@ def trapdoor():  # a click beneath the floor, then a hidden trapdoor rises throu
     return box + rumble * 1.6 + scrape + dust
 
 
-def door_unlatch():  # the shop is there: a sound like a door unlatching
-    parts = [(0.0, click(2600, 0.04, 0.8)), (0.11, click(900, 0.09, 1.0, 1.3)), (0.115, bell(180, 0.4, 0.7, 0.12))]
-    n = int(0.7 * SR)
+def latch_clack(vel=1.0):
+    """A metal latch bar dropping clear of its keeper: a sharp transient over a few short metallic resonances,
+    with a small wooden knock underneath."""
+    n = int(0.16 * SR)
     t = np.arange(n) / SR
-    creak = bandpass(rng.standard_normal(n), 600, 1100) * np.sin(np.pi * t / 0.7) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t)) * 0.12
-    parts.append((0.3, creak))
-    return place(1.2, parts)
+    x = bandpass(rng.standard_normal(n), 2500, 9000) * np.exp(-t / 0.003) * 0.9
+    for f, g, d in ((1850, 0.55, 0.03), (2970, 0.4, 0.022), (4310, 0.3, 0.015), (6200, 0.15, 0.01)):
+        x += g * np.sin(2 * np.pi * f * t + rng.uniform(0, 6.28)) * np.exp(-t / d)
+    x += 0.7 * np.sin(2 * np.pi * 150 * t) * np.exp(-t / 0.018) + lowpass(rng.standard_normal(n), 500) * np.exp(-t / 0.01) * 0.6
+    return x * vel * (1 - np.exp(-t / 0.0004))
 
 
-def counter_bell():  # the bell on the shop counter: a low, soft note
-    return bell(294, 3.2, 0.7, 1.1)
+def door_unlatch():  # the shop is there: a thumb latch lifted, the bar clacking free, a spring tick, the door giving
+    n = int(0.12 * SR)
+    t = np.arange(n) / SR
+    scrape = bandpass(rng.standard_normal(n), 2200, 5200) * np.sin(np.pi * t / 0.12) ** 1.5 * 0.22  # the bar sliding up
+    m = int(0.75 * SR)
+    u = np.arange(m) / SR
+    pulses = np.zeros(m)  # a hinge creak: irregular stick-slip pulses, slowly rising in rate
+    p = 0.0
+    while p < 0.7:
+        pulses[int(p * SR)] = rng.uniform(0.5, 1.0)
+        p += 1.0 / (38 + 55 * p / 0.7 + rng.uniform(-6, 6))
+    creak = bandpass(np.convolve(pulses, np.exp(-np.arange(300) / 40.0), "same"), 520, 1500)
+    creak *= np.sin(np.pi * u / 0.75) ** 2 * 0.5
+    thud = np.sin(2 * np.pi * 95 * u[: int(0.12 * SR)]) * np.exp(-u[: int(0.12 * SR)] / 0.03) * 0.5  # the door leaving its frame
+    parts = [(0.0, click(3400, 0.012, 0.45)), (0.05, scrape), (0.2, latch_clack(1.0)),
+             (0.36, click(2100, 0.02, 0.35)), (0.52, thud), (0.5, creak)]
+    return place(1.4, parts)
+
+
+def counter_bell():  # the bell on the shop counter: a bright, high, soft note
+    return bell(1175, 2.6, 0.6, 1.0, ((1, 1.0, 1.0), (2.76, 0.18, 0.5), (5.4, 0.07, 0.3)))
 
 
 def tuning_fork():
@@ -328,7 +350,7 @@ REGISTRY = [
     ("Bell hum", "v1.6 6.7", bell_hum, -9, False, "Bell hums the six-note tune: long short long short long longer"),
     ("Trapdoor", "v1.6 6.7", trapdoor, -6, False, "A click beneath the floor, then the hidden trapdoor rises"),
     ("Door unlatch", "v1.6 5.6", door_unlatch, -6, False, "The right note order: a sound like a door unlatching, then the shop is there"),
-    ("Counter bell", "v1.6 5.7", counter_bell, -8, False, "The bell on the shop counter: a low, soft note"),
+    ("Counter bell", "v1.6 5.7", counter_bell, -8, False, "The bell on the shop counter: a bright, high, soft note"),
     ("Tuning fork", "v1.6 5.6", tuning_fork, -8, False, "Striking the tuning fork"),
     *[(f"Hook {n}", "v1.6 5.6", hook(m), -8, False, f"Hook {n}, tuned with the fork (A4 B4 C5 D5 E5)")
       for n, m in zip("ABCDE", (69, 71, 72, 74, 76))],

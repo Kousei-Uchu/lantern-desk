@@ -11,7 +11,8 @@ Output, in "Arc 2 package/Audio/Closing Song/":
 
 The melody, accompaniment and timing are read from Attachments/Listen Close draft.mid, so the song
 follows the draft exactly (about 72 seconds). The lyric lines are checked against the lyrics in v1.6.
-The voice is a sung stem when one exists, first choice "Listen Close vocal stem (DiffSinger).flac" from
+The voice is a sung stem when one exists, first choice "Listen Close vocal stem (SoulX).flac" from make_vocal_soulx.py
+(SoulX-Singer, run on a GPU), then "Listen Close vocal stem (DiffSinger).flac" from
 make_vocal_ds.py (a neural singing-voice model), then "Listen Close vocal stem.flac" from make_vocal.py (a speech
 model made to sing). Without either, the voice is wordless ("ooh" and "ah" only).
 """
@@ -143,7 +144,8 @@ def build(with_voice):
     total = end + 13.0
     mix = Mix(total)
     reseed(7)
-    stem_path = next((q for q in (OUT / "Listen Close vocal stem (DiffSinger).flac",
+    stem_path = next((q for q in (OUT / "Listen Close vocal stem (SoulX).flac",
+                                  OUT / "Listen Close vocal stem (DiffSinger).flac",
                                   OUT / "Listen Close vocal stem.flac") if q.exists()),
                      OUT / "Listen Close vocal stem.flac")
     sung = with_voice and stem_path.exists()  # words sung by a vocal script, else the wordless voice below
@@ -186,7 +188,7 @@ def build(with_voice):
     if sung:
         lead, sr_ = sf.read(str(stem_path))
         assert sr_ == SR
-        g = 0.7 if "DiffSinger" in stem_path.name else 1.9  # the singing-voice stem is rendered louder
+        g = 0.7 if ("DiffSinger" in stem_path.name or "SoulX" in stem_path.name) else 1.9  # the singing-voice stem is rendered louder
         if "DiffSinger" in stem_path.name:
             lead = brighten(lead)  # the vocoder leaves little above 4 kHz, which is where consonants live
         mix.add(lead, 0.0, pan=-0.02, gain=g)

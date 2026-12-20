@@ -1,0 +1,54 @@
+[
+ {
+  "index": "vocal_8750_26439",
+  "language": "English",
+  "time": [
+   8750,
+   26439
+  ],
+  "duration": "0.250 0.750 0.750 0.375 0.375 0.750 0.375 0.375 0.750 0.375 1.125 0.375 0.750 0.375 0.375 0.375 0.750 0.750 0.750 0.375 0.375 0.750 0.375 0.375 0.750 0.375 0.750 0.375 0.375 0.375 0.375 0.375 0.689 0.250",
+  "text": "<SP> The lamps go low along along the row, the stallcloths stallcloths fold, the bells hang slow. I wipe the keys, I trim the flame, and call the quiet quiet by its name. <SP>",
+  "phoneme": "<SP> en_DH-AH0 en_L-AE1-M-P-S en_G-OW1 en_L-OW1 en_AH0 en_L-AO1-NG en_DH-AH0 en_R-OW1 en_DH-AH0 en_S-T-AO1-L en_K-L-AO1-TH-S en_F-OW1-L-D en_DH-AH0 en_B-EH1-L-Z en_HH-AE1-NG en_S-L-OW1 en_AY1 en_W-AY1-P en_DH-AH0 en_K-IY1-Z en_AY1 en_T-R-IH1-M en_DH-AH0 en_F-L-EY1-M en_AH0-N-D en_K-AO1-L en_DH-AH0 en_K-W-AY1 en_AH0-T en_B-AY1 en_IH1-T-S en_N-EY1-M <SP>",
+  "note_pitch": "0 64 69 69 71 72 71 69 71 64 69 69 67 69 67 64 69 72 72 74 76 74 72 71 72 71 69 71 72 71 69 67 69 0",
+  "note_type": "1 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1"
+ },
+ {
+  "index": "vocal_26750_44439",
+  "language": "English",
+  "time": [
+   26750,
+   44439
+  ],
+  "duration": "0.250 0.750 0.750 0.375 0.375 0.750 0.375 0.375 0.750 0.750 0.375 0.375 0.750 0.375 0.375 0.375 1.125 0.750 0.750 0.375 0.375 0.750 0.375 0.375 0.750 0.375 0.750 0.375 0.375 0.375 0.750 0.689 0.250",
+  "text": "<SP> Listen Listen close, the room remembers. remembers. remembers. Dust keeps the shape of every every song. Listen Listen close, the room remembers remembers remembers who played here, and who stayed on. <SP>",
+  "phoneme": "<SP> en_L-IH1 en_S-AH0-N en_K-L-OW1-S en_DH-AH0 en_R-UW1-M en_R-IH0 en_M-EH1-M en_B-ER0-Z en_D-AH1-S-T en_K-IY1-P-S en_DH-AH0 en_SH-EY1-P en_AH1-V en_EH1 en_V-ER0-IY0 en_S-AO1-NG en_L-IH1 en_S-AH0-N en_K-L-OW1-S en_DH-AH0 en_R-UW1-M en_R-IH0 en_M-EH1-M en_B-ER0-Z en_HH-UW1 en_P-L-EY1-D en_HH-IY1-R en_AH0-N-D en_HH-UW1 en_S-T-EY1-D en_AA1-N <SP>",
+  "note_pitch": "0 69 72 76 76 74 72 71 69 72 74 76 76 77 76 74 76 69 72 76 76 74 72 71 69 76 74 72 72 71 69 69 0",
+  "note_type": "1 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1"
+ },
+ {
+  "index": "vocal_53750_71439",
+  "language": "English",
+  "time": [
+   53750,
+   71439
+  ],
+  "duration": "0.250 0.750 0.750 0.375 0.375 0.750 0.375 0.375 0.750 0.750 0.375 0.375 0.375 0.375 0.375 0.375 0.375 0.375 0.750 0.750 0.375 0.375 0.375 0.375 0.750 0.375 0.375 0.750 0.375 0.375 0.375 0.375 0.375 0.375 0.375 0.375 0.689 0.250",
+  "text": "<SP> Somewhere Somewhere past the last of the lamps is someone someone I would walk the dark to find. I leave the door off its latch tonight tonight in case you're only only a step behind. behind. <SP>",
+  "phoneme": "<SP> en_S-AH1-M en_W-EH2-R en_P-AE1-S-T en_DH-AH0 en_L-AE1-S-T en_AH1-V en_DH-AH0 en_L-AE1-M-P-S en_IH1-Z en_S-AH1-M en_W-AH2-N en_AY1 en_W-UH1-D en_W-AO1-K en_DH-AH0 en_D-AA1-R-K en_T-UW1 en_F-AY1-N-D en_AY1 en_L-IY1-V en_DH-AH0 en_D-AO1-R en_AO1-F en_IH1-T-S en_L-AE1-CH en_T-AH0 en_N-AY1-T en_IH0-N en_K-EY1-S en_Y-UH1-R en_OW1-N en_L-IY0 en_AH0 en_S-T-EH1-P en_B-IH0 en_HH-AY1-N-D <SP>",
+  "note_pitch": "0 64 69 69 71 72 71 69 71 64 69 69 69 67 69 67 67 64 69 72 72 74 76 74 74 72 71 72 71 69 71 72 71 71 69 67 69 0",
+  "note_type": "1 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1"
+ },
+ {
+  "index": "vocal_71750_94100",
+  "language": "English",
+  "time": [
+   71750,
+   94100
+  ],
+  "duration": "0.250 0.750 0.750 0.375 0.375 0.750 0.375 0.375 0.750 0.750 0.375 0.375 0.750 0.375 0.375 0.375 1.125 0.750 0.750 0.375 0.375 0.750 0.375 0.375 0.750 0.750 0.750 0.375 0.375 0.750 0.750 4.600 0.250",
+  "text": "<SP> Listen Listen close, the room remembers. remembers. remembers. Dust keeps the shape of every every song. Listen Listen close, the room remembers remembers remembers who played here, and who's still gone. <SP>",
+  "phoneme": "<SP> en_L-IH1 en_S-AH0-N en_K-L-OW1-S en_DH-AH0 en_R-UW1-M en_R-IH0 en_M-EH1-M en_B-ER0-Z en_D-AH1-S-T en_K-IY1-P-S en_DH-AH0 en_SH-EY1-P en_AH1-V en_EH1 en_V-ER0-IY0 en_S-AO1-NG en_L-IH1 en_S-AH0-N en_K-L-OW1-S en_DH-AH0 en_R-UW1-M en_R-IH0 en_M-EH1-M en_B-ER0-Z en_HH-UW1 en_P-L-EY1-D en_HH-IY1-R en_AH0-N-D en_HH-UW1-Z en_S-T-IH1-L en_G-AO1-N <SP>",
+  "note_pitch": "0 69 72 76 76 74 72 71 69 72 74 76 76 77 76 74 76 69 72 76 76 74 72 71 69 76 74 72 72 71 69 69 0",
+  "note_type": "1 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1"
+ }
+]
