@@ -92,8 +92,11 @@ try { & $python -c "import torch,sys; sys.exit(0 if torch.cuda.is_available() el
 if (-not $ok) {
     Run $python @("-m", "pip", "install", "--upgrade", "pip")
     Run $python @("-m", "pip", "install", "torch==2.2.0", "torchaudio==2.2.0", "--index-url", "https://download.pytorch.org/whl/cu121")
-    Run $python @("-m", "pip", "install", "numpy<2.0.0", "transformers==4.41.2", "accelerate", "omegaconf", "tqdm", "soundfile",
-                  "scipy", "librosa", "huggingface_hub", "einops", "mido", "cmudict", "ml_collections", "rotary_embedding_torch", "loralib", "beartype")
+    # keep the CUDA build of PyTorch: later installs may not replace it with a newer CPU-only one
+    $constraints = Join-Path $WorkDir "constraints.txt"
+    Set-Content -Path $constraints -Value @("torch==2.2.0+cu121", "torchaudio==2.2.0+cu121", "numpy<2.0.0")
+    Run $python @("-m", "pip", "install", "-c", $constraints, "numpy<2.0.0", "transformers==4.41.2", "accelerate==1.11.0", "omegaconf", "tqdm", "soundfile",
+                  "scipy==1.15.3", "librosa==0.11.0", "huggingface_hub", "einops", "mido", "cmudict", "ml_collections", "rotary_embedding_torch==0.8.9", "loralib", "beartype")
     Run $python @("-c", "import torch,sys; sys.exit(0 if torch.cuda.is_available() else 1)")
 }
 $model = Join-Path $sx "pretrained_models\SoulX-Singer\model.pt"
