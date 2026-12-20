@@ -1,6 +1,6 @@
 # AGENTS.md: Musical Memories Arc 2
 
-**Written:** 19 December 2026. Read this first, then `README.md`. It tells an agent (or a new collaborator) what the project is, how this repository and the Botkisser repository fit together, what to build and in what order, and how to check your own work before handing it back.
+**Written:** 19 December 2026. Audio section updated 20 December 2026. Read this first, then `README.md`. It tells an agent (or a new collaborator) what the project is, how this repository and the Botkisser repository fit together, what to build and in what order, and how to check your own work before handing it back.
 
 It deliberately contains **no story spoilers and no puzzle answers**. Those live in the design documents named below. Keep it that way.
 
@@ -54,7 +54,7 @@ A plain folder of files that the "Lantern Desk" web app edits. It holds **design
 | `Arc 2 package/Project Data/` | CSV ledgers (puzzles, memories, characters, timeline, companion backlog, and so on). |
 | `Arc 2 package/Characters/`, `Fonts/` | Character sheets and the five custom fonts. |
 | `Arc 2 package/Prototypes/The Back Door/` | A playable one-file slice (about 200 lines, no external loads) covering most of chapter 1's gameplay. State lives in page variables only. |
-| `Arc 2 package/Audio/` | `make_music.py` and the five rendered music-page tracks (section 5). |
+| `Arc 2 package/Audio/` | The audio set: music page tracks, closing song, game sounds, radio broadcast, and the scripts that render them (section 5). |
 | `Attachments/` | Uploaded files, including `Listen Close draft.mid`, the closing-song draft. |
 | `.lantern/`, `Apps Script Source/` | App bookkeeping. Do not hand-edit. |
 | `Archive/` | Superseded material kept for history. Not an authority. |
@@ -105,17 +105,31 @@ From a fresh clone: `pip install aiohttp discord.py python-dotenv pytest`, then 
 
 ---
 
-## 5. Audio: the music page
+## 5. Audio
 
-The chapter 2 outside puzzle is a five-track page. `Arc 2 package/Audio/make_music.py` renders the tracks from scratch (numpy, scipy, mido, ffmpeg with libmp3lame), seeded so output is reproducible.
+Everything is rendered from code, so it is reproducible and can be regenerated after a change. Scripts share one set of
+instruments (`make_music.py`) and run from the repository root. Needs python3, numpy, scipy, mido, pillow, matplotlib and ffmpeg.
 
-- **Run:** from the repository root, `python3 "Arc 2 package/Audio/make_music.py"`.
+| Folder or script | What it makes |
+| --- | --- |
+| `make_music.py` | The five music-page tracks (chapter 2 outside puzzle). |
+| `make_song.py` | `Closing Song/`: "Listen Close" (soft wordless voice, then N's hum joins the last note), an instrumental, and `Listen Close lyric timing.json` for the on-screen lines. |
+| `make_sounds.py` | `Game Sounds/`: 37 FLAC files (N's hum phrasings, chime, music box, Bell's hum, hooks, fork, R-45 tones, static loop) plus `manifest.json` and a README. |
+| `make_broadcast.py` | `Broadcast/`: both radio broadcasts, with SECOND BENCH GREEN LIGHT drawn into the pauses in N's glyphs. Needs the voice lines (`Broadcast/voice/README.md`). |
+
+### The music page
 - **Track 4** is read from `Attachments/Listen Close draft.mid`, so it follows the draft melody exactly, without words. The other four are original, instrumental, in the same key and mood.
-- **Constraints (v1.6 section 5.0 and 5.6):** track titles and order follow the music page spec; **only track 4** may contain the refrain note order; the script asserts both. If the melody or arrangement changes, re-run the script and **retest the note-order puzzle** (OQ-17).
-- Output is 192 kbps MP3, about -16 LUFS, tagged with title, track number, album and artist.
-- Tracks 1 to 3 and 5 are real synthesised first versions. v1.6 and the Build Plan allow them to be replaced later; only track 4 needed to be real music by 28 Dec. **Nobody has listened to them yet.** The creator should audition them.
+- **Constraints (v1.6 section 5.0 and 5.6):** titles and order follow the music page spec; **only track 4** may contain the refrain note order (A C E E D C B A); the script asserts both. If the melody or arrangement changes, re-run it and **retest the note-order puzzle** (OQ-17).
+- 192 kbps MP3, about -16 LUFS, tagged.
 
----
+### The closing song, game sounds and broadcast
+- **The closing song** follows the draft exactly (about 72 s plus the ending). The lyric lines are checked against v1.6 section 5.7 by the script. The voice is wordless "ooh" and "ah": there is no sung version, so the creator or a singer still records one (the instrumental is for that).
+- **Game sounds** are checked against the spec by measurement (the refrain, the six-note music box tune, key and hook pitches). Each entry in `manifest.json` names the v1.6 section it serves. Loops (`N hum ambient 40s`, `Radio static loop`) start and end cleanly.
+- **The broadcast** has no voice yet: no text-to-speech engine runs in the build environment, so the committed build is a placeholder murmur. The hidden words measure about 8 to 9 dB above the static in the finished MP3 and read clearly in the spectrogram. The script stops if a voice line runs into the next event.
+- The three-airings-a-day schedule, voice playback and the stop command are Botkisser work, not audio work (section 6).
+
+### Not yet verified
+**Nobody has listened to any of it.** All checks are measurements and spectrogram images. The sung-voice and hum timbres are synthesised and may need replacing. The `--say` option for the broadcast voice has not been run (it needs a Mac). Track 3 uses a hum whose last note is cut at about 9% of its level (inaudible under the pads; left alone because the tracks are approved).
 
 ## 6. Roadmap
 
@@ -201,7 +215,7 @@ Run through this before you hand work back. Tick only what you actually checked,
 - [ ] `make_music.py` still runs end to end and its assertions pass.
 - [ ] Titles and order match the v1.6 music page, and only track 4 contains the refrain order.
 - [ ] Levels are about -16 LUFS with no clipping, and tags are present.
-- [ ] If the melody changed, the note-order puzzle was retested.
+- [ ] If the melody changed, the note-order puzzle was retested, and the closing song, hum and music box files were re-rendered.
 - [ ] I listened, or I said that nobody has.
 
 ### F. Hand-back

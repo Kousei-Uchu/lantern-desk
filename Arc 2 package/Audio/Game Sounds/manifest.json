@@ -1,0 +1,335 @@
+[
+  {
+    "file": "N hum N-001.flac",
+    "spec": "v1.6 3.2",
+    "seconds": 5.85,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -9,
+    "use": "A held note, then four notes falling, then it stops as if it forgot the rest"
+  },
+  {
+    "file": "N hum N-002.flac",
+    "spec": "v1.6 3.2",
+    "seconds": 9.6,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -9,
+    "use": "The same tune one note higher, as if starting again to check"
+  },
+  {
+    "file": "N hum N-003.flac",
+    "spec": "v1.6 3.2",
+    "seconds": 3.7,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -9,
+    "use": "The tune a little faster, then broken off"
+  },
+  {
+    "file": "N hum N-004.flac",
+    "spec": "v1.6 3.2",
+    "seconds": 6.25,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -9,
+    "use": "Only the first three notes, very soft"
+  },
+  {
+    "file": "N hum N-005.flac",
+    "spec": "v1.6 3.2",
+    "seconds": 12.06,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -9,
+    "use": "The tune through to the end, the last note held, uncertain"
+  },
+  {
+    "file": "N hum N-006.flac",
+    "spec": "v1.6 3.2",
+    "seconds": 5.8,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -9,
+    "use": "Four notes, then a small sound that might be a breath"
+  },
+  {
+    "file": "N hum ambient 40s.flac",
+    "spec": "v1.6 1.6, 3.2",
+    "seconds": 40.0,
+    "channels": 1,
+    "loop": true,
+    "peak_dbfs": -12,
+    "use": "Chapter 0 ambient: a held note and the tune, then quiet, repeating every 40 s (loops cleanly)"
+  },
+  {
+    "file": "N hum chorus slow.flac",
+    "spec": "v1.6 1.6, 9.1",
+    "seconds": 24.3,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -12,
+    "use": "Chapter 6: the whole chorus as one soft slow line, the only light in the bunker"
+  },
+  {
+    "file": "N hum wrong tune.flac",
+    "spec": "v1.6 9.6",
+    "seconds": 11.28,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -9,
+    "use": "A false maker memory: N hums an entirely wrong tune"
+  },
+  {
+    "file": "N answers N-009.flac",
+    "spec": "v1.6 5.7",
+    "seconds": 3.6,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -9,
+    "use": "A held note, answering, joining the last note of the closing song, then silence"
+  },
+  {
+    "file": "N second hum.flac",
+    "spec": "v1.6 9.10",
+    "seconds": 9.75,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -12,
+    "use": "The music box tune heard from inside N: the maker reveal"
+  },
+  {
+    "file": "Chime.flac",
+    "spec": "v1.6 1.6",
+    "seconds": 2.6,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -10,
+    "use": "Soft two-note chime when something in a room changes (chapters 1 to 3 only)"
+  },
+  {
+    "file": "Music box key 1.flac",
+    "spec": "v1.6 6.7",
+    "seconds": 1.8,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -6,
+    "use": "Music box key 1"
+  },
+  {
+    "file": "Music box key 2.flac",
+    "spec": "v1.6 6.7",
+    "seconds": 1.8,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -6,
+    "use": "Music box key 2"
+  },
+  {
+    "file": "Music box key 3.flac",
+    "spec": "v1.6 6.7",
+    "seconds": 1.8,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -6,
+    "use": "Music box key 3"
+  },
+  {
+    "file": "Music box key 4.flac",
+    "spec": "v1.6 6.7",
+    "seconds": 1.8,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -6,
+    "use": "Music box key 4"
+  },
+  {
+    "file": "Music box key 5.flac",
+    "spec": "v1.6 6.7",
+    "seconds": 1.8,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -6,
+    "use": "Music box key 5"
+  },
+  {
+    "file": "Music box key 6.flac",
+    "spec": "v1.6 6.7",
+    "seconds": 1.8,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -6,
+    "use": "Music box key 6"
+  },
+  {
+    "file": "Music box wind.flac",
+    "spec": "v1.6 4.4",
+    "seconds": 7.54,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -6,
+    "use": "Winding the box: it plays the first notes of Bell's tune and stops before the end"
+  },
+  {
+    "file": "Music box tune.flac",
+    "spec": "v1.6 6.7",
+    "seconds": 8.67,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -6,
+    "use": "The whole six-note tune on the box (for cutscenes, not the puzzle)"
+  },
+  {
+    "file": "Bell hum.flac",
+    "spec": "v1.6 6.7",
+    "seconds": 7.67,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -9,
+    "use": "Bell hums the six-note tune: long short long short long longer"
+  },
+  {
+    "file": "Trapdoor.flac",
+    "spec": "v1.6 6.7",
+    "seconds": 3.4,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -6,
+    "use": "A click beneath the floor, then the hidden trapdoor rises"
+  },
+  {
+    "file": "Door unlatch.flac",
+    "spec": "v1.6 5.6",
+    "seconds": 1.2,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -6,
+    "use": "The right note order: a sound like a door unlatching, then the shop is there"
+  },
+  {
+    "file": "Counter bell.flac",
+    "spec": "v1.6 5.7",
+    "seconds": 3.2,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -8,
+    "use": "The bell on the shop counter: a low, soft note"
+  },
+  {
+    "file": "Tuning fork.flac",
+    "spec": "v1.6 5.6",
+    "seconds": 5.0,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -8,
+    "use": "Striking the tuning fork"
+  },
+  {
+    "file": "Hook A.flac",
+    "spec": "v1.6 5.6",
+    "seconds": 2.6,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -8,
+    "use": "Hook A, tuned with the fork (A4 B4 C5 D5 E5)"
+  },
+  {
+    "file": "Hook B.flac",
+    "spec": "v1.6 5.6",
+    "seconds": 2.6,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -8,
+    "use": "Hook B, tuned with the fork (A4 B4 C5 D5 E5)"
+  },
+  {
+    "file": "Hook C.flac",
+    "spec": "v1.6 5.6",
+    "seconds": 2.6,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -8,
+    "use": "Hook C, tuned with the fork (A4 B4 C5 D5 E5)"
+  },
+  {
+    "file": "Hook D.flac",
+    "spec": "v1.6 5.6",
+    "seconds": 2.6,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -8,
+    "use": "Hook D, tuned with the fork (A4 B4 C5 D5 E5)"
+  },
+  {
+    "file": "Hook E.flac",
+    "spec": "v1.6 5.6",
+    "seconds": 2.6,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -8,
+    "use": "Hook E, tuned with the fork (A4 B4 C5 D5 E5)"
+  },
+  {
+    "file": "Hook dull.flac",
+    "spec": "v1.6 5.6",
+    "seconds": 0.45,
+    "channels": 1,
+    "loop": false,
+    "peak_dbfs": -8,
+    "use": "Untuned: all five hooks ring this same dull note"
+  },
+  {
+    "file": "R-45 fork 1.flac",
+    "spec": "v1.6 9.1",
+    "seconds": 1.72,
+    "channels": 2,
+    "loop": false,
+    "peak_dbfs": -8,
+    "use": "A single clear note, low. Correct way: left (panned left)"
+  },
+  {
+    "file": "R-45 fork 2.flac",
+    "spec": "v1.6 9.1",
+    "seconds": 2.44,
+    "channels": 2,
+    "loop": false,
+    "peak_dbfs": -8,
+    "use": "Two notes, rising. Correct way: right (panned right)"
+  },
+  {
+    "file": "R-45 fork 3.flac",
+    "spec": "v1.6 9.1",
+    "seconds": 3.72,
+    "channels": 2,
+    "loop": false,
+    "peak_dbfs": -8,
+    "use": "A held note. Correct way: straight (centre)"
+  },
+  {
+    "file": "R-45 fork 4.flac",
+    "spec": "v1.6 9.1",
+    "seconds": 3.16,
+    "channels": 2,
+    "loop": false,
+    "peak_dbfs": -8,
+    "use": "Three notes, falling. Correct way: left (panned left)"
+  },
+  {
+    "file": "R-45 fork 5.flac",
+    "spec": "v1.6 9.1",
+    "seconds": 2.92,
+    "channels": 2,
+    "loop": false,
+    "peak_dbfs": -14,
+    "use": "A very soft note, almost a hum. Correct way: right (panned right)"
+  },
+  {
+    "file": "Radio static loop.flac",
+    "spec": "Planning, radio broadcast",
+    "seconds": 24.0,
+    "channels": 1,
+    "loop": true,
+    "peak_dbfs": -12,
+    "use": "Looping radio static for the voice channel and the radio terminal (loops cleanly)"
+  }
+]

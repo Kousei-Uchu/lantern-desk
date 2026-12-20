@@ -72,7 +72,7 @@ The creator can hand build work to other Claude agents (18 Dec 2026), so hours a
 - Write or finalise N's letter and the Arrival pointer (by 24 Dec).
 - Make track 4, "Echo at Closing Time" (the closing tune without words, note order A C E E D C B A), as real music by 28 Dec. The other four tracks (Tuning the Dark, Under the Awning, Night Market Hum, Rain on Empty Stalls) can be short placeholders on the playlist, with their descriptions, and be replaced later (decided 18 Dec 2026). The titles must still spell TUNER.
 - Make the three watermarked memory-file images and set up Ines's ARG email (by 28 Dec).
-- Record the broadcast, or choose the text-to-speech stand-in, and apply the radio filter (by 1 Jan).
+- Record the broadcast, or choose the text-to-speech stand-in, and apply the radio filter (by 1 Jan). **Status (20 Dec 2026):** `Audio/make_broadcast.py` already builds both versions with the radio filter, the static and the hidden line in the pauses. It only needs the six voice lines (record them, or run it with `--say` on a Mac). See `Audio/Broadcast/README.md`.
 - Schedule the Nyvix posts (chapter 0 letter, chapter 6 letter) and the DMs to Arc 1 memory holders.
 - Playtest. The progress tracker is empty and the planning checklist is at 0 of 25 criteria met.
 
