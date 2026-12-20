@@ -49,7 +49,7 @@
       "id": "a_2mm1651y",
       "name": "make_song.py",
       "type": "application/octet-stream",
-      "size": 10892,
+      "size": 11030,
       "added": 1797768489012,
       "path": "Arc 2 package/Audio/make_song.py"
     },
@@ -125,6 +125,14 @@
       "added": 1797768489012,
       "path": "Arc 2 package/Audio/Game Sounds/Radio static loop.flac"
     },
+    "a_6uzwkppp": {
+      "id": "a_6uzwkppp",
+      "name": "Listen Close vocal stem (eSpeak).flac",
+      "type": "audio/flac",
+      "size": 5230765,
+      "added": 1797810181086,
+      "path": "Arc 2 package/Audio/Closing Song/Listen Close vocal stem (eSpeak).flac"
+    },
     "a_72k0rudz": {
       "id": "a_72k0rudz",
       "name": "N hum N-002.flac",
@@ -161,7 +169,7 @@
       "id": "a_abhv4stn",
       "name": "Listen Close.mp3",
       "type": "audio/mpeg",
-      "size": 2361800,
+      "size": 2566182,
       "added": 1797768489012,
       "path": "Arc 2 package/Audio/Closing Song/Listen Close.mp3"
     },
@@ -284,6 +292,14 @@
       "size": 35201,
       "added": 1797768489012,
       "path": "Arc 2 package/Audio/Game Sounds/Music box key 3.flac"
+    },
+    "a_g4qfscpg": {
+      "id": "a_g4qfscpg",
+      "name": "make_vocal_espeak.py",
+      "type": "application/octet-stream",
+      "size": 11077,
+      "added": 1797810181086,
+      "path": "Arc 2 package/Audio/make_vocal_espeak.py"
     },
     "a_g6oftyoo": {
       "id": "a_g6oftyoo",
@@ -481,7 +497,7 @@
       "id": "a_weni4ryg",
       "name": "Listen Close (instrumental).mp3",
       "type": "audio/mpeg",
-      "size": 2301002,
+      "size": 2306017,
       "added": 1797768489012,
       "path": "Arc 2 package/Audio/Closing Song/Listen Close (instrumental).mp3"
     },
