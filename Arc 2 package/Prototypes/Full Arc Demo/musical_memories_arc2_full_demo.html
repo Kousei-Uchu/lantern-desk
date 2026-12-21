@@ -815,6 +815,8 @@ function finalLetter(){
  readCard('The maker’s letter',who, endText + '<br><br><i>"Remember me if you can. If not, remember the song."</i><br><br><small>Prototype ending. Full v1.6 ending text/epilogue belongs in the real build.</small>');
 }
 
+const G={on:0,mode:'',steps:[],i:0,wait:0,auto:null,hold:0,choice:null,cap:'',why:''};
+
 /* ---------- update ---------- */
 function zoneAmbience(z){
  const map={alley:'hum',ballroom:'hum',market:'m3',terrace:'m5',workshop:'m1',archive:'m2',bunker:'m4'};
@@ -893,7 +895,7 @@ function update(dt){
 
 
 /* ---------- guided / direction ---------- */
-const G={on:0,mode:'',steps:[],i:0,wait:0,auto:null,hold:0,choice:null,cap:'',why:''};
+
 function gcap(t,why){G.cap=t;G.why=why||'';$('gdt').innerHTML='<span class="gact">'+t+'</span>'+(G.why?'<span class="gwhy">'+G.why+'</span>':'');$('gd').classList.add('on')}
 function gstop(){G.on=0;G.mode='';G.auto=null;G.hold=0;$('gd').classList.remove('on');const d=$('gdir'); if(d) d.style.display='none'; $('bg').textContent='Watch: Fight';$('bg2').textContent='Watch: Help'; const b0=$('bg0'); if(b0) b0.textContent='Guide';}
 function dirTo(tx,ty){const dx=tx-S.px,dy=ty-S.py; const ang=Math.atan2(dy,dx); const dirs=['east','south-east','south','south-west','west','north-west','north','north-east']; const i=Math.round(((ang/(Math.PI*2))*8)+8)%8; return {dx,dy,dist:Math.hypot(dx,dy),name:dirs[i],arrow:['→','↘','↓','↙','←','↖','↑','↗'][i]};}
