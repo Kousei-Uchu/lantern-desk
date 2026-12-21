@@ -129,7 +129,7 @@ instruments (`make_music.py`) and run from the repository root. Needs python3, n
 - 192 kbps MP3, about -16 LUFS, tagged.
 
 ### The closing song, game sounds and broadcast
-- **The closing song** follows the draft exactly (about 72 s plus the ending). The lyric lines are checked against v1.6 section 5.7 by the script. The voice is wordless "ooh" and "ah": there is no sung version, so the creator or a singer still records one (the instrumental is for that).
+- **The closing song** is the draft retimed by `make_arrangement.py` (pitches, lyrics and refrain rhythm unchanged): a 4-bar intro, two verses, refrain, a 4-bar instrumental interlude, two more verses and a held last note, about 94 s with the tail. The lyric lines are checked against v1.6 section 5.7 by the script. The lead voice is the eSpeak stem (a robot voice, deliberately, in the spirit of the first computer-sung songs); the instrumental is for a human singer to replace it. v1.6 still says about 72 s and a soft voice: update it in v1.7.
 - **Game sounds** are checked against the spec by measurement (the refrain, the six-note music box tune, key and hook pitches). Each entry in `manifest.json` names the v1.6 section it serves. Loops (`N hum ambient 40s`, `Radio static loop`) start and end cleanly.
 - **The broadcast** has no voice yet: no text-to-speech engine runs in the build environment, so the committed build is a placeholder murmur. The hidden words measure about 8 to 9 dB above the static in the finished MP3 and read clearly in the spectrogram. The script stops if a voice line runs into the next event.
 - The three-airings-a-day schedule, voice playback and the stop command are Botkisser work, not audio work (section 6).

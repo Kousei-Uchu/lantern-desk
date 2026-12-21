@@ -22,6 +22,7 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 #ts{position:absolute;left:50%;top:5%;transform:translateX(-50%);width:min(90%,560px);background:rgba(10,12,24,.94);border:1px solid var(--ln);border-radius:8px;padding:10px 14px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}#ts.on{opacity:1}
 #ts b{display:block;font:.68rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
 #chip{position:absolute;right:10px;top:9px;font:.72rem ui-monospace,monospace;color:var(--gold);text-align:right;pointer-events:none}
+#ly{position:absolute;left:0;right:0;bottom:11%;padding:0 12px;text-align:center;font:600 1.1rem system-ui;color:#fff;text-shadow:0 2px 10px #000,0 0 3px #000;opacity:0;transition:opacity .5s;pointer-events:none}#ly.on{opacity:1}
 #bn{position:absolute;left:0;right:0;top:33%;text-align:center;font:700 1.15rem system-ui;letter-spacing:.06em;color:var(--fg);text-shadow:0 2px 12px #000;opacity:0;transition:opacity .6s;pointer-events:none}#bn.on{opacity:1}
 #gd{position:absolute;left:10px;right:10px;bottom:52px;background:rgba(10,12,24,.94);border:1px solid var(--gold);border-radius:8px;padding:8px 12px;font:.82rem system-ui;display:none;z-index:2;max-height:28%}
 #gd.on{display:block}#gd b{display:block;font:.66rem ui-monospace,monospace;letter-spacing:.12em;color:var(--gold);margin-bottom:2px}#gd .gact{color:var(--teal)}#gd .gwhy{color:var(--mu);display:block;margin-top:2px}
@@ -49,7 +50,7 @@ details{margin-top:14px;border:1px solid var(--ln);border-radius:8px;background:
 <div class="bar"><h1>Musical Memories &middot; Arc 2 &middot; The Long Way Home</h1><div class="meta"><span id="chapter">Chapter 0 &middot; Arrival</span><button class="mini" id="b-stuck" type="button">? Stuck</button><button class="mini" id="b-help" type="button">? Help</button></div></div>
 <div class="obj"><b>NOW</b><span id="objt">Read the letter taped to the wall, then say its hidden word at the door.</span></div>
 <div class="st" id="st"><canvas id="cv" width="384" height="216" tabindex="0"></canvas>
- <div id="pr"></div><div id="ts"></div><div id="chip"></div><div id="bn"></div><div id="vl">Night passes.</div>
+ <div id="pr"></div><div id="ts"></div><div id="chip"></div><div id="bn"></div><div id="ly" aria-live="polite"></div><div id="vl">Night passes.</div>
  <div class="pd"><span></span><button data-k="u" aria-label="Up">&uarr;</button><span></span><button data-k="l" aria-label="Left">&larr;</button><span></span><button data-k="r" aria-label="Right">&rarr;</button><span></span><button data-k="d" aria-label="Down">&darr;</button><span></span></div>
  <div id="gd"><b>GUIDED DEMO · what a player would do</b><span id="gdt"></span></div>
  <div id="gdir" style="position:absolute;left:10px;top:34px;background:rgba(10,12,24,.88);border:1px solid var(--teal);border-radius:8px;padding:6px 10px;font:.78rem ui-monospace,monospace;display:none;z-index:2;max-width:62%"><b style="display:block;font:.62rem ui-monospace,monospace;letter-spacing:.12em;color:var(--gold);margin-bottom:2px">GUIDE</b><span id="gdirT"></span></div>
@@ -247,7 +248,7 @@ function fresh(){
   frags:{},route:0,stance:'',bellChoice:'',
   term:0,restore:{purpose:0,maker:0,sudalis:0},restoreOpen:0,unlocked:0,
   fog:0,fogFork:0,path:'',layers:0,letterReady:0,over:0,
-  humT:0,listenT:0,humCool:0,dark:.8,mt:0,beat:0,ring:[],
+  humT:0,listenT:0,songOn:0,songT:0,humCool:0,dark:.8,mt:0,beat:0,ring:[],
   notes:[],hints:{}};
  applyGates();
  O.forEach(o=>{o.hidden=!!o.hid0;o.x=o.hx;o.y=o.hy});
@@ -255,6 +256,7 @@ function fresh(){
  cv.style.filter='';
  updChip();updateObjective();
 }
+const G={on:0,mode:'',steps:[],i:0,wait:0,auto:null,hold:0,choice:null,cap:'',why:''};
 fresh();
 
 /* ---------- sound ---------- */
@@ -268,12 +270,7 @@ const AF={
   radio:ABASE+'Game Sounds/Radio static loop.flac',
   broadcast1:ABASE+'Broadcast/Broadcast 1 banister.mp3',
   broadcast2:ABASE+'Broadcast/Broadcast 2 window.mp3',
-  song:ABASE+'Closing Song/Listen Close.mp3',
-  m1:ABASE+'01 Tuning the Dark.mp3',
-  m2:ABASE+'02 Under the Awning.mp3',
-  m3:ABASE+'03 Night Market Hum.mp3',
-  m4:ABASE+'04 Echo at Closing Time.mp3',
-  m5:ABASE+'05 Rain on Empty Stalls.mp3'
+  song:ABASE+'Closing Song/Listen Close.mp3'
 };
 const AO={};
 function aget(name){ if(!AF[name]) return null; if(!AO[name]){ const a=new Audio(AF[name]); a.preload='auto'; AO[name]=a; } return AO[name]; }
@@ -281,7 +278,7 @@ function sfx(name,{loop=false,vol=0.6,restart=true}={}){ if(!sound||!AF[name]) r
 function sfxStop(name){ const a=AO[name]; if(!a) return; try{ a.pause(); a.currentTime=0; }catch(e){} }
 function stopAllSfx(){ for(const k in AO) sfxStop(k); }
 let ambName=null;
-function setAmbience(name,vol=0.28){ if(ambName===name) return; if(ambName) sfxStop(ambName); ambName=name; if(name) sfx(name,{loop:true,vol,restart:true}); }
+function setAmbience(name,vol=0.28){ if(ambName===name){ const a=AO[name]; if(a) a.volume=vol; return; } if(ambName) sfxStop(ambName); ambName=name; if(name) sfx(name,{loop:true,vol,restart:true}); }
 
 function audioInit(){try{
  if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=sound?.5:0;mg.connect(ac.destination);
@@ -291,15 +288,25 @@ function audioInit(){try{
  if(sound) setAmbience('hum',0.22);
 }catch(e){ /* keep going with file audio even if WebAudio fails */ }}
 const note=(fq,t0=.0,dur=.5,type='triangle',vol=.14)=>{if(!ac||!sound||S.over)return;const o=ac.createOscillator(),e=ac.createGain(),t=ac.currentTime+t0;o.type=type;o.frequency.value=fq;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(vol,t+.03);e.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(e);e.connect(mg);o.start(t);o.stop(t+dur+.05)};
-const chime=()=>{ if(sfx('chime',{vol:0.55})) return; [784,988,1175].forEach((f,i)=>note(f,i*.09,.6,'sine',.07)); };
+const any=()=>document.querySelector('.sh.on');
+const chime=()=>{ if(S.gates[3]) return; /* v1.6 1.6: no chime from chapter 4 */ if(sfx('chime',{vol:0.55})) return; [784,988,1175].forEach((f,i)=>note(f,i*.09,.6,'sine',.07)); };
 const blip=()=>note(620,0,.07,'square',.04);
 const thud=()=>note(80,0,.25,'sine',.2);
 const MEL=[293.66,349.23,440,392,349.23,293.66];
 const playMel=()=>MEL.forEach((f,i)=>note(f,i*.5,.9,'triangle',.18));
 const playMel2=()=>[392,330,262,330,392,494].forEach((f,i)=>note(f,i*.5,.9,'triangle',.18));
 const WALTZ=[392,494,587,494,440,523,659,523,392,494,440,370];
+const SONG_LINES=[[9.0,13.5,"The lamps go low along the row,"],[13.5,18.0,"the stall-cloths fold, the bells hang slow."],[18.0,22.5,"I wipe the keys, I trim the flame,"],[22.5,27.0,"and call the quiet by its name."],[27.0,31.5,"Listen close, the room remembers."],[31.5,36.0,"Dust keeps the shape of every song."],[36.0,40.5,"Listen close, the room remembers"],[40.5,54.0,"who played here, and who stayed on."],[54.0,58.5,"Somewhere past the last of the lamps"],[58.5,63.0,"is someone I would walk the dark to find."],[63.0,67.5,"I leave the door off its latch tonight"],[67.5,72.0,"in case you're only a step behind."],[72.0,76.5,"Listen close, the room remembers."],[76.5,81.0,"Dust keeps the shape of every song."],[81.0,85.5,"Listen close, the room remembers"],[85.5,93.85,"who played here, and who's still gone."]],SONG_END=93.85;
+function startSong(){ if(S.songOn) return; S.songOn=1; S.songT=0; setAmbience('hum',humLevel(S.zone)); sfx('song',{vol:0.7}); }
+// shows the current lyric line and brings the hum back once the song is over
+function songTick(dt){
+ const el=$('ly'); if(!S.songOn){ if(el&&el.classList.contains('on')) el.classList.remove('on'); return; }
+ S.songT+=dt; const t=S.songT, L=SONG_LINES.find(l=>t>=l[0]&&t<l[1]);
+ if(el){ if(L){ if(el.textContent!==L[2]) el.textContent=L[2]; el.classList.add('on'); } else el.classList.remove('on'); }
+ if(t>SONG_END+14){ S.songOn=0; setAmbience('hum',humLevel(S.zone)); }
+}
 function music(dt){if(!S.on||!sound)return; /* ambience handled by real audio loops; keep synth quiet */}
-function ring(){S.ring.push({t:0});}
+function ring(){S.ring.push({t:0,x:S.px,y:S.py});}
 function hum(){ if(!S.on||S.over||any())return; S.humT=1.2; S.hop=.3; ring(); note(220,0,.8,'sine',.05); note(277.18,.1,.8,'sine',.04); toast('You hum. (v1.6: the hum is the refrain, wordless.)'); }
 function listen(){
  if(!S.on||S.over||any())return;S.listenT=3;ring();note(330,0,1.4,'sine',.06);note(495,.2,1.2,'sine',.04);
@@ -320,7 +327,7 @@ function journal(){if(!S.on||S.over||$('s-c').classList.contains('on'))return;co
  if(!S.order.length)$('jl').innerHTML='<p class="d">Nothing here yet.</p>';
  else $('jl').innerHTML=S.order.map(id=>'<div class="en"><b>'+(INFO[id]?.n||id)+'</b>'+jtext(id)+(S.fix[id]?'<span class="ok">steady</span>':'')+(S.drift&&EDIT[id]&&!S.fix[id]?'<span class="changed">changed</span>':'')+'</div>').join('');
 }$('s-j').classList.toggle('on',o)}
-function openGate(i){if(S.gates[i])return;S.gates[i]=1;applyGates();chime();sfx('door',{vol:0.55});banner('Chapter '+(i+1)+' · '+NEXT[i]);toast('The way east opens onto '+NEXT[i]+'.')}
+function openGate(i){if(S.gates[i])return;S.gates[i]=1;applyGates();chime();banner('Chapter '+(i+1)+' · '+NEXT[i]);toast('The way east opens onto '+NEXT[i]+'.')}
 const hand=id=>'“'+jtext(id)+'”';
 
 /* ---------- constants ---------- */
@@ -457,7 +464,7 @@ function act(){
  else if(a.id==='term')terminal();
  else if(a.id==='body')toast("N's old body. Still. Built with care, and kept.");
  else if(a.id==='makerCard'){ent('makerCard');readCard('Lab ID card','Desk','A faded plastic card: "Dr. S. Cantor." The sticker on the computer reads "Property of S. C." (v1.6 §9.5)');}
- else if(a.id==='layer')restoreLayer(a);
+ else if(a.k==='layer')restoreLayer(a);
  else if(a.id==='letter2')finalLetter();
  else toast('Nothing happens.');
 }
@@ -556,7 +563,7 @@ function playHooks(){
    // check prefix
    for(let i=0;i<sseq.length;i++){ if(sseq[i]!==HOOK_ANSWER[i]){ S.hookSeq=[]; toast('The hooks ring what was pressed. Nothing else happens. (Wrong order resets.)'); return; } }
    if(sseq.length===HOOK_ANSWER.length){
-     S.hookSeq=[]; S.shopOpen=1; chime(); playMel2();
+     S.hookSeq=[]; S.shopOpen=1; chime(); sfx('door',{vol:0.55}); startSong();
      readCard('The music shop reopens','v1.6 §5.7','The lamp flares and holds. A door unlatches. The shop is there. The closing song plays once ("Listen close, the room remembers..."). N’s hum joins the last held note.');
      S.journal.song2=1; if(!S.order.includes('song2')) S.order.push('song2');
      updateObjective(); checkMarketGate();
@@ -807,7 +814,7 @@ function restoreLayer(o){
  if(S.layers===3){S.letterReady=1;S.fin=2;byId.letter2.hidden=0;chime();setTimeout(()=>{if(S.on&&!S.over)toast('The world is loud and bright again. (v1.6 Ending B)','Resolution')},2200)}
 }
 function finalLetter(){
- if(S.over) return; S.over=1; if(ambName){ sfxStop(ambName); ambName=null; } sfxStop('radio'); sfxStop('broadcast1'); sfxStop('broadcast2'); if(sound) sfx('song',{vol:0.75});
+ if(S.over) return; S.over=1; if(ambName){ sfxStop(ambName); ambName=null; } sfxStop('radio'); sfxStop('broadcast1'); sfxStop('broadcast2'); sfxStop('song'); S.songOn=0; if(sound) sfx('hum',{loop:true,vol:S.path==='help'?0.5:0.2});
  const who=S.path==='help'?'Ending A (Help)':'Ending B (Fight)';
  const endText = S.path==='help'
   ? 'You chose to help Sudalis. The world goes calm. N wakes, gentle, but does not remember Sudalis. A later Compare Shelf shows what was missing. (v1.6 §9.10)'
@@ -815,15 +822,15 @@ function finalLetter(){
  readCard('The maker’s letter',who, endText + '<br><br><i>"Remember me if you can. If not, remember the song."</i><br><br><small>Prototype ending. Full v1.6 ending text/epilogue belongs in the real build.</small>');
 }
 
-const G={on:0,mode:'',steps:[],i:0,wait:0,auto:null,hold:0,choice:null,cap:'',why:''};
 
 /* ---------- update ---------- */
-function zoneAmbience(z){
- const map={alley:'hum',ballroom:'hum',market:'m3',terrace:'m5',workshop:'m1',archive:'m2',bunker:'m4'};
- setAmbience(map[z]||'hum', z==='market'?0.22:0.18);
-}
+/* v1.6 1.6: the hum is the only ambient sound, a little quieter in each chapter */
+const HUMV=[.26,.23,.21,.18,.15,.12,.1];
+function humLevel(z){ return S.songOn?.05:(HUMV[Math.max(0,CHAPTERS.indexOf(z))]||.2); }
+function zoneAmbience(z){ setAmbience('hum', humLevel(z)); }
 function update(dt){
  if(S.on)S.t+=dt;
+ songTick(dt);
  S.humT=Math.max(0,S.humT-dt);S.listenT=Math.max(0,S.listenT-dt);S.humCool=Math.max(0,S.humCool-dt);
  if(S.on&&!S.over&&S.airArmed){
   if(S.airing>=0&&S.t>=S.airUntil){S.airing=-1;S.nextAir=nextAiring();sfxStop('broadcast1');sfxStop('broadcast2');sfxStop('radio');updateObjective()}
@@ -1021,7 +1028,7 @@ function buildAutoSteps(path){
   {cap:'Radio + lamp relay + terminal.',why:'v1.6 §6.0–6.10.',run:()=>{ if($('s-rd').classList.contains('on')){ $('rx').click(); return false; } if($('s-c').classList.contains('on')){ const btn=[...$('co').children].find(b=>(b.textContent||'').includes('SECOND BENCH')); if(btn) btn.onclick(); return false; } if(!S.broadcast){ const o=byId.radio; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); if(S.airing<0 && S.nextAir) { S.t=S.nextAir.p; } return false; } if(!S.relayDone){ const next=RELAY_ORDER[S.relayN]; const idMap={S:'lS',E:'lE',C:'lC',O:'lO',N:'lN',D:'lD',B:'lB',H:'lH',G:'lG',R:'lR'}; const id=idMap[next]; const o=byId[id]; if(o){ G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); } return false; } if(!S.terminalOK){ const o=byId.termT; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } return S.gates[3]; }},
   {cap:'Build 5 parts.',why:'v1.6 §7.3.',run:()=>{ if($('s-c').classList.contains('on')){ const pick=(...parts)=>{ const btn=[...$('co').children].find(b=>parts.some(p=>(b.textContent||'').includes(p))); if(btn) btn.onclick(); }; pick('2, 4, 1','HEAR','Strike dents 2 and 4','Left A, Right E'); return false; } const steps=[['cell','brass'],['visor','lissa'],['plate','hobb'],['fins','cogw'],['box','bell']]; for(const [part,id] of steps){ if(S.parts[part]) continue; const o=byId[id]; if(!o) continue; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } return S.gates[4]; }},
   {cap:'Archive route + stance.',why:'v1.6 §8.4–8.6.',run:()=>{ if($('s-c').classList.contains('on')){ const pick=(...parts)=>{ const btn=[...$('co').children].find(b=>parts.some(p=>(b.textContent||'').toLowerCase().includes(p.toLowerCase()))); if(btn) btn.onclick(); }; if(!S.bellChoice) pick('Take your time'); else pick(path==='fight'?'Fight':'Help','Undecided'); return false; } if(!S.bellChoice){ const o=byId.desk; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } for(const id of ['fr1','fr2','fr3']){ if(!S.frags[id]){ const o=byId[id]; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } } if(!S.route){ const o=byId.desk; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } if(!S.stance){ const o=byId.stance; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } return S.gates[5]; }},
-  {cap:'Bunker: restore, unlock, vote, ending.',why:'v1.6 §9.x.',run:()=>{ if($('s-rd').classList.contains('on')){ $('rx').click(); return false; } if($('s-c').classList.contains('on')){ const pick=(...parts)=>{ const btn=[...$('co').children].find(b=>parts.some(p=>(b.textContent||'').toLowerCase().includes(p.toLowerCase()))); if(btn) btn.onclick(); }; if(S.term===2) pick('Offer true set'); else if(S.term===3 && !S.path) pick(path==='fight'?'Fight':'Help Sudalis'); else pick('SECOND BENCH'); return false; } if(!S.fogDone){ S.fogDone=1; S.fogFork=5; toast('Fog road crossed (simulated).'); return false; } if(S.term<2){ const o=byId.term; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } if(!S.unlocked){ S.unlocked=1; toast('Maker name unlocked: SILAS CANTOR (simulated).'); return false; } if(!S.path){ const o=byId.term; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } if(S.path==='fight' && S.layers<3){ const next=['ly1','ly2','ly3'].find(id=>byId[id] && !byId[id].hidden); if(next){ const o=byId[next]; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } } if(S.letterReady && !S.over){ const o=byId.letter2; if(o){ G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return S.over; } } return S.over; }}
+  {cap:'Bunker: restore, unlock, vote, ending.',why:'v1.6 §9.x.',run:()=>{ if($('s-rd').classList.contains('on')){ $('rx').click(); return false; } if($('s-c').classList.contains('on')){ const pick=(...parts)=>{ const btn=[...$('co').children].find(b=>parts.some(p=>(b.textContent||'').toLowerCase().includes(p.toLowerCase()))); if(btn) btn.onclick(); }; if(S.term===2) pick('Offer true set'); else if(S.term===3 && !S.path) pick(path==='fight'?'Fight':'Help Sudalis'); else pick('SECOND BENCH'); return false; } if(!S.fogDone){ S.fogDone=1; S.fogFork=5; toast('Fog road crossed (simulated).'); return false; } if(S.term<2){ const o=byId.term; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } if(!S.unlocked){ S.unlocked=1; toast('Maker name unlocked: SILAS CANTOR (simulated).'); return false; } if(!S.path){ const o=byId.term; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } if(S.path==='fight' && S.layers<3){ const next=['ly1','ly2','ly3'].find(id=>byId[id] && !byId[id].hidden); if(next){ const o=byId[next]; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>22) return false; G.auto=null; act(); return false; } } if(S.letterReady && !S.over){ const o=byId.letter2; if(o){ G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return S.over; } } return S.over; }}
  ];
 }
 function guideTick(dt){
@@ -1029,6 +1036,8 @@ function guideTick(dt){
  if(G.mode==='dir'){ updateGuideDir(); return; }
  // auto modes
  if($('s-t').classList.contains('on')) return;
+ // let a read card be seen briefly, then close it
+ if($('s-rd').classList.contains('on')){ G.rd=(G.rd||0)+dt; if(G.rd>1.4){ G.rd=0; $('rx').click(); } return; }
  G.wait -= dt; if(G.wait>0) return;
  const step=G.steps[G.i]; if(!step){ gcap('Demo complete.','All steps done.'); gstop(); return; }
  gcap(step.cap, step.why);
@@ -1073,7 +1082,7 @@ function spr(o){const x=o.x*T-cx,y=o.y*T-cy,k=o.k,id=o.id;
  else if(k==='file'){rect(x+3,y+4,10,10,S.files[id]?'#8de0ff':'#e8d9b8');rect(x+5,y+7,6,1,'#8c7a52')}
  else if(k==='stall'){const done=S.stall[id];rect(x,y+3,16,12,'#3a2a24');rect(x+2,y+5,12,6,done?'#8de0ff':o.col);for(let i=0;i<16;i+=4)rect(x+i,y-5,4,8,i%8?'#e8d9b8':'#a8493c')}
  else if(k==='barr'){rect(x+4,y+3,8,9,'#ffd58a');for(let i=0;i<3;i++)rect(x,y+2+i*4,16,3,i%2?'#5a4230':'#6b5036')}
- else if(k==='tlamp'){const on=S.tl[id];rect(x+7,y+4,2,11,'#3a4256');rect(x+4,y,8,6,on?'#ffd58a':'#59607c')}
+ else if(k==='tlamp'){const on=S.lit[id];rect(x+7,y+4,2,11,'#3a4256');rect(x+4,y,8,6,on?'#ffd58a':'#59607c')}
  else if(k==='radio'){rect(x,y+2,16,13,'#2a3150');rect(x+2,y+5,8,6,'#10152a');rect(x+11,y+6,3,3,S.litLine?'#43d4c8':'#25304e');rect(x+7,y-5,1,7,'#7b84a6')}
  else if(k==='shelf'){rect(x,y+2,16,13,'#3a3a3a');for(let i=0;i<3;i++)rect(x+1,y+4+i*4,14,1,'#5a5a62')}
  else if(k==='item'){rect(x+5,y+8,6,5,'#b8c2dc');rect(x+10,y+6,3,2,'#7b84a6')}
@@ -1172,5 +1181,6 @@ $('go').onclick=()=>{audioInit();S.on=1;S.name=($('nm').value.replace(/[<>&"'`]/
  banner('Chapter 0 · Arrival');toast('WASD or arrows to move. E to interact. Tap H to hum, hold H to listen. J for your journal.')};
 
 window.__S=()=>S;window.__dbg={act,hum,listen,submitGate,nearest,tick:update,g:()=>G,blocked,tile,map,offerPage,comparePage,givePage,finalLetter,zoneAt,zoneAmbience,O,byId,openGate,show,choose,readCard};
+window.__zone=()=>({zone:S.zone,gates:S.gates.join('')});
 })();
 </script></body></html>

@@ -150,3 +150,25 @@ daily broadcasts at 05:00, 13:00 and 21:00 UTC, alternating versions across
 days, while v1.6 §6.0 still describes two airings marked `[Draft]`. The demo
 follows the creator decision, not the stale script line. The script itself is
 still unchanged and needs v1.7 before the real scheduler is built.
+
+## Audio audit and repair (patch 3.33, 21 December 2026)
+
+Run in a real browser. The page could not start after patches 3.29 to 3.32. Fixed:
+
+- `const G` was defined after `fresh()` used it, so the script died at load.
+- The terrace lamp sprite read `S.tl`; the state is `S.lit`.
+- `any()` (is a sheet open) had been deleted but was still called.
+- The hum ring had no position, which threw in the lighting pass.
+- The Fight ending could not be reached by hand: the song layers were matched by `id` instead of `k`.
+- The guided Watch modes stalled on a read card and on the last song layer.
+
+Audio now follows v1.6 sections 1.6 and 5.7:
+
+- N's hum is the only ambient sound in every room, a little quieter in each chapter. The five music-page tracks are no longer played in the game (they are the chapter 2 outside puzzle).
+- The chime stops at chapter 4.
+- The door-unlatch sound plays once, when the shop appears.
+- The closing song plays once when the shop reopens, with its lines on screen one at a time and the hum ducked. The endings use the hum.
+
+Checks: `run_demo_browser.mjs` (Playwright, fake clock). `run_demo_tests.mjs` is the older DOM-shim harness from patch 3.28; it no longer matches the page and should not be relied on.
+
+Not done: the counter bell and trapdoor sounds are still unused; nobody has listened to the demo with sound; touch controls and phone screens are untested.
