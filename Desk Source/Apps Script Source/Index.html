@@ -1854,7 +1854,7 @@ type('tracker', 'Player tracker', 'tracker', 'c4', () => ({ steps: ['Step 1', 'S
 type('demo', 'Code demo', 'demo', 'c6', () => ({ html: '<h1>Hello</h1>', css: 'body{font-family:sans-serif}', js: '' }), (host, it) => {
   const d = it.data, fr = h('iframe', { sandbox: 'allow-scripts', title: 'Preview', style: 'width:100%;min-height:420px;flex:1;background:#fff;border:1px solid var(--line);border-radius:8px' });
   const doc = () => d.html + (d.css ? `<style>${d.css}</style>` : '') + (d.js ? `<script>${d.js}<\/script>` : ''), run = debounce(() => fr.srcdoc = doc(), 500);
-  head(host, it, btn('Run', 'play', () => fr.srcdoc = doc(), 'sm pri'), btn('Save HTML', 'dl', () => saveFile(it.title + '.html', doc(), 'text/html'), 'sm'));
+  head(host, it, btn('Run', 'play', () => fr.srcdoc = doc(), 'sm pri'), btn('Expand', 'open', () => { const u=URL.createObjectURL(new Blob([doc()],{type:'text/html'})); window.open(u,'_blank'); }, 'sm'), btn('Save HTML', 'dl', () => saveFile(it.title + '.html', doc(), 'text/html'), 'sm'));
   body(host, ['html', 'css', 'js'].map(k => h('details', { open: k === 'html' }, h('summary', {}, k.toUpperCase()), field(it, d, k, ' ', 10))), fr).addEventListener('input', run); run();
 });
 
