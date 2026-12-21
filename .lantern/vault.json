@@ -22,7 +22,10 @@
     "Arc 2 package/Audio",
     "Arc 2 package/Audio/Broadcast",
     "Arc 2 package/Audio/Broadcast/voice",
-    "Arc 2 package/Audio/Game Sounds"
+    "Arc 2 package/Audio/Game Sounds",
+    "Desk Source",
+    "Desk Source/Apps Script Source",
+    "Desk Source/Vercel Port"
   ],
   "gone": [
     "i_3phd8bjc",
@@ -77,6 +80,14 @@
       "added": 1797768489012,
       "path": "Arc 2 package/Audio/Game Sounds/Trapdoor.flac"
     },
+    "a_31r8m7qb": {
+      "id": "a_31r8m7qb",
+      "name": "getFile.js",
+      "type": "text/javascript",
+      "size": 486,
+      "added": 1797813037836,
+      "path": "Desk Source/Vercel Port/api/getFile.js"
+    },
     "a_32f9oeor": {
       "id": "a_32f9oeor",
       "name": "N hum ambient 40s.flac",
@@ -116,6 +127,14 @@
       "size": 13990,
       "added": 1797768489012,
       "path": "Arc 2 package/Audio/make_broadcast.py"
+    },
+    "a_51x1vno9": {
+      "id": "a_51x1vno9",
+      "name": "package.json",
+      "type": "application/json",
+      "size": 188,
+      "added": 1797813037836,
+      "path": "Desk Source/Vercel Port/package.json"
     },
     "a_6puwvcsn": {
       "id": "a_6puwvcsn",
@@ -245,6 +264,14 @@
       "added": 1797768489012,
       "path": "Arc 2 package/Audio/Game Sounds/R-45 fork 5.flac"
     },
+    "a_dq5k1a37": {
+      "id": "a_dq5k1a37",
+      "name": "_lib.js",
+      "type": "text/javascript",
+      "size": 36057,
+      "added": 1797813037836,
+      "path": "Desk Source/Vercel Port/api/_lib.js"
+    },
     "a_eixayfu3": {
       "id": "a_eixayfu3",
       "name": "Tuning fork.flac",
@@ -284,6 +311,14 @@
       "size": 35712,
       "added": 1797768489012,
       "path": "Arc 2 package/Audio/Game Sounds/Music box key 6.flac"
+    },
+    "a_fj2fv0dw": {
+      "id": "a_fj2fv0dw",
+      "name": "Code.gs",
+      "type": "application/octet-stream",
+      "size": 34624,
+      "added": 1797813037836,
+      "path": "Desk Source/Apps Script Source/Code.gs"
     },
     "a_fzr0la2e": {
       "id": "a_fzr0la2e",
@@ -333,6 +368,14 @@
       "added": 1797652803803,
       "path": "Arc 2 package/Audio/05 Rain on Empty Stalls.mp3"
     },
+    "a_jkepto18": {
+      "id": "a_jkepto18",
+      "name": "local-server.cjs",
+      "type": "application/octet-stream",
+      "size": 2833,
+      "added": 1797813037836,
+      "path": "Desk Source/Vercel Port/local-server.cjs"
+    },
     "a_joe9zkk4": {
       "id": "a_joe9zkk4",
       "name": "Listen Close lyric timing.json",
@@ -373,6 +416,22 @@
       "added": 1797768489012,
       "path": "Arc 2 package/Audio/Game Sounds/Hook E.flac"
     },
+    "a_mfcangbi": {
+      "id": "a_mfcangbi",
+      "name": "sync.js",
+      "type": "text/javascript",
+      "size": 480,
+      "added": 1797813037836,
+      "path": "Desk Source/Vercel Port/api/sync.js"
+    },
+    "a_nc234ax8": {
+      "id": "a_nc234ax8",
+      "name": "login.js",
+      "type": "text/javascript",
+      "size": 1876,
+      "added": 1797813037836,
+      "path": "Desk Source/Vercel Port/api/login.js"
+    },
     "a_nuh1g4k1": {
       "id": "a_nuh1g4k1",
       "name": "Bell hum.flac",
@@ -396,6 +455,14 @@
       "size": 3077025,
       "added": 1797768489012,
       "path": "Arc 2 package/Audio/Closing Song/Listen Close vocal stem.flac"
+    },
+    "a_pjwjtbti": {
+      "id": "a_pjwjtbti",
+      "name": "exportVaultZip.js",
+      "type": "text/javascript",
+      "size": 500,
+      "added": 1797813037836,
+      "path": "Desk Source/Vercel Port/api/exportVaultZip.js"
     },
     "a_pqi9qnw4": {
       "id": "a_pqi9qnw4",
@@ -460,6 +527,14 @@
       "size": 4484,
       "added": 1797768489012,
       "path": "Arc 2 package/Audio/Closing Song/soulx_target.json"
+    },
+    "a_sxhyos00": {
+      "id": "a_sxhyos00",
+      "name": "appsscript.json",
+      "type": "application/json",
+      "size": 309,
+      "added": 1797813037836,
+      "path": "Desk Source/Apps Script Source/appsscript.json"
     },
     "a_tzenj145": {
       "id": "a_tzenj145",
@@ -532,6 +607,22 @@
       "size": 18704,
       "added": 1797652803803,
       "path": "Arc 2 package/Audio/make_music.py"
+    },
+    "a_zdesvxe2": {
+      "id": "a_zdesvxe2",
+      "name": "putFile.js",
+      "type": "text/javascript",
+      "size": 513,
+      "added": 1797813037836,
+      "path": "Desk Source/Vercel Port/api/putFile.js"
+    },
+    "a_zdhenlmk": {
+      "id": "a_zdhenlmk",
+      "name": "middleware.js",
+      "type": "text/javascript",
+      "size": 3116,
+      "added": 1797813037836,
+      "path": "Desk Source/Vercel Port/middleware.js"
     },
     "a_zubnno3v": {
       "id": "a_zubnno3v",
