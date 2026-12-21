@@ -111,59 +111,59 @@ function applyGates(){for(let i=0;i<GATES.length;i++)for(let y=10;y<=12;y++)map[
 const O=[
  {id:'letter',zone:'alley',x:5,y:8,k:'note',t:'A taped letter'},
  {id:'door',zone:'alley',x:18,y:11,k:'door',solid:1,t:'The door with no handle'},
- {id:'vend',zone:'alley',x:11,y:8,k:'vend',solid:1,t:'Vending machine'},
- {id:'tag',zone:'alley',x:11,y:10,k:'tag',hidden:1,t:'A small tag'},
- {id:'bin',zone:'alley',x:4,y:13,k:'bin',solid:1,t:'Dented bin'},
+ {id:'chalk',zone:'alley',x:8,y:14,k:'chalk',t:'Chalk lamps on the wall'},
+ {id:'r45',zone:'alley',x:15,y:12,k:'npc',solid:1,t:'R-45',col:'#7fd08a'},
  {id:'lampA',zone:'alley',x:14,y:8,k:'lampA',solid:1,t:'Street lamp'},
- {id:'crateA',zone:'alley',x:7,y:14,k:'crate',solid:1,t:'Crate'},
  {id:'bell',zone:'ballroom',x:26,y:12,k:'bell',solid:1,t:'Bell'},
  {id:'lampB',zone:'ballroom',x:24,y:8,k:'lampB',solid:1,t:'Floor lamp'},
  {id:'chair',zone:'ballroom',x:30,y:13,k:'chair',solid:1,t:'Chair'},
  {id:'clock',zone:'ballroom',x:28,y:7,k:'clock',solid:1,t:'Wall clock'},
+ {id:'radioB',zone:'ballroom',x:34,y:14,k:'radioB',solid:1,t:'Radio'},
+ {id:'plantB',zone:'ballroom',x:33,y:9,k:'plantB',solid:1,t:'Plant'},
  {id:'box',zone:'ballroom',x:22,y:9,k:'box',solid:1,t:'Music box'},
  {id:'panel',zone:'ballroom',x:36,y:11,k:'panel',solid:1,t:'Light panel'},
- {id:'arm',zone:'ballroom',x:32,y:8,k:'arm',solid:1,t:'Armchair'},
- {id:'table',zone:'ballroom',x:34,y:14,k:'table',solid:1,t:'Round table'},
- {id:'planter',zone:'market',x:46,y:14,k:'planter',solid:1,t:'Planter'},
- {id:'fern',zone:'market',x:46,y:12,k:'npc',solid:1,t:'Fern',col:'#7fd08a'},
- {id:'scrap1',zone:'market',x:44,y:16,k:'scrap',t:'Scrap pile'},
- {id:'scrap2',zone:'market',x:62,y:14,k:'scrap',hidden:1,echo:1,t:'Scrap pile'},
- {id:'scrap3',zone:'market',x:66,y:16,k:'scrap',t:'Scrap pile'},
- {id:'bench2',zone:'market',x:54,y:15,k:'bench2',solid:1,t:'Workbench'},
- {id:'fileMox',zone:'market',x:50,y:9,k:'file',hidden:1,echo:1,t:'A lamplit street picture'},
- {id:'fileInes',zone:'market',x:56,y:9,k:'file',hidden:1,echo:1,t:'A folded cloth picture'},
- {id:'fileDifty',zone:'market',x:62,y:9,k:'file',hidden:1,echo:1,t:'A recipe painting'},
- {id:'mox',zone:'market',x:50,y:7,k:'stall',solid:1,t:'Mox’s oil and wicks',col:'#c08a5a'},
- {id:'ines',zone:'market',x:56,y:7,k:'stall',solid:1,t:'Ines’s cloth and thread',col:'#9aa8d0'},
+
+ {id:'sorrel',zone:'market',x:66,y:10,k:'npc',solid:1,t:'Sorrel',col:'#e9a05a'},
+ {id:'fork',zone:'market',x:68,y:14,k:'fork',t:'Tuning fork'},
+ {id:'hooks',zone:'market',x:58,y:15,k:'hooks',solid:1,t:'Row of five hooks'},
+ {id:'fileMox',zone:'market',x:50,y:9,k:'file',hidden:1,echo:1,t:'Mox’s memory file (simulated outside find)'},
+ {id:'fileInes',zone:'market',x:56,y:9,k:'file',hidden:1,echo:1,t:'Ines’s memory file (simulated outside find)'},
+ {id:'fileDifty',zone:'market',x:62,y:9,k:'file',hidden:1,echo:1,t:'Difty’s memory file (simulated outside find)'},
+ {id:'mox',zone:'market',x:50,y:7,k:'stall',solid:1,t:'Mox, oil and wicks',col:'#c08a5a'},
+ {id:'ines',zone:'market',x:56,y:7,k:'stall',solid:1,t:'Ines, cloth and thread',col:'#9aa8d0'},
  {id:'difty',zone:'market',x:62,y:7,k:'stall',solid:1,t:'Difty’s pasta',col:'#d0a060'},
- {id:'sprocket',zone:'market',x:58,y:12,k:'npc',solid:1,t:'Sprocket',col:'#8aa8ff'},
- {id:'wick',zone:'market',x:66,y:10,k:'npc',solid:1,t:'Wick',col:'#e9a05a'},
- {id:'stallW',zone:'market',x:68,y:12,k:'stall',solid:1,t:'Lantern stall'},
- {id:'barr',zone:'terrace',x:78,y:11,k:'barr',solid:1,t:'Barricade'},
- {id:'tl1',zone:'terrace',x:84,y:10,k:'tlamp',solid:1,t:'Terrace lamp'},
- {id:'tl2',zone:'terrace',x:90,y:10,k:'tlamp',solid:1,t:'Terrace lamp'},
- {id:'tl3',zone:'terrace',x:96,y:10,k:'tlamp',solid:1,t:'Terrace lamp'},
- {id:'radio',zone:'terrace',x:100,y:11,k:'radio',solid:1,t:'Radio station'},
- {id:'shelf',zone:'workshop',x:106,y:15,k:'shelf',solid:1,t:'Parts shelf'},
- {id:'cog',zone:'workshop',x:110,y:12,k:'npc',solid:1,t:'Cog',col:'#9bd06a'},
- {id:'reel',zone:'workshop',x:122,y:12,k:'npc',solid:1,t:'Reel',col:'#d98fd0'},
- {id:'hush',zone:'workshop',x:134,y:12,k:'npc',solid:1,t:'Hush',col:'#8fd0d9'},
- {id:'oil',zone:'workshop',x:108,y:16,k:'item',hidden:1,echo:1,t:'Oil can'},
- {id:'spool',zone:'workshop',x:124,y:9,k:'item',hidden:1,echo:1,t:'Wire spool'},
- {id:'lens',zone:'workshop',x:138,y:16,k:'item',hidden:1,echo:1,t:'Clouded lens'},
- {id:'tape1',zone:'workshop',x:116,y:9,k:'tape',solid:1,t:'Tape recorder'},
- {id:'tape2',zone:'workshop',x:130,y:16,k:'tape',solid:1,t:'Tape recorder'},
- {id:'tape3',zone:'workshop',x:142,y:9,k:'tape',solid:1,t:'Tape recorder'},
- {id:'asm',zone:'workshop',x:142,y:13,k:'asm',solid:1,t:'Assembly line'},
+
+ {id:'lS',zone:'terrace',x:74,y:10,k:'tlamp',solid:1,t:'Lamp (S)'},
+ {id:'lE',zone:'terrace',x:78,y:10,k:'tlamp',solid:1,t:'Lamp (E)'},
+ {id:'lC',zone:'terrace',x:82,y:10,k:'tlamp',solid:1,t:'Lamp (C)'},
+ {id:'lO',zone:'terrace',x:86,y:10,k:'tlamp',solid:1,t:'Lamp (O)'},
+ {id:'lN',zone:'terrace',x:90,y:10,k:'tlamp',solid:1,t:'Lamp (N)'},
+ {id:'lD',zone:'terrace',x:94,y:10,k:'tlamp',solid:1,t:'Lamp (D)'},
+ {id:'lB',zone:'terrace',x:96,y:10,k:'tlamp',solid:1,t:'Lamp (B)'},
+ {id:'lH',zone:'terrace',x:98,y:10,k:'tlamp',solid:1,t:'Lamp (H)'},
+ {id:'lG',zone:'terrace',x:100,y:10,k:'tlamp',solid:1,t:'Lamp (G)'},
+ {id:'lR',zone:'terrace',x:100,y:13,k:'tlamp',solid:1,t:'Lamp (R)'},
+ {id:'radio',zone:'terrace',x:94,y:13,k:'radio',solid:1,t:'Radio room'},
+ {id:'termT',zone:'terrace',x:98,y:13,k:'termT',solid:1,t:'Top terrace terminal'},
+
+ {id:'brass',zone:'workshop',x:110,y:12,k:'npc',solid:1,t:'Brass',col:'#9bd06a'},
+ {id:'lissa',zone:'workshop',x:122,y:12,k:'npc',solid:1,t:'Lissa',col:'#d98fd0'},
+ {id:'hobb',zone:'workshop',x:134,y:12,k:'npc',solid:1,t:'Hobb',col:'#8fd0d9'},
+ {id:'cogw',zone:'workshop',x:140,y:12,k:'npc',solid:1,t:'Cog',col:'#d0c08a'},
+ {id:'benchB',zone:'workshop',x:116,y:15,k:'benchW',solid:1,t:"Maker's bench"},
+ {id:'benchA',zone:'workshop',x:128,y:15,k:'benchW',solid:1,t:'First bench'},
+
  {id:'page',zone:'archive',x:156,y:11,k:'page',solid:1,t:'Open ledger'},
  {id:'flame',zone:'archive',x:164,y:9,k:'flame',t:'Soul Flame'},
  {id:'fr1',zone:'archive',x:160,y:15,k:'frag',t:'Map scrap'},
  {id:'fr2',zone:'archive',x:172,y:15,k:'frag',t:'Map scrap'},
  {id:'fr3',zone:'archive',x:184,y:15,k:'frag',t:'Map scrap'},
- {id:'desk',zone:'archive',x:170,y:9,k:'desk',solid:1,t:'Reading desk'},
+ {id:'desk',zone:'archive',x:170,y:9,k:'desk',solid:1,t:'Bell’s desk'},
  {id:'stance',zone:'archive',x:190,y:11,k:'stance',solid:1,t:'Last door'},
+
  {id:'term',zone:'bunker',x:228,y:11,k:'term',solid:1,t:'Terminal'},
  {id:'body',zone:'bunker',x:232,y:8,k:'body',solid:1,t:"N's old body"},
+ {id:'makerCard',zone:'bunker',x:226,y:9,k:'makerCard',t:'Lab ID card'},
  {id:'ly1',zone:'bunker',x:204,y:8,k:'layer',hidden:1,t:'Song layer'},
  {id:'ly2',zone:'bunker',x:214,y:15,k:'layer',hidden:1,t:'Song layer'},
  {id:'ly3',zone:'bunker',x:222,y:8,k:'layer',hidden:1,t:'Song layer'},
@@ -174,67 +174,59 @@ const byId=Object.fromEntries(O.map(o=>[o.id,o]));
 
 /* ---------- journal text ---------- */
 const INFO={
- letter:{n:'N’s letter',t:'A letter taped to the wall. Six short paragraphs. Someone wrote it so they would not lose it.'},
- door:{n:'The door with no handle',t:'A door in the brick with no handle. A small field beneath it, marked by a tiny knuckle.'},
- vend:{n:'Vending machine',t:'Dark. Something inside is waiting to be woken.'},
- tag:{n:'A blue tag',t:'A blue tag. “N” is scratched into the back.'},
- bin:{n:'Dented bin',t:'Warm to the touch, as if someone just stood up from it.'},
- lampA:{n:'Alley lamp',t:'The light leans toward the door, the way a light does for someone you expect.'},
- crateA:{n:'Crate',t:'Stacked by hand, neatly, many times.'},
- lampB:{n:'The lamp',t:'Floor lamp, lit, turned to face the wall.'},
- chair:{n:'The chair',t:'A chair in the middle of the floor. Above the corner, a pale square where a picture hung.'},
- clock:{n:'The clock',t:'Wall clock. The second hand runs backwards.'},
- box:{n:'Music box',t:'A music box with the key missing. The comb is warm.'},
- song:{n:'N’s melody',t:'A wordless tune. “Listen close, the room remembers.”'},
- song2:{n:'The market tune',t:'A second tune, played on a piano-like instrument, with the words almost audible.'},
- arm:{n:'Armchair',t:'Worn in the shape of one person.'},
- table:{n:'Round table',t:'Set for two. One cup is used.'},
- panel:{n:'Light panel',t:'Two small lamps on a panel. One is already lit.'},
- planter:{n:'Planter',t:'Dry soil. Fern has stopped expecting anything.'},
- scrap:{n:'Scrap',t:'A piece of something that used to hold the outline of a tool.'},
- bench2:{n:'Workbench',t:'Tools hung in outlines. A few outlines are empty.'},
- fileMox:{n:'Mox’s memory file',t:'A copy of the music page with one small picture the other copy lacks: a lamplit street beside track 1. Cedar oil, two wicks.'},
- fileInes:{n:'Ines’s memory file',t:'A reply to the phrase “Folded in threes”, carrying a picture of a long strip of cloth.'},
- fileDifty:{n:'Difty’s memory file',t:'A post with a painting of a pasta stall attached, marked (edited). The sauce is salted twice.'},
- mox:{n:'Mox',t:'A heavy stallholder who sells oil and wicks. He has kept a picture of his street so he would not lose it.'},
- ines:{n:'Ines',t:'A neat stallholder who sells cloth and thread. She folded something into a picture, then lost the picture.'},
- difty:{n:'Difty',t:'A loud stallholder who sells pasta by lamplight. He painted his recipe and cannot find the painting.'},
- barr:{n:'Barricade',t:'Planks nailed across a gap in the rail. A lit window glows behind them.'},
- tlamp:{n:'Terrace lamp',t:'Cold glass. One of a line of lamps along the rail.'},
- radio:{n:'Radio station',t:'A booth with a dish on its roof and a dial rubbed clean on one side.'},
- cog:{n:'Cog',t:'A worker who keeps looking for an oil can.'},
- reel:{n:'Reel',t:'A worker who keeps looking for a wire spool.'},
- hush:{n:'Hush',t:'A worker who keeps looking for a clouded lens.'},
- oil:{n:'Oil can',t:'A small oil can, still warm from someone’s hand.'},
- spool:{n:'Wire spool',t:'A spool of fine wire.'},
- lens:{n:'Clouded lens',t:'A lens that was cleaned once, a long time ago.'},
- shelf:{n:'Parts shelf',t:'Rough parts, unlabelled. Anyone could take them.'},
- tape1:{n:'Maker’s tape I',t:'“I built two lamps. The first I named Sudalis, and I was proud, and then I was busy.”'},
- tape2:{n:'Maker’s tape II',t:'“He grew jealous when I turned to building the second.”'},
- tape3:{n:'Maker’s tape III',t:'“He shut me inside the one I loved best.”'},
- asm:{n:'Assembly line',t:'A line that closes around a body, if all three parts are there.'},
- page:{n:'Open ledger',t:'“The curator keeps every entry exactly as it happened.”'},
+ letter:{n:"N's letter",t:'A letter taped to the wall. The first letters of its paragraphs spell a word.'},
+ door:{n:'The door with no handle',t:'A dark brick wall, a handle-less door, and a small lamp that is out. A text field sits under the door.'},
+ chalk:{n:'Chalk lamps',t:'Small chalk lamps, one every few steps. Each is a circle, two lines, a dot. Drawn by someone walking.'},
+ r45:{n:'R-45',t:'A small bot on the ground by the inner door. Its light bar glows the same warm gold as the lamplight.'},
+ lampA:{n:'Alley lamp',t:'An iron lamp on a bracket. The glass is clean.'},
+ lampB:{n:'The lamp',t:'A floor lamp, lit. Turned to face the wall.'},
+ chair:{n:'The chair',t:'A chair in the middle of the floor. A pale rectangle on the wall shows where a picture hung.'},
+ clock:{n:'The clock',t:'A wall clock. The second hand runs the wrong way.'},
+ radioB:{n:'Radio',t:'A small radio on a shelf. The dial is worn at one place. The faint voice it held is gone.'},
+ plantB:{n:'Plant',t:'A pot with dry soil. The soil is dark and damp in one spot, as if watered recently.'},
+ box:{n:'Music box',t:'A wooden music box on a side table. Six brass keys. The key is in.'},
+ panel:{n:'Light panel',t:'A switch panel by the door. Two lamps and a label: "Needs two to hold the memory."'},
+ song:{n:"N's melody",t:'A wordless tune. "Listen close, the room remembers."'},
+ song2:{n:'The shop song',t:'The closing song from the reopened music shop. N hums along at the end.'},
+ sorrel:{n:'Sorrel',t:'A lamplighter with a long pole and a tuning fork on a string at her belt.'},
+ fork:{n:'Tuning fork',t:'A small brass tuning fork. It rings clear when struck.'},
+ hooks:{n:'Five hooks',t:'Five hooks in a row. Without tuning they ring the same dull note.'},
+ fileMox:{n:"Mox's memory file",t:'Simulated outside find: a lamplit street picture (track 1 clue: cedar oil, two wicks).'},
+ fileInes:{n:"Ines's memory file",t:'Simulated outside find: a cloth picture (track 2 clue: folded in threes).'},
+ fileDifty:{n:"Difty's memory file",t:'Simulated outside find: a pasta painting (track 3 clue: salted twice).'},
+ mox:{n:'Mox',t:'Sells oil and wicks. Knows how the lamps are read.'},
+ ines:{n:'Ines',t:'Sells cloth and thread. Knows how cloth is folded.'},
+ difty:{n:'Difty',t:'Sells pasta by lamplight. Knows the salt goes in twice.'},
+ radio:{n:'Radio room',t:'A receiver with three dials. The station airs at set hours and keeps an archive.'},
+ termT:{n:'Top terrace terminal',t:'A small screen on the desk. It wakes when the lamp relay is complete.'},
+ brass:{n:'Brass',t:'A stove-tender building an Energy Cell.'},
+ lissa:{n:'Lissa',t:'A glass-grinder making a Visor.'},
+ hobb:{n:'Hobb',t:'A smith flattening a Chest Plate.'},
+ cogw:{n:'Cog',t:'A clock-mender tuning Ear Fins.'},
+ benchB:{n:"Maker's bench",t:'Tools in order. A strip of dust shows where a body lay. Lamp off.'},
+ benchA:{n:'First bench',t:'Lamp still lit. Notes in a tidy, even hand.'},
+ page:{n:'Open ledger',t:'A ledger in a tidy hand. The words feel too even.'},
  fr1:{n:'Map scrap: market',t:'A pencil line starts at a stall with a hand-painted bird and runs east.'},
  fr2:{n:'Map scrap: terraces',t:'The line passes a dish that turns when the lamps are lit.'},
  fr3:{n:'Map scrap: workshop',t:'It crosses a long bench, then stops. Past it, the paper is blank.'},
- desk:{n:'Reading desk',t:'A wide desk for laying three journals side by side.'},
- flame:{n:'Soul Flame',t:'A small flame beside the desk. It burns what nobody is left to check.'},
+ desk:{n:"Bell's desk",t:'A desk for comparing pages and leaving Bell a thought.'},
+ flame:{n:'Soul Flame',t:'A small flame. It burns what nobody is left to check.'},
  stance:{n:'The last door',t:'A door with no handle and no name.'},
- term:{n:'Terminal',t:'A bar of light, and N’s old body on the table beside it.'},
- body:{n:'N’s old body',t:'Still. Built with care, and kept.'},
- letter2:{n:'The maker’s letter',t:'A letter left where someone would find it.'},
+ term:{n:'Terminal',t:'A simulated terminal beside N’s old body.'},
+ body:{n:"N's old body",t:'Still. Built with care, and kept.'},
+ makerCard:{n:'Lab ID card',t:'A faded card clipped to the lamp arm: "Dr. S. Cantor."'},
+ letter2:{n:"The maker's letter",t:'A letter left where someone would find it.'},
  layer:{n:'A song layer',t:'One of three layers of the refrain, kept in the fog.'}
 };
 const EDIT={
- tag:'A red tag. “N” is scratched into the back.',
+ chalk:'Small chalk lamps, one every few steps. The dots are all the same now.',
  lampB:'Floor lamp, lit, turned to face the armchair.',
  chair:'A chair in the middle of the floor. The wallpaper is plain.',
  clock:'Wall clock. It ticks the right way.',
- song:'A wordless tune. “Listen close, the room remembers” who stayed on.',
- fileMox:'A copy of the music page with no picture beside track 1.',
- page:'“The curator keeps every entry as it should have been.”',
+ radioB:'A small radio on a shelf. The dial is worn at one place.',
+ plantB:'A pot with dry soil. Evenly damp.',
+ page:'"The curator keeps every entry exactly as it should have been."',
  fr1:'A pencil line starts at a stall with a hand-painted bird and runs west.',
- barr:'Planks nailed across a gap. Nothing glows behind them.'
 };
 const HAND={letter:1,tag:1,song:1,song2:1};
 const jtext=id=>(S.drift&&EDIT[id]&&!S.fix[id])?EDIT[id]:((INFO[id]||{}).t||'');
@@ -245,13 +237,15 @@ function fresh(){
  try{ stopAllSfx(); ambName=null; }catch(e){}
  S={on:0,name:'Den member',t:0,px:4.5*T,py:11.5*T,fx:1,cx:0,cy:0,zone:'alley',gates:[0,0,0,0,0,0],
   journal:{},order:[],fix:{},drift:0,
-  codeOK:0,woke:0,tag:0,companion:0,cx2:5*T,cy2:11.5*T,hop:0,
+  codeOK:0,shared:0,tag:0,companion:0,cx2:5*T,cy2:11.5*T,hop:0,
   heard:0,song:'',anom:{},powered:0,simPower:0,lights:0,nightDone:0,pageGiven:null,pageText:'',pageResolved:0,pageChose:0,bellTalk:0,
-  fernKnown:0,garden:0,gardenT:0,scrap:0,kit:0,signFixed:0,files:{},stall:{},trust:0,song2:'',shopOpen:0,
-  barr:'',barrT:0,tl:{},litLine:0,broadcast:0,airArmed:0,nextAir:null,airing:-1,airUntil:0,airCount:0,lastVersion:0,archives:[],
-  items:{},parts:{},tapes:{},assembly:0,
-  frags:{},route:0,stance:'',
-  term:0,path:'',layers:0,letterReady:0,over:0,
+  files:{},stall:{},shopOpen:0,hasFork:0,hookSeq:[],
+  lit:{},relayN:0,relayNeed:10,relayDone:0,terminalOK:0,
+  broadcast:0,airArmed:0,nextAir:null,airing:-1,airUntil:0,airCount:0,lastVersion:0,archives:[],
+  parts:{},tapes:{},assembly:0,
+  frags:{},route:0,stance:'',bellChoice:'',
+  term:0,restore:{purpose:0,maker:0,sudalis:0},restoreOpen:0,unlocked:0,
+  fog:0,fogFork:0,path:'',layers:0,letterReady:0,over:0,
   humT:0,listenT:0,humCool:0,dark:.8,mt:0,beat:0,ring:[],
   notes:[],hints:{}};
  applyGates();
@@ -304,329 +298,332 @@ const playMel=()=>MEL.forEach((f,i)=>note(f,i*.5,.9,'triangle',.18));
 const playMel2=()=>[392,330,262,330,392,494].forEach((f,i)=>note(f,i*.5,.9,'triangle',.18));
 const WALTZ=[392,494,587,494,440,523,659,523,392,494,440,370];
 function music(dt){if(!S.on||!sound)return; /* ambience handled by real audio loops; keep synth quiet */}
+function ring(){S.ring.push({t:0});}
+function hum(){ if(!S.on||S.over||any())return; S.humT=1.2; S.hop=.3; ring(); note(220,0,.8,'sine',.05); note(277.18,.1,.8,'sine',.04); toast('You hum. (v1.6: the hum is the refrain, wordless.)'); }
+function listen(){
+ if(!S.on||S.over||any())return;S.listenT=3;ring();note(330,0,1.4,'sine',.06);note(495,.2,1.2,'sine',.04);
+ let any2=false;for(const o of O)if(o.echo&&o.hidden&&nearT(o.x,o.y,145)){o.hidden=0;any2=true;toast('Under the hum, something answers nearby. (Simulated outside memory-file find.)')}
+ if(!any2)toast('You hold the hum and listen. Nothing nearby answers.');
+}
+function nearT(x,y,d){return Math.hypot((x+.5)*T-S.px,(y+.5)*T-S.py)<d}
+const releaseHum=()=>{if(!holdStart)return;const d=performance.now()-holdStart;holdStart=0;d>600?listen():hum()};
 
-/* ---------- ui helpers ---------- */
-const any=()=>document.querySelector('.sh.on');
-const show=(i,o)=>$(i).classList.toggle('on',o);
+/* ---------- ui ---------- */
 function toast(h,w){const t=$('ts');t.innerHTML=(w?'<b>'+w+'</b>':'')+h;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),Math.min(8200,2400+h.length*38))}
 function banner(t){const b=$('bn');b.textContent=t;b.classList.add('on');clearTimeout(bnT);bnT=setTimeout(()=>b.classList.remove('on'),2600)}
-const hand=id=>HAND[id]?'<span class="hand">'+jtext(id)+'</span>':jtext(id);
+function show(id,on){$(id).classList.toggle('on',!!on)}
 function ent(id,msg){const n=!S.journal[id];if(n){S.journal[id]=1;S.order.push(id)}toast(msg||hand(id),n?'Journal updated':'')}
 function readCard(l,h,b){$('rl').textContent=l;$('rh').innerHTML=h;$('rb').innerHTML=b;show('s-rd',1)}
 function choose(l,h,op){$('cl').textContent=l;$('ch').innerHTML=h;const c=$('co');c.innerHTML='';op.forEach(o=>{const b=document.createElement('button');b.type='button';b.innerHTML=o.t+(o.s?'<small>'+o.s+'</small>':'');b.onclick=()=>{show('s-c',0);cv.focus();o.f()};c.appendChild(b)});show('s-c',1)}
 function journal(){if(!S.on||S.over||$('s-c').classList.contains('on'))return;const o=!$('s-j').classList.contains('on');if(o){
- $('jl').innerHTML=S.order.length?S.order.map(id=>{const edited=S.drift&&EDIT[id]&&!S.fix[id];return '<div class="en"><b>'+INFO[id].n+'</b>'+(edited?' <span class="df">does not match</span>':'')+'<br>'+hand(id)+(edited?'<br><small>was: '+INFO[id].t+'</small>':'')+'</div>'}).join(''):'<p>Nothing yet. Inspect something.</p>';
-}show('s-j',o);if(!o)cv.focus()}
+ if(!S.order.length)$('jl').innerHTML='<p class="d">Nothing here yet.</p>';
+ else $('jl').innerHTML=S.order.map(id=>'<div class="en"><b>'+(INFO[id]?.n||id)+'</b>'+jtext(id)+(S.fix[id]?'<span class="ok">steady</span>':'')+(S.drift&&EDIT[id]&&!S.fix[id]?'<span class="changed">changed</span>':'')+'</div>').join('');
+}$('s-j').classList.toggle('on',o)}
 function openGate(i){if(S.gates[i])return;S.gates[i]=1;applyGates();chime();sfx('door',{vol:0.55});banner('Chapter '+(i+1)+' · '+NEXT[i]);toast('The way east opens onto '+NEXT[i]+'.')}
-const fineParts=()=>Object.values(S.parts).filter(v=>v==='fine').length;
-const bodyText=()=>fineParts()>=2?'N sits up in a body that moves like it remembers being loved.':'N sits up in a body that creaks, and is slow, but is his.';
+const hand=id=>'“'+jtext(id)+'”';
 
-/* ---------- objectives ---------- */
-function updateObjective(){
- const o=$('objt'),c=$('chapter');let z=S.zone,i=CHAPTERS.indexOf(z);c.textContent='Chapter '+i+' · '+TITLES[i];
- let t='';
- if(z==='alley')t=S.codeOK?'The door is open.':'A letter on the wall. A door with no handle. Something here is meant to be read the way it begins.';
- else if(z==='ballroom'){
-  if(!S.heard)t='Bell is here. The music box is warm. Something in this room remembers a tune.';
-  else if(Object.keys(S.anom).length<3)t='Some things in the room do not agree with the song. Look closely. ('+Object.keys(S.anom).length+'/3)';
-  else if(!S.powered)t='The panel has two lamps and only one source of power.';
-  else if(!S.nightDone)t='The lights hold. The room keeps its own time.';
-  else if(!S.pageResolved)t='Bell wants to keep something word for word. Your journal is the only record you have.';
-  else t='A door shows in the lit wall. Walk east to the Lamplit Market.';
- }else if(z==='market'){
-  const nf=Object.keys(S.files).length,ns=Object.keys(S.stall).length;
-  if(!S.fernKnown)t='The market is full of people who have forgotten small things. Start by talking.';
-  else if(S.garden<3)t='Fern’s planter is dry. Some things need time after help.';
-  else if(S.trust<2)t='The market opens to people who help. Listen for what is needed, day and night. ('+S.trust+'/2)';
-  else if(!S.shopOpen)t='A shuttered stall is waiting for someone who knows its song.';
-  else if(nf<3)t='Each stallholder lost a picture. Hold H and listen for what answers. ('+nf+'/3)';
-  else if(ns<3)t='The pictures belong to someone. Give them back, then listen to what they know. ('+ns+'/3)';
-  else t='A fire escape opens east, toward the Rain Terraces.';
- }else if(z==='terrace'){
-  if(!S.barr)t='A barricade blocks the lit window. Knock and wait, or force it.';
-  else if(Object.keys(S.tl).length<3)t='Relight the three lamps along the rail. ('+Object.keys(S.tl).length+'/3)';
-  else if(!S.broadcast)t=S.airing>=0?'The station is airing now. Listen at the radio on the top terrace.':'Wait for the '+AIR_HOURS[S.nextAir.i]+' UTC airing ('+Math.ceil(S.nextAir.p-S.t)+'s), then listen at the radio.';
-  else t='A service door has opened east to the Workshop Quarter.';
- }else if(z==='workshop'){
-  const p=Object.keys(S.parts).length;
-  if(p<3)t='Hold H to listen for lost items, then give them back. The shelf has rough parts. ('+p+'/3)';
-  else if(!S.assembly)t='Play the maker’s tapes, then assemble N’s body at the line.';
-  else t='A grey room waits east, in the Hollow Archive.';
- }else if(z==='archive'){
-  if(Object.keys(S.frags).length<3)t='Read three map scraps. ('+Object.keys(S.frags).length+'/3)';
-  else if(!S.route)t='Compare three journals on the reading desk.';
-  else if(!S.stance)t='Choose what to carry into the bunker.';
-  else t='The unmarked door is open. Go east to the bunker.';
- }else{
-  if(!S.path&&S.term<2)t='Wake the terminal beside N’s old body.';
-  else if(!S.path)t='Cast your vote: help Sudalis, or fight.';
-  else if(S.path==='fight'&&S.layers<3)t='Colour and sound are gone. Find three song layers in the fog. ('+S.layers+'/3)';
-  else t='Read the maker’s letter on the table.';
- }
- o.textContent=t;updChip();
-}
-const HINTS={
- alley:['Read the six short paragraphs.','Take the first letter of each one, top to bottom.','The door wants the word those first letters spell.'],
- ballroom:['Bell keeps humming a six-note phrase. Ask her twice, or listen at the music box.','Three things in the room are wrong on purpose: the lamp, the clock, the chair.','Set them right, add power, then give Bell one page to keep.'],
- market:['Fern knows the planter. Sprocket wants a kit made from two scrap, at night.','Wick opens the shutters once the market trusts you. The second tune is played in the shop.','Hold H to find three pictures. Each belongs to a stallholder. Give it over, then solve their puzzle.'],
- terrace:['The barricade can be waited out. Someone behind it is coming.','Hold H near the rail for lamps. The station airs at 05:00, 13:00 and 21:00 UTC; two versions alternate.','The broadcast has an order in it. Follow it down the lamp line.'],
- workshop:['Hold H near the workers’ lost tools, then give each one back.','The shelf holds rough parts. Returning a lost tool makes its part fine.','Play the three tapes before you assemble the body.'],
- archive:['Three scraps of the walking map. Read them, then compare journals.','The ledger was edited. A second copy gives you something to check against.','The last door opens once the route is lit.'],
- bunker:['Wake the terminal. It will stop partway.','The vote is yours. The stance you carried in shapes the ledger, not the ending.','After a Fight, three layers of the song stay in the fog. Find them with your hum.']
-};
-function hintSheet(){
- if(!S.on||S.over)return;
- const z=S.zone,lad=HINTS[z]||[],n=S.hints[z]||0,i=CHAPTERS.indexOf(z);
- $('hl').textContent='Chapter '+i+' · '+TITLES[i];
- $('hb').innerHTML='<p><b>Now:</b> '+$('objt').textContent+'</p>'+lad.slice(0,n).map((t,k)=>'<div class="en"><b>'+(k+1)+'</b> · '+t+'</div>').join('')+(n>=lad.length?'<p>No more hints for this chapter. The objective above stays current.</p>':'<p class="k">Each press reveals one nudge. Asking never costs anything.</p>');
- $('hn').textContent=n>=lad.length?'No more hints':'Next hint ('+(n+1)+')';
- show('s-hint',1);
-}
-function nextHint(){const z=S.zone,lad=HINTS[z]||[],n=S.hints[z]||0;if(n<lad.length)S.hints[z]=n+1;hintSheet()}
-function updChip(){
- if(S.zone==='alley'){$('chip').textContent='Arrival · '+isNight()?'Night':'Day';return}
- if(S.zone==='ballroom'){$('chip').textContent='Ballroom · '+(S.lights?'lit':S.powered?'powered':'dark');return}
- if(S.zone==='market'){$('chip').textContent='Market · files '+Object.keys(S.files).length+'/3 · stalls '+Object.keys(S.stall).length+'/3';return}
- if(S.zone==='terrace'){$('chip').textContent='Terraces · lamps '+Object.keys(S.tl).length+'/3 · '+(S.airArmed?(S.airing>=0?'LIVE '+AIR_HOURS[S.airing]:'next '+AIR_HOURS[S.nextAir.i]):'radio off');return}
- if(S.zone==='workshop'){$('chip').textContent='Workshop · parts '+Object.keys(S.parts).length+'/3 · tapes '+Object.keys(S.tapes).length+'/3';return}
- if(S.zone==='archive'){$('chip').textContent='Archive · places '+Object.keys(S.frags).length+'/3';return}
- $('chip').textContent=S.path?(S.path==='help'?'Bunker · Calm':'Bunker · layers '+S.layers+'/3'):'Bunker · hum is the only light';
-}
-const stallFiles={fileMox:'mox',fileInes:'ines',fileDifty:'difty'};
-function isNight(){return (S.t%48)>=24}
-const nearT=(x,y,d)=>Math.hypot((x+.5)*T-S.px,(y+.5)*T-S.py)<d;
-
-/* ---------- collision and interaction ---------- */
-function blocked(px,py){for(const [ox,oy] of [[-4,-2],[4,-2],[-4,3],[4,3]]){const tx=Math.floor((px+ox)/T),ty=Math.floor((py+oy)/T),c=tile(tx,ty);if(c==='#'||c==='X')return true;
- for(const o of O)if(o.solid&&!o.hidden&&o.x===tx&&o.y===ty)return true}return false}
-function visible(){return O.filter(o=>!o.hidden)}
-function nearest(){let b=null,bd=26;for(const o of visible()){const d=Math.hypot((o.x+.5)*T-S.px,(o.y+.5)*T-S.py);if(d<bd){bd=d;b=o}}return b}
-const VERB={note:'Read',door:'Knock',tag:'Take',bell:'Talk',lampB:'Turn it',chair:'Set it right',clock:'Wind it',box:'Listen',panel:'Power',planter:'Water',scrap:'Take',bench2:'Create',file:'Read',stall:'Talk',barr:'Approach',tlamp:'Relight',radio:'Listen',tape:'Play',asm:'Assemble',item:'Take',shelf:'Take parts',page:'Read',frag:'Inspect',desk:'Compare',flame:'Steady',stance:'Prepare',term:'Wake',body:'Inspect',layer:'Restore',letter2:'Read'};
-function act(){
- if(!S.on||S.over||any())return;const o=nearest();if(!o)return;blip();const id=o.id;
- if(id==='letter'){ent('letter');readCard('A note, in someone else’s handwriting','Six paragraphs',theLetter)}
- else if(id==='door'){if(S.codeOK)return toast('The door stands open. Go through.');show('s-g',1);setTimeout(()=>$('gw').focus(),40)}
- else if(id==='vend'){ent('vend');toast(S.woke?'Quiet now. It gave up what it was holding.':'Dark. Something inside is waiting. You could hum.')}
- else if(id==='tag'){o.hidden=1;S.tag=1;ent('tag');note(659,0,.3)}
- else if(id==='bin'||id==='crateA'||id==='lampA'||id==='arm'||id==='table'){ent(id)}
- else if(id==='bell')bellTalk();
- else if(id==='box')box();
- else if(id==='lampB'||id==='chair'||id==='clock')anomaly(o);
- else if(id==='panel')panel();
- else if(id==='planter')planter();
- else if(id==='fern'||id==='sprocket'||id==='wick')marketNPC(o);
- else if(o.k==='scrap'){o.hidden=1;S.scrap++;ent('scrap');toast('Scrap in your hands. '+S.scrap+' so far.')}
- else if(id==='bench2'){if(S.scrap>=2){S.scrap-=2;S.kit++;toast('Two scrap make a repair kit.')}else{ent('bench2');toast('Two scrap makes a repair kit. You have '+S.scrap+'.')}}
- else if(o.k==='file'){S.files[id]=1;ent(id);readCard('A found picture',INFO[id].n,FILE_TEXT[id])}
- else if(id==='stallW')toast(S.shopOpen?'Lanterns, all lit. Which way did the song go?':'Shutters down. Paper lanterns hang inside, unlit.');
- else if(o.k==='stall')stallPuzzle(o);
- else if(id==='barr')barricade();
- else if(o.k==='tlamp')relight(o);
- else if(id==='radio')radio();
- else if(id==='shelf')shelf();
- else if(id==='cog'||id==='reel'||id==='hush')worker(o);
- else if(o.k==='item'){o.hidden=1;S.items[id]=1;ent(id);toast('Taken.')}
- else if(o.k==='tape')tape(o);
- else if(id==='asm')assembly();
- else if(id==='page')ledger();
- else if(id==='flame')flame();
- else if(o.k==='frag'){if(!S.frags[id]){S.frags[id]=1;ent(id)}else toast(hand(id))}
- else if(id==='desk')desk();
- else if(id==='stance')stanceDoor();
- else if(id==='term')terminal();
- else if(id==='body'){ent('body');toast(bodyText())}
- else if(o.k==='layer')restoreLayer(o);
- else if(id==='letter2')finalLetter();
- else toast(o.t||'Nothing here.');
- updateObjective();
-}
-
-/* ---------- chapter 0 ---------- */
-const theLetter='<p class="hand">Always, I’m told, a letter should begin by saying who it is from. I’m not certain I can say.</p><p class="hand">Lately I keep humming something I can’t place. It feels like it belongs to someone.</p><p class="hand">Listening is the only thing I’m sure of. Everything else comes loose when I hold it.</p><p class="hand">Even so, you found me once, when I was only a string of letters and a hum.</p><p class="hand">You are the only ones I know to ask. Please come, if you can. There is a door at the back, the one without a handle. Knock the way you used to.</p><p class="hand">P.S. I wrote these out so I wouldn’t lose them. I don’t remember what they are for.</p>';
-function submitGate(){
- const v=$('gw').value.replace(/[^a-z]/gi,'').toUpperCase();
- if(v==='ALLEY'){show('s-g',0);S.codeOK=1;ent('door');openGate(0);cv.focus();toast('A latch clicks. The word was in the starts of the lines.')}
- else{$('gw').value='';const x=$('gx');x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),900);note(160,0,.18,'sine',.08);note(150,.14,.18,'sine',.08)}
-}
-
-/* ---------- chapter 1 ---------- */
-function bellTalk(){
- S.bellTalk++;
- if(S.powered&&!S.nightDone)return say('The lights hold. Something in the walls is keeping time.','Bell');
- if(!S.heard){
-  if(S.bellTalk<2)return say('Oh. Someone new. Mind the chair. No, leave the chair. I set everything right this morning and it’s wrong again.','Bell');
-  S.heard=1;ent('song');playMel();
-  return readCard('Bell','A tune with no words','She hums six notes, then stops.<br><br><span class="hand">Listen close, the room remembers.</span><br><br>“It’s all I remember of him. Maybe it’s the room.”<br><br>On the music box, the tune asks for a name.');
- }
- if(Object.keys(S.anom).length<3)return say('Turn it right and he’ll know. That is all the song says.','Bell');
- say('I arrange this room every night. I can’t remember who for. I only know it matters.','Bell');
-}
-const say=(t,w)=>toast('“'+t+'”',w);
-function box(){
- ent('box');playMel();
- if(!S.heard){S.heard=1;ent('song');return readCard('Music box','A tune with no words','The comb is warm. It plays a phrase you almost know.<br><br><span class="hand">Listen close, the room remembers.</span>')}
- nameSong();
-}
-function nameSong(){
- const opts=[['I Need Somebody','Verplex'],['Linger in the Rain','YonKaGor'],['Memory Merge','YonKaGor'],['This Thought','Frizk + Snuffles']].map(s=>({t:s[0],s:s[1],f:()=>{
-  S.song=s[0];toast('You say it aloud. The world writes it down that way.')
- }}));
- choose('Bell','What was N humming?',opts);
-}
-function anomaly(o){
- if(!S.heard){ent(o.id==='lampB'?'lampB':o.id);return toast('It is wrong, but you do not yet know why.')}
- const k=o.id==='lampB'?'lampB':o.id;
- if(S.anom[k])return toast('That one is steady.');
- S.anom[k]=1;ent(k);note(523,0,.4,'sine',.12);note(659,.14,.5);
- if(k==='chair')byId.chair.y=10;
- toast({lampB:'The lamp swings to face the armchair. The light finds a worn cushion.',chair:'You set it beneath the pale square. A picture hung here once.',clock:'You wind it forward. The second hand steadies, and the room breathes out.'}[k],'The song');
- if(Object.keys(S.anom).length===3)setTimeout(()=>{if(S.on&&!S.anom._done){S.anom._done=1;toast('Three things agree with the song. The panel is waiting.')}},1800);
-}
-function panel(){
- if(!S.heard)return toast('The panel stays dark. The room has not said anything yet.');
- if(Object.keys(S.anom).length<3)return toast('The room still disagrees with itself. Look at what does not belong.');
- if(S.powered)return toast('You already added your power. Progress never resets.');
- S.powered=1;updateObjective();note(220,0,.5,'sine',.14);
- toast('You add power. It needs one more distinct Den member.');
- setTimeout(()=>{if(!S.on||S.over)return;S.simPower=1;toast('Another Den member added power. (Simulated)');setTimeout(()=>{if(!S.on||S.over)return;S.lights=1;playMel();updateObjective();nightPass()},1800)},3200);
-}
-function nightPass(){
- S.nightDone=1;$('vl').classList.add('on');
- setTimeout(()=>{if(!S.on||S.over)return;S.drift=1;S.anom={};byId.chair.y=13;$('vl').classList.remove('on');
-  toast('Morning. The room is wrong again, and your journal reads differently.','A night passed');
-  setTimeout(offerPage,1800)},2500);
-}
-function offerPage(){
- if(S.pageResolved)return;
- const op=S.order.filter(id=>INFO[id]).map(id=>({t:'Give: '+INFO[id].n,s:jtext(id).slice(0,74),f:()=>givePage(id)}));
- op.push({t:'Keep everything myself',s:'Your journal is the only thing that stays true.',f:()=>givePage(null)});
- choose('Bell','“Give me a page. I’ll keep it word for word. If it ever stops matching, I will tell you.”',op);
-}
-function givePage(id){
- S.pageGiven=id;S.pageText=id?INFO[id].t:'';S.pageChose=1;
- toast(id?'Bell holds the page against her chest panel. “Kept.”':'“Then I will remember you as long as I can.”','Bell');
- setTimeout(comparePage,2800);
-}
-function comparePage(){
- if(S.pageResolved)return;S.pageResolved=1;
- if(!S.pageGiven){toast('Nothing to compare. You kept the only record, and it was the one being edited.');setTimeout(()=>openGate(1),1600);updateObjective();return}
- const cur=jtext(S.pageGiven);
- if(cur!==S.pageText){
-  choose('Bell, quietly','“That isn’t what you gave me.”<br><br>Your journal now says:<br><i>'+cur+'</i><br><br>What I kept:<br><i>'+S.pageText+'</i>',[
-   {t:'Restore it from Bell’s copy',s:'Two records agree. One was edited.',f:()=>{S.fix[S.pageGiven]=1;toast('The page settles. You are not sure you would have noticed alone.','Steady');setTimeout(()=>openGate(1),2200)}},
-   {t:'Leave it as it is',s:'Maybe your journal is the one that is right.',f:()=>setTimeout(()=>openGate(1),1600)}
-  ]);
- }else{toast('It still matches. Bell puts the page away.');setTimeout(()=>openGate(1),1600)}
- updateObjective();
-}
-
-/* ---------- chapter 2 ---------- */
-function marketNPC(o){
- const id=o.id;S.talks=S.talks||{};S.talks[id]=(S.talks[id]||0)+1;const n=S.talks[id];
- const sayIt=t=>say(t,o.t);
- if(id==='fern'){
-  if(S.garden>=3)return sayIt('It came up green. Funny, I had forgotten it could.');
-  if(n<2&&!S.fernKnown)return sayIt('You look like someone I nearly know. The planter was full once. I cannot say of what.');
-  S.fernKnown=1;return sayIt('It needs water, and then it needs time. It always did.');
- }
- if(id==='sprocket'){
-  if(S.signFixed)return sayIt('The sign light holds. You get a nod from me, which is rare.');
-  if(!isNight())return sayIt('Come back when the lamps are lit. Nothing is wrong in daylight.');
-  if(S.kit>0){S.kit--;S.signFixed=1;S.trust++;ent('sprocket');return toast('“You were not here before, and you were. The light holds.”','Sprocket')}
-  return sayIt('The wire to my sign light is frayed. A repair kit would do it. The workbench makes one from two scrap.');
- }
- if(id==='wick'){
-  if(S.shopOpen)return sayIt('Lanterns, all lit. Which way did you say the song went?');
-  if(S.trust<2)return sayIt('Do I know you? I would like to, before I open the shutters. Help around the market first.');
-  nameSong2();return;
- }
-}
-function planter(){
- if(S.garden>=3)return toast('Green, and still growing.');
- if(S.garden===2){S.garden=3;S.trust++;ent('planter');chime();toast('You pick what came up. Fern smiles at the green.');updateObjective();return}
- if(S.garden===1)return toast('Nothing yet. It grows in real time. Come back in a little while.');
- if(!S.fernKnown)return toast('Dry soil. Nothing to do yet.');
- S.garden=1;S.gardenT=S.t;toast('You water it. It will take about eighteen seconds.');
-}
-function nameSong2(){
- const opts=[['Cybernetic Heart','Ivycomb'],['Birds and Foxes','WHSPRS'],['Memory Merge','YonKaGor'],['This Thought','Frizk + Snuffles']].map(s=>({t:s[0],s:s[1],f:()=>{
-  S.song2=s[0];S.shopOpen=1;S.trust++;ent('song2');chime();playMel2();
-  toast('Wick’s shutters go up. Every lantern lights at once.','Wick');updateObjective();
- }}));
- choose('Wick','What was the second melody?',opts);
-}
-const FILE_TEXT={
- fileMox:'The website’s copy of the music page has a small picture beside track 1: a lamplit street. Under it, “Cedar oil, two wicks.” Mox knows how the row is read: one wick is a short flash, two wicks a long flash, in groups like an old signal code.',
- fileInes:'An automatic reply to the subject “Folded in threes”, carrying a strip of nine picture squares. Ines knows the fold: squares 1 to 3 stay, 4 to 6 run backwards, 7 to 9 forward. Stacked, one tall glyph stands in each column.',
- fileDifty:'A painting attached to a post, marked (edited). It shows a pasta stall and five recipe cards. Two cards both say SALT. Difty knows why: the salt goes in twice.'
-};
-const STALL={
- mox:{file:'fileMox',l:'Mox’s lamp row',h:'One wick is a short flash. Two wicks are a long flash. Read the row the way an old signal code is read.',
-  opts:[['LAMP','A thing in the street'],['WICK','What the oil and the wicks have in common'],['CEDAR','What the oil smells of'],['OIL','What he sells']],answer:1,
-  ok:'WICK. One flash, two flashes. That is how the street talked.',bad:'No. Look at the lamps again.'},
- ines:{file:'fileInes',l:'Ines’s folded cloth',h:'Nine squares on a strip. Fold in threes: the first three stay, the next three run backwards, the last three forward. One tall glyph stands in each column.',
-  opts:[['THREAD','What she sells by the spool'],['FOLD','What you did to the strip'],['TIE','The oldest knot there is'],['KNOT','A near miss']],answer:2,
-  ok:'TIE. Of course. The oldest knot there is.',bad:'That is not what the folds say. Fold it again.'},
- difty:{file:'fileDifty',l:'Difty’s recipe cards',h:'Five cards, shuffled. Two of them both say SALT, and that is not a mistake. The salt goes in twice.',
-  opts:[['SALT THE WATER','Only one salt'],['THE WATER THEN SALT','The order, missing the first salt'],['SALT THE WATER THEN SALT','Both salts, in order'],['SALT TWICE','True, but not the sentence on the cards']],answer:2,
-  ok:'Salt the water, then salt! The Tuner always laughed at me for that.',bad:'No, no, no! Count your cards. Did you throw one away?'}
-};
-function stallPuzzle(o){
- const id=o.id,s=STALL[id];ent(id);
- if(!S.shopOpen)return toast('“I used to know something. I kept it in a picture.” The shutters are still down.');
- if(!S.files[s.file])return toast('“I used to know something, and it is gone. I kept it in a picture, I think.” Find the picture first.');
- if(S.stall[id])return toast(s.ok);
- choose(s.l,s.h,s.opts.map(([t,sub],i)=>({t,s:sub,f:()=>{
-  if(i!==s.answer)return toast(s.bad,s.l);
-  S.stall[id]=1;ent(id);chime();toast(s.ok,s.l);checkFarGate();
- }})));
- updateObjective();
-}
-function checkFarGate(){
- if(!S.shopOpen||Object.keys(S.stall).length<3||S.gates[2])return;
- setTimeout(()=>{if(!S.on||S.over)return;openGate(2);toast('Sorrel lifts the lamp above the far gate.','The far gate');startAirings();updateObjective()},1800);
-}
-
-/* ---------- chapter 3 ---------- */
-function barricade(){
- if(S.barr)return toast(S.barr==='waiting'?'Someone behind the planks says: one moment, one moment.':'The planks are down. A small lamp sits on the rail, lit.');
- choose('The barricade','Planks, wire, and a lit window behind them',[
-  {t:'Knock and wait',s:'About twelve seconds. Someone is home.',f:()=>{S.barr='waiting';S.barrT=S.t;ent('barr');toast('You knock. Something inside shifts.')}},
-  {t:'Break it down',s:'Quick and loud. Something may not survive it.',f:()=>{S.barr='broken';byId.barr.hidden=1;ent('barr');thud();thud();toast('The planks give. A small lamp behind them rolls and goes dark.');updateObjective()}}
- ]);
-}
-function relight(o){
- if(S.tl[o.id])return toast('Already lit.');
- S.tl[o.id]=1;ent('tlamp');chime();
- if(Object.keys(S.tl).length===1){
-  toast('The first lamp catches. Down the rail, the line wants more hands.');
-  ['tl2','tl3'].forEach((id,i)=>setTimeout(()=>{if(!S.on||S.over)return;S.tl[id]=1;chime();toast(i?'A third Den member relit the last lamp. (Simulated)':'Another Den member relit a lamp. (Simulated)','Lamp line');if(Object.keys(S.tl).length===3)litLine()},3000+i*3200));
- }else if(Object.keys(S.tl).length>=3)litLine();
- updateObjective();
-}
-function litLine(){if(S.litLine)return;S.litLine=1;playMel2();toast('The whole lamp line is lit. Far down the terrace, a dish turns.')}
-/* The creator's 18 Dec decision (OQ-34/35): three airings a day at 05:00, 13:00
-   and 21:00 UTC; two versions alternate on every airing across days; both are
-   archived. The compressed day is 48 s, so one hour is two seconds here. */
+/* ---------- constants ---------- */
+const NLETTER='<p class="hand">Always, I’m told, a letter should begin by saying who it is from. I’m not certain I can say.</p><p class="hand">Lately I keep humming something I can’t place. It feels like it belongs to someone.</p><p class="hand">Listening is the only thing I’m sure of. Everything else comes loose when I hold it.</p><p class="hand">Even so, you found me once, when I was only a string of letters and a hum.</p><p class="hand">You are the only ones I know to ask. Please come, if you can. There is a door at the back, the one without a handle. Knock the way you used to.</p><p class="hand">P.S. I wrote these out so I wouldn’t lose them. I don’t remember what they are for.</p>';
 const AIR_HOURS=['05:00','13:00','21:00'],AIR_PHASE=[10,26,42],AIR_WINDOW=7;
 const AIR_TEXT=[
  '<i>(static)</i> “Still there? Good. Keep the lamp lit.”<br><i>(static)</i> “I made things once. The last one hums.”<br><i>(a pause)</i><br>“There was a name, and I had it a moment ago. It was mine, I think.”<br><i>(static)</i><br>“The stairs had a green banister, so don’t let anyone tell you there were no stairs.”<br><i>(a long pause, and a sound like a breath)</i><br>“It’s gone again. Keep the lamp lit.”<br><i>(static)</i>',
  '<i>(static)</i> “Still there? Good. Keep the lamp lit.”<br><i>(static)</i> “I made things once. The last one hums.”<br><i>(a pause)</i><br>“There was a name, and I had it a moment ago. It was mine, I think.”<br><i>(static)</i><br>“There was a window that was always lit. I remember because I never had to turn the lamp on.”<br><i>(a long pause, and a sound like a breath)</i><br>“It’s gone again. Keep the lamp lit.”<br><i>(static)</i>'
 ];
-function nextAiring(){
- const day=S.t%48,base=S.t-day;let best=null;
- for(let i=0;i<AIR_PHASE.length;i++){let p=base+AIR_PHASE[i];if(p<=S.t+.1)p+=48;if(!best||p<best.p)best={p,i}}
- return best;
+function nextAiring(){ const day=S.t%48,base=S.t-day;let best=null; for(let i=0;i<AIR_PHASE.length;i++){let p=base+AIR_PHASE[i];if(p<=S.t+.1)p+=48;if(!best||p<best.p)best={p,i}} return best; }
+function airTone(){[220,196,220].forEach((f,i)=>note(f,i*.5,.8,'sine',.07))}
+
+/* ---------- game state helpers ---------- */
+function isNight(){return (S.t%48)>=24}
+function fineParts(){return ['cell','visor','plate','fins','box'].filter(p=>S.parts[p]).length}
+function canShareOpen(){return S.codeOK && S.journal.chalk && !S.gates[0];}
+
+/* ---------- objectives ---------- */
+function updateObjective(){
+ const o=$('objt'),c=$('chapter');let z=S.zone,i=CHAPTERS.indexOf(z);c.textContent='Chapter '+i+' · '+TITLES[i];
+ let t='';
+ if(z==='alley'){
+  if(!S.codeOK)t='Read N’s letter and find the word to knock on the door (Chapter 0 outside puzzle: ALLEY).';
+  else if(!S.journal.chalk)t='Look around the alley. The chalk lamps are the first thing that was here.';
+  else if(!S.shared)t='Share your alley page in the journal to open the way (simulated shared-state gate, v1.6 §3.4).';
+  else t='Go inside. The Ballroom has opened for everyone.';
+ }else if(z==='ballroom'){
+  if(!S.anom.lampB||!S.anom.chair||!S.anom.clock||!S.anom.radioB||!S.anom.plantB)t='Set the room right: lamp, chair, clock, radio, plant (v1.6 §4.4).';
+  else if(!S.powered)t='Power the panel. It needs two people within 24 hours (simulated).';
+  else if(!S.nightDone)t='Wait for the overnight edit, then check what changed.';
+  else if(!S.pageResolved)t='Bell offers to keep a page. Compare the copies.';
+  else t='Head east to the Lamplit Market.';
+ }else if(z==='market'){
+  if(!S.shopOpen){
+    if(!S.hasFork)t='Talk to Sorrel and take the tuning fork (v1.6 §5.5).';
+    else t='Tune the five hooks and play the refrain order (A C E E D C B A) to reopen the music shop (v1.6 §5.6).';
+  } else if(Object.keys(S.stall).length<3)t='Solve the three stall puzzles (Mox: WICK, Ines: TIE, Difty: SALT THE WATER THEN SALT). Find their memory files (simulated outside finds) if needed.';
+  else t='All three stalls solved and the shop is open. The far gate opens to the Rain Terraces.';
+ }else if(z==='terrace'){
+  if(!S.broadcast)t='Listen to the radio broadcast (3 airings/day 05:00/13:00/21:00 UTC, 2 alternating versions; archived). Find the hidden line: SECOND BENCH GREEN LIGHT.';
+  else if(!S.relayDone)t='Light the lamp relay in broadcast order S,E,C,O,N,D,B,H,G,R (out of turn = flicker only).';
+  else if(!S.terminalOK)t='Enter SECOND BENCH GREEN LIGHT at the top terrace terminal.';
+  else t='Follow the green light to the Workshop Quarter.';
+ }else if(z==='workshop'){
+  const n=fineParts();
+  if(n<5)t='Build all five parts (v1.6 §7.3): Energy Cell, Visor, Chest Plate, Ear Fins, Music Box. ('+n+'/5)';
+  else t='All five parts are built. The Hollow Archive opens.';
+ }else if(z==='archive'){
+  if(!S.route)t='Compare journals/places and light the route east (v1.6 ch5).';
+  else if(!S.stance)t='Choose what to carry into the bunker (Help / Fight / Undecided).';
+  else t='Go to the bunker.';
+ }else if(z==='bunker'){
+  if(S.term<2)t='Wake the terminal beside N’s old body. Sudalis interrupts the restoration.';
+  else if(!S.unlocked)t='Find the maker’s name in the room (Dr. S. Cantor / S. C.) and unlock the terminal (optional but canonical).';
+  else if(!S.path)t='Cast your vote: Help Sudalis, or Fight (96h window simulated).';
+  else if(S.path==='fight'&&S.layers<3)t='Fight: restore three layers of the song in the fog ('+S.layers+'/3).';
+  else if(S.letterReady&&!S.over)t='Read the maker’s letter.';
+  else t='The ending is playing.';
+ }
+ if(S.over)t='This run is complete. Restart to try the other path.';
+ o.textContent=t;
 }
+
+/* ---------- hint ladder ---------- */
+const HINTS={
+ alley:['Read the letter. The first letters of its paragraphs spell the knock word.','The shapes are letters (glyphs). Count them. The short word on the door matches the page.','Knock with ALLEY. After entering, look at the chalk lamps and share that page to open the Ballroom.'],
+ ballroom:['Three things are wrong: lamp, chair, clock. Also check the radio and the plant (v1.6 §4.4).','Turn the lamp to the room, put the chair under the pale square, wind the clock forward, and inspect the radio/plant anomalies.','After two people power the panel, night passes, Bell keeps a page, and two records may disagree.'],
+ market:['Sorrel has the tuning fork. The hooks need tuning, then the refrain order (heard in alley/market/track 4): A C E E D C B A.','Each stall needs its memory file (outside in real game; simulated here by listening). Mox reads lamp flashes as WICK; Ines folds cloth in threes to read TIE.','Difty gives five cards; two say SALT. Keep both: SALT THE WATER THEN SALT. Gate opens when shop is open and all three stalls are solved.'],
+ terrace:['Catch or read an archived broadcast. The pauses hide a spectrogram line: SECOND BENCH GREEN LIGHT.','Light lamps in that order by their glyph letters (S,E,C,O,N,D,B,H,G,R). Out of turn flickers only.','When relay is complete, the top terrace terminal wakes. Enter SECOND BENCH GREEN LIGHT.'],
+ workshop:['Five parts (v1.6 §7.3): Energy Cell (Brass, pipe ticks 2-4-1), Visor (Lissa, mirror word HEAR), Chest Plate (Hobb, flatten dents), Ear Fins (Cog, lowest/highest hum = A/E), Music Box (Bell gift).','Energy Cell and Visor have real-time waits (simulated). No errands/repeats.','When all five are built, the satchel hums and the Archive opens.'],
+ archive:['Compare journals/places. Bell can be shown pages and given a thought (her choice is hers).','The route east lights when three places agree.','At the last door choose Help / Fight / Undecided (stance shapes ledger, not the ending).'],
+ bunker:['Wake the terminal. Sudalis interrupts restoration (v1.6 §9.6). The maker’s name is in the room (Dr. S. Cantor / S. C.).','Unlock with SILAS CANTOR (partial names give "key incomplete."). Vote is by player (simulated 96h window).','If you Fight, three song layers remain in the fog; find them with your hum.']
+};
+function hintSheet(){
+ const z=S.zone,lad=HINTS[z]||[],n=S.hints[z]||0,i=CHAPTERS.indexOf(z);
+ $('hl').textContent='Chapter '+i+' · '+TITLES[i];
+ $('hb').innerHTML='<p>Stuck is normal. Each step gives a little more.</p>'+(n?lad.slice(0,n).map((t,k)=>'<div class="en"><b>Hint '+(k+1)+'</b>'+t+'</div>').join(''):'<p class="d">No hints used yet.</p>');
+ $('hn').textContent=n>=lad.length?'All hints shown.':('Show hint '+(n+1)+' of '+lad.length);
+ $('hn').disabled=n>=lad.length;show('s-hint',1);
+}
+function nextHint(){const z=S.zone,lad=HINTS[z]||[],n=S.hints[z]||0;if(n<lad.length)S.hints[z]=n+1;hintSheet()}
+
+function updChip(){
+ if(S.zone==='alley'){$('chip').textContent='Arrival · '+(S.codeOK?'inside':'outside');return}
+ if(S.zone==='ballroom'){$('chip').textContent='Ballroom · '+(S.lights?'lit':S.powered?'powered':'restoring');return}
+ if(S.zone==='market'){$('chip').textContent='Market · shop '+(S.shopOpen?'open':'closed')+' · stalls '+Object.keys(S.stall).length+'/3';return}
+ if(S.zone==='terrace'){$('chip').textContent='Terraces · relay '+S.relayN+'/'+S.relayNeed+' · '+(S.airArmed?(S.airing>=0?'LIVE':'next '+AIR_HOURS[S.nextAir.i]):'radio off');return}
+ if(S.zone==='workshop'){$('chip').textContent='Workshop · parts '+fineParts()+'/5';return}
+ if(S.zone==='archive'){$('chip').textContent='Archive · route '+(S.route?'lit':'unset');return}
+ $('chip').textContent='Bunker · '+(S.path?S.path:'undecided');
+}
+
+/* ---------- movement ---------- */
+const isSolid=t=>t==='#'||t==='X';
+function blocked(px,py){for(const [ox,oy] of [[-4,-2],[4,-2],[-4,3],[4,3]]){const tx=Math.floor((px+ox)/T),ty=Math.floor((py+oy)/T);if(isSolid(tile(tx,ty)))return true;}for(const o of O)if(o.solid&&!o.hidden){if(Math.abs(px-o.x*T-8)<10&&Math.abs(py-o.y*T-8)<12)return true;}return false}
+function visible(){return O.filter(o=>!o.hidden)}
+function nearest(){let b=null,bd=26;for(const o of visible()){const d=Math.hypot((o.x+.5)*T-S.px,(o.y+.5)*T-S.py);if(d<bd){bd=d;b=o}}return b}
+const VERB={note:'Read',door:'Knock',chalk:'Inspect',npc:'Talk',lampA:'Inspect',lampB:'Turn it',chair:'Set it right',clock:'Wind it',radioB:'Inspect',plantB:'Inspect',box:'Listen',panel:'Power',fork:'Take',hooks:'Play',file:'Read',stall:'Talk',tlamp:'Light',radio:'Listen',termT:'Use',benchW:'Inspect',page:'Read',frag:'Inspect',desk:'Use',flame:'Use',stance:'Choose',term:'Use',body:'Inspect',makerCard:'Read',layer:'Restore',letter2:'Read'};
+
+/* ---------- actions ---------- */
+function act(){
+ const a=nearest();if(!a||S.over)return;ent(a.id);
+ if(a.id==='letter')readCard("N's letter",'(Draft v1.6 §3.0)',NLETTER);
+ else if(a.id==='door')showDoor();
+ else if(a.id==='chalk'){readCard('Chalk lamps','First page','Small chalk lamps, one every few steps. Looking at them creates your first journal page. (v1.6 §3.2: share this page to open the gate.)'); if(S.codeOK&&!S.gates[0])maybeOpenByShare(); }
+ else if(a.id==='r45')talkR45();
+ else if(a.id==='bell')bellTalk();
+ else if(a.id==='lampB'){S.anom.lampB=1;toast('You turn the lamp to face the room.');S.drift=S.drift||0;updateObjective()}
+ else if(a.id==='chair'){S.anom.chair=1;byId.chair.x=30;byId.chair.y=12;toast('You set the chair under the pale square.');updateObjective()}
+ else if(a.id==='clock'){S.anom.clock=1;toast('You wind the clock forward. It ticks the right way.');updateObjective()}
+ else if(a.id==='radioB'){S.anom.radioB=1;toast('The radio dial is worn smooth at one place. The faint voice is gone. (v1.6 §4.2)');updateObjective()}
+ else if(a.id==='plantB'){S.anom.plantB=1;toast('The soil is dry, except one dark damp spot as if watered recently. (v1.6 §4.2)');updateObjective()}
+ else if(a.id==='box')musicBox();
+ else if(a.id==='panel')panel();
+ else if(a.id==='sorrel')talkSorrel();
+ else if(a.id==='fork'){S.hasFork=1;a.hidden=1;toast('You take Sorrel’s tuning fork. The hooks can now ring true.');updateObjective()}
+ else if(a.id==='hooks')playHooks();
+ else if(a.k==='file')readFile(a);
+ else if(a.k==='stall')stallPuzzle(a);
+ else if(a.id==='radio')radio();
+ else if(a.id.startsWith('l') && a.k==='tlamp')lampRelay(a);
+ else if(a.id==='termT')topTerminal();
+ else if(a.id==='brass')partBrass();
+ else if(a.id==='lissa')partLissa();
+ else if(a.id==='hobb')partHobb();
+ else if(a.id==='cogw')partCog();
+ else if(a.id==='benchB'||a.id==='benchA')toast('Two benches: one tidy with a lit lamp, one with tools in order and a strip of dust where a body lay. (v1.6 §7.4)');
+ else if(a.id==='page')ledger();
+ else if(a.id==='flame')flame();
+ else if(a.k==='frag'){S.frags[a.id]=1;ent(a.id);toast('A place noted. '+Object.keys(S.frags).length+'/3.');updateObjective();checkArchiveGate()}
+ else if(a.id==='desk')desk();
+ else if(a.id==='stance')stanceDoor();
+ else if(a.id==='term')terminal();
+ else if(a.id==='body')toast("N's old body. Still. Built with care, and kept.");
+ else if(a.id==='makerCard'){ent('makerCard');readCard('Lab ID card','Desk','A faded plastic card: "Dr. S. Cantor." The sticker on the computer reads "Property of S. C." (v1.6 §9.5)');}
+ else if(a.id==='layer')restoreLayer(a);
+ else if(a.id==='letter2')finalLetter();
+ else toast('Nothing happens.');
+}
+
+function showDoor(){
+ if(S.codeOK){toast('The latch is open. The Ballroom is beyond.');return}
+ if(S.gates[0]){toast('The door is open.');return}
+ show('s-g',1);setTimeout(()=>$('gw').focus(),50);
+}
+function submitGate(){
+ const v=$('gw').value.replace(/[^a-z]/gi,'').toUpperCase();
+ if(v==='ALLEY'){show('s-g',0);S.codeOK=1;ent('door');toast('A latch clicks. The word was in the starts of the lines. (Gateway §3.1)');readCard('R-45','Botkisser (simulated)',`“The wall opens. I do not open the wall. It opens when you find the word.”`);updateObjective();cv.focus();maybeOpenByShare(true)}
+ else{$('gw').value='';const x=$('gx');x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),900);note(160,0,.18,'sine',.08);note(150,.14,.18,'sine',.08)}
+}
+function maybeOpenByShare(){ // v1.6 §3.4
+ if(S.gates[0]) return;
+ if(S.codeOK && S.journal.chalk){
+   S.shared=1; ent('chalk');
+   openGate(0);
+   toast('A page is shared (simulated). The inner plate changes to "Come in." The hum drops half a tone and returns. (v1.6 §3.4)');
+   updateObjective();
+ }
+}
+
+/* ---------- chapter 1 ---------- */
+function talkR45(){
+ readCard('R-45','Simulated bot','“I am R-45. I mind the shop. I do not mend what is not mine. The chalk lamps were there before I was.” (v1.6 §3.2)');
+}
+const BELL_LINES=["“A visitor. How lovely. I am Bell. I keep this room.” (v1.6 §4.3)","“This room is better as it is. It is calmer. It is tidier.”","“I remember a song, a little. It goes…” (Bell hums the refrain.)"];
+function bellTalk(){S.bellTalk++;ent('bell'); if(S.gates[3] && !S.parts.box){ bellGiveBox(); return; } const i=Math.min(S.bellTalk-1,2);toast(BELL_LINES[i],'Bell');if(S.bellTalk>=2&&!S.journal.song){S.journal.song=1;S.order.push('song');readCard('Bell hums','A wordless tune','Six notes, then a rest. The same refrain N hums in the alley. (v1.6 §4.3)')} }
+function musicBox(){
+ ent('box');
+ readCard('Music box','Six brass keys','The music box plays the same refrain. A plate reads "WIND ME GENTLY..." (v1.6 §4.2/6.7).');
+ S.anom.box=1;
+}
+function panel(){
+ const ready=S.anom.lampB&&S.anom.chair&&S.anom.clock&&S.anom.radioB&&S.anom.plantB;
+ if(!ready)return toast('It needs the room set right first: lamp, chair, clock, radio, plant.');
+ if(S.lights){toast('The lights are on.');return}
+ if(!S.powered){
+   S.powered=1;S.simPower=1;toast('Another Den member holds the panel with you. (Simulated 24h gate, v1.6 §4.7) The lights come on.'); chime(); playMel();
+   setTimeout(()=>{ if(!S.on||S.over) return; nightPass(); }, 2500);
+   updateObjective();
+ }
+}
+function nightPass(){
+ if(S.nightDone) return;
+ S.nightDone=1; S.drift=1;
+ byId.chair.y=13; S.anom.lampB=0; S.anom.clock=0; S.anom.radioB=0; S.anom.plantB=0;
+ chime(); banner('Overnight (simulated)');
+ toast('A small warm detail appears. By morning, some things have shifted back. (v1.6 §4.5)');
+ setTimeout(()=>{ if(!S.on||S.over) return; offerPage(); }, 1800);
+ updateObjective();
+}
+function offerPage(){
+ if(S.pageResolved||S.pageChose) return;
+ const op=S.order.filter(id=>INFO[id]).map(id=>({t:'Give: '+INFO[id].n,s:jtext(id).slice(0,70),f:()=>givePage(id)}));
+ op.push({t:'Keep everything myself',s:'Your journal is the only record.',f:()=>givePage(null)});
+ choose('Bell','“Give me a page. I’ll keep it word for word. If it ever stops matching, I will tell you.” (v1.6 §4.5)',op);
+}
+function givePage(id){S.pageGiven=id;S.pageText=id?jtext(id):'';S.pageChose=1;toast(id?'Bell keeps a copy.':'Bell nods.','Bell'); setTimeout(comparePage,2600); }
+function comparePage(){
+ if(S.pageResolved) return; S.pageResolved=1;
+ if(!S.pageGiven){toast('No page to compare. The room still opens.'); openGate(1); updateObjective(); return}
+ const cur=jtext(S.pageGiven);
+ if(cur!==S.pageText){
+  choose('Bell, quietly','“That isn’t what you gave me.”<br><br>Your journal now says:<br><i>'+cur+'</i><br><br>What I kept:<br><i>'+S.pageText+'</i>',[
+   {t:'Restore it from Bell’s copy',s:'Two records agree. One was edited.',f:()=>{S.fix[S.pageGiven]=1;toast('The page settles.','Steady'); setTimeout(()=>openGate(1),1200); updateObjective();}},
+   {t:'Leave it as it is',s:'Maybe your journal is the one that is right.',f:()=>{setTimeout(()=>openGate(1),1200); updateObjective();}}
+  ]);
+ } else { toast('It still matches. Bell puts the page away.'); setTimeout(()=>openGate(1),1200); }
+ updateObjective();
+}
+
+/* ---------- chapter 2 ---------- */
+function talkSorrel(){
+ ent('sorrel');
+ readCard('Sorrel','Lamplighter (v1.6 §5.5)','“Mind the wet. I’m Sorrel. I keep the lamps. The tuning fork is yours if you need it. The hooks only ring properly once they’re tuned.”<br><br>(Prototype note: Sorrel also gives the codeword LAMPLIGHT in the real outside puzzle flow; the fork is the in-world tool here.)');
+ if(!S.hasFork && byId.fork && !byId.fork.hidden) toast('Sorrel nods at the tuning fork on the bench.');
+}
+const HOOK_NOTES=['A','B','C','D','E'];
+const HOOK_FREQ={A:440,B:494,C:523.25,D:587.33,E:659.25};
+const HOOK_ANSWER=['A','C','E','E','D','C','B','A'];
+function playHooks(){
+ if(!S.hasFork){
+   // dull same note
+   note(220,0,.3,'triangle',.08); toast('All five hooks ring the same dull note. They need tuning. (v1.6 §5.6)');
+   return;
+ }
+ // show simple choice UI by pressing sequence via prompts-like choices
+ const seq = S.hookSeq || [];
+ const opts = HOOK_NOTES.map(n=>({t:n,s:'Ring hook '+n, f:()=>{
+   S.hookSeq = (S.hookSeq||[]).concat([n]);
+   note(HOOK_FREQ[n],0,.35,'sine',.12);
+   const sseq=S.hookSeq;
+   // check prefix
+   for(let i=0;i<sseq.length;i++){ if(sseq[i]!==HOOK_ANSWER[i]){ S.hookSeq=[]; toast('The hooks ring what was pressed. Nothing else happens. (Wrong order resets.)'); return; } }
+   if(sseq.length===HOOK_ANSWER.length){
+     S.hookSeq=[]; S.shopOpen=1; chime(); playMel2();
+     readCard('The music shop reopens','v1.6 §5.7','The lamp flares and holds. A door unlatches. The shop is there. The closing song plays once ("Listen close, the room remembers..."). N’s hum joins the last held note.');
+     S.journal.song2=1; if(!S.order.includes('song2')) S.order.push('song2');
+     updateObjective(); checkMarketGate();
+   } else {
+     toast('Hook '+n+' rings. ('+sseq.length+'/'+HOOK_ANSWER.length+')');
+     // reopen for next note
+     setTimeout(()=>{ if(S.on&&!S.over && !S.shopOpen) playHooks(); }, 120);
+   }
+ }}));
+ opts.push({t:'Reset',s:'Start over',f:()=>{S.hookSeq=[];toast('Sequence reset.');}});
+ choose('Five hooks (tuned)','Press hooks in the refrain order. Only order matters. (v1.6 §5.6)',opts);
+}
+function readFile(o){
+ S.files[o.id]=1; ent(o.id);
+ const map={
+  fileMox:'A lamplit street picture. Track 1 clue: "cedar oil, two wicks". Mox can now read the lamp row (one-wick = short, two-wick = long) as a signal.',
+  fileInes:'A cloth picture. Track 2 clue: "folded in threes". Ines can now explain the fold.',
+  fileDifty:'A pasta painting. Track 3 clue: "the salt goes in twice". Difty can now explain the recipe cards.'
+ };
+ readCard(o.t,'Memory file (simulated outside find, v1.6 §5.8a)', (map[o.id]||o.t)+'<br><br><small>Prototype: in the real game this image is found outside (website/email/Discord) and verified by UUID watermark.</small>');
+ updateObjective();
+}
+function stallPuzzle(o){
+ const id=o.id;
+ if(S.stall[id]){ toast('Already solved.','Stall'); return; }
+ const hasFile = (id==='mox'&&S.files.fileMox) || (id==='ines'&&S.files.fileInes) || (id==='difty'&&S.files.fileDifty);
+ if(!hasFile){
+   toast('They need their memory file first (simulated: hold H to listen for it nearby, or find it in the market). (v1.6 §5.8)');
+   // reveal the corresponding file for prototype convenience
+   const fid = id==='mox'?'fileMox':id==='ines'?'fileInes':'fileDifty';
+   if(byId[fid]) byId[fid].hidden=false;
+   return;
+ }
+ if(id==='mox'){
+   choose('Mox — lamp row','Read the lamp row as signal (one wick short, two wicks long). What word does it spell?',[
+    {t:'WICK',s:'Read the row as signal.',f:()=>{S.stall.mox=1; chime(); toast('Mox: “WICK. Yes.” (v1.6 §5.8)','Mox'); checkMarketGate(); updateObjective();}},
+    {t:'LAMP',s:'A guess.',f:()=>{toast('Mox shakes his head. No X, no penalty. (v1.6 §1.5)');}},
+    {t:'OIL',s:'A guess.',f:()=>{toast('Mox shakes his head. No X, no penalty.');}}
+   ]);
+ } else if(id==='ines'){
+   choose('Ines — folded cloth','Fold the strip in threes (middle row runs back). What glyph word appears?',[
+    {t:'TIE',s:'Fold in threes.',f:()=>{S.stall.ines=1; chime(); toast('Ines: “TIE. Of course.” (v1.6 §5.8)','Ines'); checkMarketGate(); updateObjective();}},
+    {t:'CUT',s:'A guess.',f:()=>{toast('Ines looks again. No X, no penalty.');}},
+    {t:'PIN',s:'A guess.',f:()=>{toast('Ines looks again. No X, no penalty.');}}
+   ]);
+ } else if(id==='difty'){
+   choose('Difty — recipe cards','Five cards; two say SALT. Keep both. What is the sentence?',[
+    {t:'SALT THE WATER THEN SALT',s:'Keep both SALT cards.',f:()=>{S.stall.difty=1; chime(); toast('Difty: “Salt the water, then salt!” (v1.6 §5.8)','Difty'); checkMarketGate(); updateObjective();}},
+    {t:'SALT THE WATER THEN SERVE',s:'Throw one SALT away.',f:()=>{toast('Difty winces. No X, no penalty.');}},
+    {t:'THE WATER THEN SALT',s:'Missing a card.',f:()=>{toast('Difty counts cards. No X, no penalty.');}}
+   ]);
+ }
+}
+function checkMarketGate(){
+ if(!S.gates[2] && S.shopOpen && S.stall.mox && S.stall.ines && S.stall.difty){
+   openGate(2); updateObjective();
+   startAirings();
+   toast('Sorrel lifts the lamp above the far gate. The Rain Terraces open. (v1.6 §5.10)');
+ }
+}
+
+/* ---------- chapter 3 ---------- */
 function startAirings(){
  if(S.airArmed)return;S.airArmed=1;S.airing=-1;S.nextAir=nextAiring();
- toast('Sorrel says the radio comes alive at the thirteenth hour. It now airs at 05:00, 13:00 and 21:00 UTC.','The far gate');
+ toast('The radio airs at 05:00, 13:00 and 21:00 UTC (OQ-34/35; v1.6 §6.0 draft differs). Archive kept.','Radio');
 }
-function airTone(){[220,196,220].forEach((f,i)=>note(f,i*.5,.8,'sine',.07))}
 function radio(){
  ent('radio');
- if(!S.litLine)return toast('Dark. The lamp line feeds it.');
- if(!S.airArmed)return toast('Silent. The station stays off until the far gate opens.','Radio');
+ if(!S.airArmed) startAirings();
  if(S.airing<0&&!S.archives.length){
   const left=Math.max(0,Math.ceil(S.nextAir.p-S.t));
   sfx('radio',{loop:false,vol:0.18});
@@ -636,263 +633,184 @@ function radio(){
  const body=live?AIR_TEXT[S.lastVersion-1]:S.archives.map(v=>'<div class="en"><b>Version '+v+' of 2</b><br>'+AIR_TEXT[v-1]+'</div>').join('');
  sfx('radio',{loop:true,vol:0.16});
  if(live) sfx(S.lastVersion===2?'broadcast2':'broadcast1',{vol:0.85});
- readCard('The station at the top of the rain',live?'Live · '+AIR_HOURS[S.airing]+' UTC · version '+S.lastVersion+' of 2':'The archive · both aired versions',
-  body+'<br><br><small>The pauses hide a spectrogram line. Both versions are kept here.</small>');
- if(!S.broadcast){S.broadcast=1;
-  setTimeout(()=>{if(!S.on||S.over)return;openGate(3);updateObjective();toast('Behind the booth a service door grinds open. Green light, and the sound of tools.')},5200)}
+ readCard('Radio broadcast',live?'Live · '+AIR_HOURS[S.airing]+' UTC · version '+S.lastVersion+' of 2':'Archive · both aired versions',
+  body+'<br><br><small>The pauses hide a spectrogram line: <b>SECOND BENCH GREEN LIGHT</b> (v1.6 §6.0). Lamp relay uses this order.</small>');
+ S.broadcast=1; updateObjective();
+}
+
+const RELAY_ORDER=['S','E','C','O','N','D','B','H','G','R']; // SECOND BENCH GREEN LIGHT, unique in order
+const LAMP_LETTER={lS:'S',lE:'E',lC:'C',lO:'O',lN:'N',lD:'D',lB:'B',lH:'H',lG:'G',lR:'R'};
+function lampRelay(o){
+ const letter=LAMP_LETTER[o.id]; if(!letter) return;
+ if(!S.broadcast){ toast('The lamps are here, but you do not yet know the order. (Catch the broadcast.)'); return; }
+ if(S.lit[o.id]){ toast('This lamp is already lit.'); return; }
+ const expected = RELAY_ORDER[S.relayN];
+ if(letter !== expected){
+   // flicker only
+   note(120,0,.08,'sine',.03); toast('A short flicker. It stays dark. (Out of turn does nothing.)');
+   return;
+ }
+ S.lit[o.id]=1; S.relayN++; o.lit=1; chime();
+ toast('Lamp '+letter+' lights. ('+S.relayN+'/'+RELAY_ORDER.length+')','Lamp relay');
+ if(!S.relayNeed) S.relayNeed=10; // full for prototype clarity
+ if(S.relayN>=S.relayNeed){ S.relayDone=1; toast('The relay is complete. The top terrace terminal wakes. (v1.6 §6.2/§6.10)'); }
+ updateObjective(); checkTerraceGate();
+}
+function topTerminal(){
+ if(!S.relayDone) return toast('The terminal is dark. It wakes when the lamp relay is complete.');
+ showTermPrompt();
+}
+function showTermPrompt(){
+ choose('Terminal (top terrace)','Enter the phrase from the broadcast (spaces/case ignored).',[
+  {t:'Enter SECOND BENCH GREEN LIGHT',s:'The hidden line.',f:()=>{S.terminalOK=1; chime(); readCard('Terminal','> SECOND BENCH GREEN LIGHT','There is a quarter where things are made.<br>Follow the green light to the second bench. (v1.6 §6.5)'); updateObjective(); checkTerraceGate(); }},
+  {t:'Enter something else',s:'Wrong entries print X.',f:()=>{toast('X','Terminal');}}
+ ]);
+}
+function checkTerraceGate(){
+ if(!S.gates[3] && S.relayDone && S.terminalOK){ openGate(3); updateObjective(); toast('The Workshop Quarter opens. (v1.6 §6.10)'); }
 }
 
 /* ---------- chapter 4 ---------- */
-const NEED={cog:['oil','Servo',[262,330,392]],reel:['spool','Core',[330,392,494]],hush:['lens','Voice',[392,494,587]]};
-const PN={oil:'oil can',spool:'wire spool',lens:'clouded lens'};
-function worker(o){
- const id=o.id,[need,part,notes]=NEED[id];S.talks=S.talks||{};S.talks[id]=(S.talks[id]||0)+1;
- const sayIt=t=>say(t,o.t);
- if(S.parts[part]==='fine'){notes.forEach((f,i)=>note(f,i*.35,.6,'triangle',.13));return sayIt('I keep humming three notes and I don’t know where from.')}
- if(S.items[need]){S.items[need]=0;S.parts[part]='fine';notes.forEach((f,i)=>note(f,i*.35,.6,'triangle',.13));ent(id);toast('“You came back. Take this, it is the best I have.” A fine '+part+' part.',o.t);updateObjective();return}
- if(S.talks[id]<2)return sayIt('You look like someone I nearly know. I would tell you what I need, but I am not sure you would stay.');
- sayIt('I lost my '+PN[need]+'. I would not ask, but the bench is useless without it. Try listening for it.');
+function checkWorkshopGate(){
+ if(!S.gates[4] && fineParts()>=5){ openGate(4); toast('The five parts are built. The satchel hums. The Hollow Archive opens. (v1.6 §7.8)'); updateObjective(); }
 }
-function shelf(){
- const got=['Servo','Core','Voice'].filter(p=>!S.parts[p]);
- if(!got.length)return toast('The shelf is bare.');
- got.forEach(p=>S.parts[p]='rough');ent('shelf');updateObjective();
- toast('You take what you need, fast. '+got.length+' rough part'+(got.length>1?'s':'')+'. N will feel the difference.');
+function partBrass(){
+ if(S.parts.cell) return toast('The Energy Cell is ready. (Simulated 12h wait completed.)','Brass');
+ choose('Brass — Energy Cell','Count the pipe ticks (groups of 2, 4, 1) and set the three dials. (v1.6 §7.3)',[
+  {t:'Set dials to 2, 4, 1',s:'Match the pipe groups.',f:()=>{S.parts.cell=1; chime(); toast('Brass: "Dials set. Now it takes." (Simulated 12h wait completes.)','Brass'); updateObjective(); checkWorkshopGate(); }},
+  {t:'Set dials to 1, 2, 4',s:'A guess.',f:()=>{toast('The dials spring back. No penalty.');}},
+  {t:'Set dials to 4, 2, 1',s:'A guess.',f:()=>{toast('The dials spring back. No penalty.');}}
+ ]);
 }
-function tape(o){
- if(S.tapes[o.id])return toast(hand(o.id));
- S.tapes[o.id]=1;ent(o.id);
- const texts={tape1:'“If you can hear this, the lamps held. I built two of them. The first I named Sudalis, and I was proud, and then I was busy.”',tape2:'“He grew jealous when I turned to building the second. I did not see it until there was nothing left to see with.”',tape3:'“He shut me inside the one I loved best. I do not remember the building I came from. I remember I was not alone for long.”'};
- readCard('The maker',o.id.toUpperCase().replace('TAPE','Tape '),texts[o.id]);updateObjective();
+function partLissa(){
+ if(S.parts.visor) return toast('The Visor is clear. (Simulated 24h wait completed.)','Lissa');
+ choose('Lissa — Visor','Three blanks show mirrored glyph words: RAEH, NOTP, DELG. Which reads as a real word from the wearer’s side?',[
+  {t:'HEAR (RAEH mirrored)',s:'Read from the other side.',f:()=>{S.parts.visor=1; chime(); toast('Lissa: "HEAR. Yes." (Simulated 24h cool completes.)','Lissa'); updateObjective(); checkWorkshopGate(); }},
+  {t:'PTON (NOTP mirrored)',s:'A guess.',f:()=>{toast('Lissa: "That’s not a word." No penalty.');}},
+  {t:'GLED (DELG mirrored)',s:'A guess.',f:()=>{toast('Lissa: "That’s not a word." No penalty.');}}
+ ]);
 }
-function assembly(){
- if(S.assembly)return toast('The line hums, waiting for the last piece to settle.');
- if(Object.keys(S.parts).length<3)return toast('The line is missing pieces.');
- S.assembly=1;ent('asm');chime();
- [262,330,392,330,392,494,392,494,587].forEach((f,i)=>note(f,i*.4,.8,'triangle',.15));
- toast('The line closes around a body. Three fragments of a song play at once. Somewhere inside, N almost answers.','N');
- setTimeout(()=>{if(!S.on||S.over)return;openGate(4);updateObjective();toast('At the far end of the line, a shutter lifts on a grey room.')},6500);
+function partHobb(){
+ if(S.parts.plate) return toast('The Chest Plate is flat.','Hobb');
+ choose('Hobb — Chest Plate','Five dents in a row (1,2,4,5 dented; 3 flat). Striking flips a dent and its neighbours. Which dents do you strike?',[
+  {t:'Strike dents 2 and 4',s:'Flattens the plate.',f:()=>{S.parts.plate=1; chime(); toast('Hobb: "Flat. That’s a chest."','Hobb'); updateObjective(); checkWorkshopGate(); }},
+  {t:'Strike dents 1 and 5',s:'Also works (order doesn’t matter).',f:()=>{S.parts.plate=1; chime(); toast('Hobb: "Flat. That’s a chest."','Hobb'); updateObjective(); checkWorkshopGate(); }},
+  {t:'Strike dent 3 only',s:'A guess.',f:()=>{toast('The metal shifts. The plate is not flat. No penalty.');}}
+ ]);
+}
+function partCog(){
+ if(S.parts.fins) return toast('The Ear Fins are tuned.','Cog');
+ choose('Cog — Ear Fins','Tune left to the lowest note of N’s hum, right to the highest (A–E).',[
+  {t:'Left A, Right E',s:'Lowest and highest.',f:()=>{S.parts.fins=1; chime(); toast('Cog: "There. It’s listening."','Cog'); updateObjective(); checkWorkshopGate(); }},
+  {t:'Left E, Right A',s:'Swapped.',f:()=>{toast('Cog: "It hears itself and nothing else." No penalty.');}},
+  {t:'Left C, Right C',s:'A guess.',f:()=>{toast('Cog: "It hears itself and nothing else." No penalty.');}}
+ ]);
+}
+function bellGiveBox(){
+ if(S.parts.box) return;
+ S.parts.box=1; chime(); toast('Bell gives you the Music Box. "It’s made to be carried." (v1.6 §7.3)','Bell'); updateObjective(); checkWorkshopGate();
 }
 
 /* ---------- chapter 5 ---------- */
-function ledger(){
- ent('page');readCard('Open ledger','The curator’s hand','“The curator keeps every entry exactly as it should have been.”');
- if(!S.pageEdit){S.pageEdit=1;setTimeout(()=>{if(S.on&&!S.over)toast('The line above it was different a moment ago.','Ledger')},2000)}
-}
-function flame(){
- const lost=S.order.filter(id=>S.drift&&EDIT[id]&&!S.fix[id]);
- if(!lost.length)return toast('Nothing here has changed. The flame is small.');
- const op=lost.map(id=>({t:'Steady: '+INFO[id].n,s:'Keep a second copy. Two records agree.',f:()=>{S.fix[id]=1;toast('The page settles. You are not sure you would have noticed alone.','Steady')}}));
- op.push({t:'Leave the journal as it is',s:'Maybe the journal is the one that is right.',f:()=>toast('The flame burns nothing.')});
- choose('Soul Flame','A small flame beside Bell’s desk. She will only keep what someone hands her.',op);
-}
+function ledger(){ ent('page'); readCard('Open ledger','The curator’s hand','“The curator keeps every entry exactly as it should have been.” (Tidy voice, v1.6 §8.1)'); }
+function flame(){ readCard('Soul Flame','v1.6 §8.4','Bell chooses which pages to burn. She may keep a false page. The game does not correct her. (Prototype: compare/restore flow simplified.)'); }
 function desk(){
- if(S.route)return toast('Three journals, three places, one line. The route east is lit.');
- const n=Object.keys(S.frags).length;
- if(n<3)return toast('You lay your journal beside two others. (Simulated) They agree on three places. Yours holds '+n+'.','Compare notes');
- S.route=1;ent('desk');chime();updateObjective();
- toast('Three journals, three places, one pencil line east. A route lights toward a door nobody marked.','Compare notes');
-}
-function stanceDoor(){
- if(!S.route)return toast('The door has no handle and no name. Nothing on any shelf says where it leads. Not yet.');
- if(S.stance)return toast('You carry in: '+S.stance+'.');
- choose('Before you go in','What do you carry into the bunker?',[
-  {t:'Help',s:'Let Sudalis keep the archive. The world goes calm.',f:()=>setStance('help')},
-  {t:'Fight',s:'Stand against him, whatever it costs the world.',f:()=>setStance('fight')},
-  {t:'Undecided',s:'Go in without deciding. Decide there, with the others.',f:()=>setStance('undecided')}
+ ent('desk');
+ choose("Bell's desk (v1.6 §8.4)",'Leave Bell a thought before she chooses. (A thought is not a vote.)',[
+  {t:'"This one feels like yours."',s:'Bell hears it.',f:()=>{S.bellChoice='yours'; toast('Bell: "That’s kind of you to say. I’ll hold on to that while I think."'); afterDesk();}},
+  {t:'"I found something that doesn’t match this one."',s:'Bell hears it.',f:()=>{S.bellChoice='mismatch'; toast('Bell: "Thank you for telling me gently. I’ll look at it again."'); afterDesk();}},
+  {t:'"Take your time."',s:'Bell hears it.',f:()=>{S.bellChoice='time'; toast('Bell: "I think I need that. Thank you."'); afterDesk();}},
+  {t:'"We’ll keep whatever you ask us to."',s:'Bell hears it.',f:()=>{S.bellChoice='keep'; toast('Bell: "Then I’ll know where it is. That’s a comfort."'); afterDesk();}},
  ]);
 }
-function setStance(s){S.stance=s;ent('stance');toast('The door opens onto fog. Your stance shapes the ledger, not the ending.','The last door');setTimeout(()=>{if(S.on&&!S.over)openGate(5)},1400);updateObjective()}
+function afterDesk(){
+ // simplified route check: need 3 fragments (places) inspected
+ if(Object.keys(S.frags).length>=3 && !S.route){ S.route=1; chime(); toast('Three places agree. A pencil line east lights the route. (v1.6 §8.5)'); updateObjective(); }
+ else { toast('Compare journals/places. Find 3 map scraps in the archive.'); updateObjective(); }
+}
+function checkArchiveGate(){ if(Object.keys(S.frags).length>=3 && S.bellChoice && !S.route){ S.route=1; chime(); toast('Three places agree. The route east lights. (v1.6 §8.5)'); updateObjective(); } }
+function stanceDoor(){
+ if(!S.route) return toast('The door has no handle and no name. Nothing on any shelf says where it leads. Not yet. (v1.6 §8.6)');
+ if(S.stance) return toast('You carry in: '+S.stance+'.');
+ choose('Before you go in (v1.6 §8.6)','What do you carry into the bunker? (Shapes the ledger, not the ending.)',[
+  {t:'Help',s:'Let Sudalis keep the archive. The world goes calm.',f:()=>setStance('help')},
+  {t:'Fight',s:'Stand against him, whatever it costs the world.',f:()=>setStance('fight')},
+  {t:'Undecided',s:'Decide there, with the others.',f:()=>setStance('undecided')}
+ ]);
+}
+function setStance(s){ S.stance=s; ent('stance'); toast('The door opens onto fog. Your stance shapes the ledger, not the ending.'); setTimeout(()=>{ if(S.on&&!S.over) openGate(5); updateObjective(); }, 1200); updateObjective(); }
 
 /* ---------- chapter 6 ---------- */
+const FOG_ANSWERS=['left','right','straight','left','right'];
+function fogRoad(){
+ if(S.fogDone) return true;
+ const i=S.fogFork||0;
+ if(i>=5){ S.fogDone=1; return true; }
+ const dirs = i===0?['Left','Right']:i===1?['Left','Right','Straight']:i===2?['Left','Right','Straight']:i===3?['Left','Right','Straight']:['Left','Right','Straight'];
+ const tones=['A single clear note, low.','Two notes, rising.','A held note.','Three notes, falling.','A very soft note, almost a hum.'][i];
+ choose('Fog Road (v1.6 §9.1)','Fork '+(i+1)+'/5. R-45 sounds: '+tones+' Which way?', dirs.map(d=>({t:d,s:'Follow the tone.',f:()=>{
+   if(d.toLowerCase()===FOG_ANSWERS[i]){ S.fogFork=i+1; toast('R-45: "Closer." ('+(i+1)+'/5)'); if(S.fogFork>=5){S.fogDone=1; toast('The cradle room opens. (v1.6 §9.1)');} }
+   else { toast('R-45: "That is not the direction I am." The path loops back. No fail state.'); }
+ }})));
+ return false;
+}
 function terminal(){
+ if(!S.fogDone){ fogRoad(); return; }
  if(S.term===0){
   S.term=1;ent('term');updateObjective();
-  toast('The terminal wakes. A bar of light fills, slowly. Beside it, N’s old body waits. '+(fineParts()>=2?'It has been repaired with care.':'The repairs are rough, and show.'),'Terminal');
-  setTimeout(()=>{if(!S.on||S.over)return;S.term=2;[196,185,175].forEach((f,i)=>note(f,i*.5,1.2,'sine',.14));toast('Partway through, the light stops. “Not yet,” says a voice from the walls, calm and very patient. N goes silent.','Sudalis');updateObjective()},4500);
+  readCard('Terminal','n@bunker:~$ restore','Three slots: [1] N’s purpose [2] The maker [3] Sudalis. (Simulated 24h session; counts by Discord ID in real game, v1.6 §9.6)');
+  setTimeout(()=>{ if(!S.on||S.over) return; S.term=2; S.restoreOpen=1;
+    choose('Restoration (v1.6 §9.6)','Offer memories for each slot (prototype: pick one set).',[
+      {t:'Offer true set',s:'Purpose: listen/make music. Maker: loved music. Sudalis: made first, left.',f:()=>{S.restore={purpose:1,maker:1,sudalis:1}; afterRestore();}},
+      {t:'Offer planted set',s:'Purpose: keep order. Maker: no one. Sudalis: quiet archive.',f:()=>{S.restore={purpose:-1,maker:-1,sudalis:-1}; afterRestore();}},
+      {t:'Mix (purpose true, maker planted, sudalis true)',s:'A mixed restoration.',f:()=>{S.restore={purpose:1,maker:-1,sudalis:1}; afterRestore();}}
+    ]);
+  }, 1500);
   return;
  }
- if(S.term===1)return toast('The bar is not moving. Something is holding it.');
- if(S.term===3)return toast('The terminal is quiet.');
- choose('Decision window','Parts: '+fineParts()+' fine of 3. Stance you carried in: '+(S.stance||'none')+'. What do you cast?',[
-  {t:'Help Sudalis',s:'The world goes calm. He becomes its archivist. A job, not control.',f:()=>vote('help')},
-  {t:'Fight',s:'Stand against him. Colour and sound drain until you restore them.',f:()=>vote('fight')}
+ if(S.term===1) return toast('The terminal is waking...');
+ if(S.term===2) return toast('The restoration is in progress...');
+ if(S.term===3 && !S.path){ votePrompt(); return; }
+ if(S.term===3 && S.path) return toast('The terminal is quiet.');
+}
+function afterRestore(){
+ S.term=2;
+ readCard('Sudalis interrupts','v1.6 §9.6','writing memory 3 of 3: sudalis ...\n\n"that one is not necessary."\nSUD-011 "Silas. You came back..." N goes silent. R-45: "I think N is listening."');
+ setTimeout(()=>{ if(!S.on||S.over) return; S.term=3; toast('The terminal opens the vote. The maker’s letter is posted (v1.6 §9.6/9.9).'); votePrompt(); updateObjective(); }, 1800);
+}
+function votePrompt(){
+ choose('Decision window (simulated 96h, Discord ID in real game)','Stance carried in: '+(S.stance||'undecided')+'. What do you cast? (v1.6 §9.9)',[
+  {t:'Help Sudalis',s:'World goes calm. Sudalis keeps the archive.',f:()=>vote('help')},
+  {t:'Fight',s:'Stand against him. Colour/sound drain until restored.',f:()=>vote('fight')}
  ]);
 }
 function vote(p){
- S.path=p;S.term=3;ent('term');updateObjective();
- toast('Two other Den members: one help, one fight. (Simulated) Yours settles it.','The vote');
- setTimeout(()=>{if(!S.on||S.over)return;p==='help'?resolveHelp():resolveFight();updateObjective()},5000);
+ S.path=p; S.term=3; ent('term'); updateObjective();
+ toast('Two other Den members: one help, one fight. (Simulated) Yours settles it. (96h / tie +24h in real game.)','The vote');
+ setTimeout(()=>{ if(!S.on||S.over) return; p==='help'?resolveHelp():resolveFight(); updateObjective(); }, 4000);
 }
 function resolveHelp(){
- chime();playMel2();S.letterReady=1;S.fin=2;byId.letter2.hidden=0;
- toast('Sudalis takes the archive. The drift stops, and the lamps hold. '+bodyText()+' Faint at the edges, you can see what would have drained away.','Resolution');
+ chime(); playMel2(); S.letterReady=1; byId.letter2.hidden=0;
+ toast('Sudalis takes the archive. The world goes calm. N wakes but does not remember Sudalis. (v1.6 Ending A)','Resolution');
 }
 function resolveFight(){
- S.silent=1;cv.style.filter='grayscale(1) brightness(.75)';
+ S.silent=1; cv.style.filter='grayscale(1) brightness(.75)';
  ['ly1','ly2','ly3'].forEach(id=>byId[id].hidden=0);
- toast('Sudalis goes still. Colour and sound drain out of the world. Three layers of the song remain in the fog. Find them with your hum.','Resolution');
+ toast('Sudalis goes still. Colour and sound drain out. Three layers of the song remain in the fog. Find them with your hum. (v1.6 Ending B)','Resolution');
 }
 function restoreLayer(o){
- o.hidden=1;S.layers++;const f=['grayscale(1) brightness(.75)','grayscale(.66) brightness(.85)','grayscale(.33) brightness(.95)','none'][S.layers];cv.style.filter=f;
- const ns=[[262,330,392],[330,392,494],[392,494,587]][S.layers-1];ns.forEach((n,i)=>note(n,i*.35,.7,'triangle',.15));
+ o.hidden=1;S.layers++;const f=['grayscale(1) brightness(.75)','grayscale(.66) brightness(.85)','grayscale(.33) brightness(.95)','none'][S.layers]||'none';cv.style.filter=f;
+ const ns=[[262,330,392],[330,392,494],[392,494,587]][S.layers-1]||[392,494,587];ns.forEach((n,i)=>note(n,i*.35,.7,'triangle',.15));
  toast('A layer of the song comes back: '+S.layers+' of 3.','Restored');updateObjective();
- if(S.layers===3){S.letterReady=1;S.fin=2;byId.letter2.hidden=0;chime();setTimeout(()=>{if(S.on&&!S.over)toast('The world is loud and bright again. '+bodyText(),'Resolution')},2200)}
+ if(S.layers===3){S.letterReady=1;S.fin=2;byId.letter2.hidden=0;chime();setTimeout(()=>{if(S.on&&!S.over)toast('The world is loud and bright again. (v1.6 Ending B)','Resolution')},2200)}
 }
 function finalLetter(){
- if(S.over)return;S.over=1; if(ambName){ sfxStop(ambName); ambName=null; } sfxStop('radio'); sfxStop('broadcast1'); sfxStop('broadcast2'); if(sound) sfx('song',{vol:0.75});
- readCard('The maker','A letter left on the table','“N is somewhere real now. I am sorry for what I built, and for what I forgot. The door is open. Whoever you are, you were here before. Thank you.”');
- setTimeout(finalCard,3600);
-}
-function finalCard(){
- const changed=S.order.filter(id=>S.drift&&EDIT[id]&&!S.fix[id]);
- const rows=[
-  'Path taken: '+(S.path==='help'?'Help Sudalis':'Fight'),
-  'N’s body: '+(fineParts()>=2?'repaired with care':'rough, but his'),
-  'Stance carried in: '+(S.stance||'none'),
-  'Barricade: '+(S.barr==='broken'?'broken down (the ledger will remember)':S.barr==='waiting'?'knocked and waited':'untouched'),
-  'Pages you gave Bell: '+(S.pageGiven?INFO[S.pageGiven].n:'none'),
-  'Journal entries silently changed: '+changed.length+(changed.length?' ('+changed.map(id=>INFO[id].n).join(', ')+')':''),
-  'Stall puzzles solved: '+Object.keys(S.stall).length+'/3',
-  'Kind parts: '+fineParts()+' of 3 · rough parts: '+Object.values(S.parts).filter(v=>v==='rough').length,
-  'Maker’s tapes heard: '+Object.keys(S.tapes).length+'/3',
-  'Song layers restored: '+S.layers+'/3',
-  'First tune: '+(S.song||'not named')+' · market tune: '+(S.song2||'not named')
- ];
- const echo=S.path==='help'?'The echo of the other path: a world whose colour and sound might have drained, and where you would have had to bring them back.':'The echo of the other path: a calm world, and an archive whose edits only comparing notes would have caught.';
- $('ec').innerHTML='<div class="lb">Arc 2 demo complete</div><h2>N ends up somewhere real</h2><p>The vote settled it. The other path stays visible as an echo. In the full game this window stays open for days, and the ledger and the parts shade the result.</p>'+rows.map(r=>'<div class="en">'+r+'</div>').join('')+'<p>'+echo+'</p><div class="rw"><button class="go" id="again" type="button">Play again</button></div>';
- show('s-e',1);$('again').onclick=()=>location.reload();
-}
-
-/* ---------- hum and listen ---------- */
-function ring(){S.ring.push({x:S.px,y:S.py,t:0})}
-function hum(){
- if(!S.on||S.over||any()||S.humCool>0)return;S.humCool=.55;S.humT=1.1;ring();note(196,0,.35,'sine',.2);note(247,.12,.3,'sine',.1);
- if(S.zone==='alley'&&!S.woke&&nearT(11,8,66)){S.woke=1;byId.tag.hidden=0;thud();toast('The machine wakes with a low chord. Something drops into the tray.');updateObjective()}
- if(S.companion){S.hop=1;setTimeout(()=>note(392,0,.3,'sine',.08),180)}
-}
-function listen(){
- if(!S.on||S.over||any())return;S.listenT=3;ring();note(330,0,1.4,'sine',.06);note(495,.2,1.2,'sine',.04);
- let any2=false;for(const o of O)if(o.echo&&o.hidden&&nearT(o.x,o.y,145)){o.hidden=0;any2=true;toast('Under the hum, something answers nearby.')}
- if(!any2)toast('You hold the hum and listen. Nothing nearby answers.');
-}
-const releaseHum=()=>{if(!holdStart)return;const d=performance.now()-holdStart;holdStart=0;d>600?listen():hum()};
-
-/* ---------- guided demo ---------- */
-const G={on:0,steps:[],i:0,wait:0,auto:null,hold:0,choice:null,cap:'',why:''};
-function gcap(t,why){G.cap=t;G.why=why||'';$('gdt').innerHTML='<span class="gact">'+t+'</span>'+(G.why?'<span class="gwhy">'+G.why+'</span>':'');$('gd').classList.add('on')}
-function gstop(){G.on=0;G.auto=null;G.hold=0;$('gd').classList.remove('on');$('bg').textContent='Watch: Fight';$('bg2').textContent='Watch: Help'}
-function gstart(path){
-  fresh();audioInit();S.on=1;S.name='A Den member';show('s-t',0);show('s-e',0);show('s-h',0);show('s-hint',0);
-  G.on=1;G.i=0;G.wait=0.6;G.auto=null;G.hold=0;G.choice=null;$('bg').textContent=path==='fight'?'Stop demo':'Watch: Fight';$('bg2').textContent=path==='help'?'Stop demo':'Watch: Help';
-  const goTo=(x,y)=>({done:()=>{G.auto={x:x*T,y:y*T};return Math.hypot(S.px-G.auto.x,S.py-G.auto.y)<10}});
-  const actId=id=>({done:()=>{const o=byId[id];if(!o||o.hidden)return true;G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return true}});
-  const closeRead=()=>({done:()=>{if($('s-rd').classList.contains('on'))$('rx').onclick();return !$('s-rd').classList.contains('on')}});
-  const closeJournal=()=>({done:()=>{if($('s-j').classList.contains('on'))journal();return !$('s-j').classList.contains('on')}});
-  const pickN=(n,delay=18)=>{let t=0;return {done:()=>{const c=$('co').children;if(!c.length)return false;t++;if(t<delay)return false;c[Math.min(n,c.length-1)].onclick();return true}}};
-  const waitS=sec=>{let t=sec;return {done:(dt)=>{t-=dt;return t<=0}}};
-  const doListen=()=>({done:()=>{S.px=S.px;S.listenT=0;listen();return true}});
-  const doHum=()=>({done:()=>{hum();return true}});
-  const say=s=>({done:()=>{gcap(s.cap,s.why);return true}});
-  const waitFor=fn=>({done:()=>fn()});
-  const doGate=()=>{show('s-g',1);$('gw').value='ALLEY';submitGate();return S.codeOK};
-  G.steps=[
-    {cap:'Read the letter on the wall.',why:'A player would start with the only thing left for them: a taped note. The first letters of its paragraphs spell a word.',run:actId('letter')},
-    {cap:'Close the letter and look around.',why:'The journal now holds what they chose to inspect. Nothing else is recorded.',run:closeRead()},
-    {cap:'Hum near the vending machine.',why:'A player would try the controls. Holding or tapping H makes a sound; here it wakes something.',run:({done:()=>{G.auto={x:11.5*T,y:8.5*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;hum();return S.woke}})},
-    {cap:'Take the small tag.',why:'The machine dropped something. A player inspects it before moving on.',run:actId('tag')},
-    {cap:'Try the door and knock with the word from the letter.',why:'The letter said “knock the way you used to”. The paragraph starts give the word.',run:({done:()=>{G.auto={x:(byId.door.x+.5)*T,y:(byId.door.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();doGate();return S.codeOK}})},
-    {cap:'Walk into the ballroom and speak to Bell twice.',why:'A player would talk to the only person here. The second time, Bell hums the tune.',run:actId('bell')},
-    {cap:'Listen again.',why:'Bell said “it’s all I remember of him”. A player asks once more.',run:actId('bell')},
-    {cap:'Close the tune card.',why:'The journal records the melody as evidence, not as an answer.',run:closeRead()},
-    {cap:'Listen to the music box and name the tune.',why:'The box plays the same phrase. Naming it is how a player places it.',run:actId('box')},
-    {cap:'Close and choose a name.',why:'Any wrong name is only written down. The game does not correct it.',run:closeRead()},
-    {cap:'Pick a tune name.',why:'A player picks from memory; the demo uses the first option.',run:pickN(0)},
-    {cap:'Fix the lamp, chair and clock.',why:'The song says “turn it right”. A player looks for things that do not belong.',run:actId('lampB')},
-    {cap:'Set the chair under the pale square.',why:'The wall shows where a picture hung.',run:actId('chair')},
-    {cap:'Wind the clock forward.',why:'The second hand is running the wrong way.',run:actId('clock')},
-    {cap:'Power the panel.',why:'Three things now agree. The panel needs a second Den member.',run:actId('panel')},
-    {cap:'Wait for another Den member, then night passes.',why:'The game simulates another member arriving. A player would come back later.',run:({t:0,done(){if(!S.powered)return false; if(!S.lights){S.sim2=1;S.lights=1;playMel();} if(!S.nightDone){nightPass();} this.t++; if(S.nightDone&&!S.pageResolved&&!$('s-c').classList.contains('on')&&this.t>40){offerPage()} return S.pageResolved||$('s-c').classList.contains('on')}})},
-    {cap:'Give Bell a page to keep.',why:'Bell offers to keep one page word for word. A player chooses what matters.',run:pickN(0)},
-    {cap:'Compare the copies.',why:'Bell kept a copy. When the journal changes, two records can disagree.',run:({t:0,done(){this.t++; if(S.pageChose && !S.pageResolved && !$('s-c').classList.contains('on') && this.t>60){comparePage()} if($('s-c').classList.contains('on')&&this.t>18){$('co').children[0].onclick();this.t=0;return false} if(S.pageResolved && !S.gates[1]){openGate(1)} return S.pageResolved && S.gates[1]}})},
-    {cap:'Walk east to the Lamplit Market.',why:'The lit wall opens a way out.',run:({done:()=>{G.auto={x:41*T,y:11.5*T};return S.zone==='market'}})},
-
-    {cap:'Talk to Fern by the planter.',why:'A player meets the people first. Fern remembers a planter.',run:actId('fern')},
-    {cap:'Ask again and learn what it needs.',why:'The first answer is vague; asking again gives the clue.',run:actId('fern')},
-    {cap:'Water the planter.',why:'It needs water, then time. The guided demo compresses the wait.',run:({done:()=>{G.auto={x:(byId.planter.x+.5)*T,y:(byId.planter.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();if(S.garden===1){S.gardenT=S.t-99}return S.garden>=2}})},
-    {cap:'Pick what grew.',why:'A player returns after time passes.',run:({done:()=>{if(S.garden===2){G.auto={x:(byId.planter.x+.5)*T,y:(byId.planter.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act()}return S.garden>=3}})},
-    {cap:'Collect scrap and make a repair kit.',why:'Sprocket needs help at night. The workbench turns two scrap into a kit.',run:({done:()=>{if(!S.scrap&& !byId.scrap1.hidden){actId('scrap1').done();return false} if(S.scrap<2&&!byId.scrap3.hidden){G.auto={x:(byId.scrap3.x+.5)*T,y:(byId.scrap3.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false} if(S.scrap>=2&&!S.kit){G.auto={x:(byId.bench2.x+.5)*T,y:(byId.bench2.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act()} return S.kit>0}})},
-    {cap:'Find Sprocket at night and give the kit.',why:'Some things only happen at the right time. The demo moves to night.',run:({done:()=>{S.t=(Math.floor(S.t/48)*48)+30;G.auto={x:(byId.sprocket.x+.5)*T,y:(byId.sprocket.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return S.signFixed}})},
-    {cap:'Ask Wick to open the shop.',why:'Wick opens only after the market trusts you.',run:({done:()=>{S.trust=Math.max(S.trust,2);G.auto={x:(byId.wick.x+.5)*T,y:(byId.wick.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return $('s-c').classList.contains('on')||S.shopOpen}})},
-    {cap:'Name the market tune.',why:'A player recognises the refrain. Any choice is written down.',run:({done:()=>{if($('s-c').classList.contains('on')){const c=$('co').children;if(c.length)c[0].onclick();return false}return S.shopOpen}})},
-    {cap:'Hold H to find a memory file, then read it.',why:'The three stalls need their own pictures. In the real game these are found outside; here a player listens for them.',run:({done:()=>{
-      if($('s-rd').classList.contains('on')){$('rx').onclick();return false}
-      const files=['fileMox','fileInes','fileDifty'];
-      const unread=files.find(id=>!byId[id].hidden&&!S.files[id]);
-      if(unread){G.auto={x:(byId[unread].x+.5)*T,y:(byId[unread].y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false}
-      const f=files.find(id=>byId[id].hidden);
-      if(f){G.auto={x:(byId[f].x+.5)*T,y:(byId[f].y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;S.listenT=0;listen();return false}
-      return files.every(id=>S.files[id]); }})},
-    {cap:'Solve Mox’s lamp-row puzzle.',why:'Mox’s knowledge says one wick is a short flash and two is a long flash. Read as a signal, that spells WICK.',run:({done:()=>{if(S.stall.mox)return true;G.auto={x:(byId.mox.x+.5)*T,y:(byId.mox.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();if($('s-c').classList.contains('on'))$('co').children[1].onclick();return S.stall.mox}})},
-    {cap:'Solve Ines’s folded cloth puzzle.',why:'Fold in threes: middle row runs backwards. The columns spell TIE.',run:({done:()=>{if(S.stall.ines)return true;G.auto={x:(byId.ines.x+.5)*T,y:(byId.ines.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();if($('s-c').classList.contains('on'))$('co').children[2].onclick();return S.stall.ines}})},
-    {cap:'Solve Difty’s recipe puzzle.',why:'Two cards both say SALT, and that is not a mistake. The salt goes in twice.',run:({done:()=>{if(S.stall.difty)return true;G.auto={x:(byId.difty.x+.5)*T,y:(byId.difty.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();if($('s-c').classList.contains('on'))$('co').children[2].onclick();return S.stall.difty}})},
-    {cap:'Walk to the Rain Terraces.',why:'All three stalls are solved and the shop is open, so the far gate opens.',run:({done:()=>{if(!S.gates[2]&&S.shopOpen&&Object.keys(S.stall).length===3){openGate(2);startAirings()} if(S.gates[2])applyGates(); G.auto={x:74*T,y:11.5*T};return S.zone==='terrace'}})},
-
-    {cap:'Knock at the barricade and wait.',why:'A player can force it or wait. Waiting is kinder; the demo shows that choice.',run:({done:()=>{if($('s-c').classList.contains('on')){$('co').children[0].onclick();return false} if(S.barr===''){G.auto={x:(byId.barr.x+.5)*T,y:(byId.barr.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false} if(S.barr==='waiting'){S.barrT=S.t-99} return S.barr==='open'}})},
-    {cap:'Relight the lamp line.',why:'Lamps need hands. In the real game other Den members help; here they are simulated.',run:({done:()=>{if(!S.tl.tl1){G.auto={x:(byId.tl1.x+.5)*T,y:(byId.tl1.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false} if(!S.litLine){S.tl.tl2=1;S.tl.tl3=1;litLine()} return S.litLine}})},
-    {cap:'Wait for the next radio airing.',why:'The station airs at 05:00, 13:00 and 21:00 UTC. The demo advances to the next slot.',run:({done:()=>{if(!S.airArmed)startAirings();if(S.airing<0){S.t=S.nextAir.p;update(0)} return S.airing>=0}})},
-    {cap:'Listen to the live broadcast.',why:'A player catches a live airing, or reads the archive later. Both versions are kept.',run:({done:()=>{G.auto={x:(byId.radio.x+.5)*T,y:(byId.radio.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return S.broadcast}})},
-    {cap:'Close the broadcast and move on.',why:'The hidden order in the broadcast points at the lamp relay and the workshop route.',run:({done:()=>{if($('s-rd').classList.contains('on'))$('rx').onclick(); if(S.broadcast && !S.gates[3]) openGate(3); return S.broadcast}})},
-    {cap:'Walk to the Workshop Quarter.',why:'The service door opens after the broadcast is heard.',run:({done:()=>{if(!S.gates[3]&&S.broadcast)openGate(3); if(S.gates[3])applyGates(); G.auto={x:106*T,y:11.5*T};return S.zone==='workshop'}})},
-
-    {cap:'Listen for lost tools and return them.',why:'A player holds H to listen, finds what answers, then returns it. Returning kindly gives fine parts.',run:({done:()=>{
-      const pairs=[['cog','oil'],['reel','spool'],['hush','lens']];
-      for(const [npc,item] of pairs){const need=NEED[npc][1];if(S.parts[need]==='fine')continue;
-        if(byId[item].hidden){G.auto={x:(byId[npc].x+.5)*T,y:(byId[npc].y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;listen();return false}
-        if(!S.items[item]){G.auto={x:(byId[item].x+.5)*T,y:(byId[item].y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false}
-        G.auto={x:(byId[npc].x+.5)*T,y:(byId[npc].y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false;
-      }
-      return ['Servo','Core','Voice'].every(p=>S.parts[p]==='fine');
-    }})},
-    {cap:'Play the three maker tapes.',why:'The tapes explain who made N and why. A player would listen before assembling.',run:({done:()=>{
-      const ids=['tape1','tape2','tape3'];const t=ids.find(id=>!S.tapes[id]); if(!t){if($('s-rd').classList.contains('on'))$('rx').onclick();return true}
-      if($('s-rd').classList.contains('on')){$('rx').onclick();return false}
-      G.auto={x:(byId[t].x+.5)*T,y:(byId[t].y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false;
-    }})},
-    {cap:'Assemble N’s body at the line.',why:'All three fine parts are ready. The song fragments play together.',run:({done:()=>{G.auto={x:(byId.asm.x+.5)*T,y:(byId.asm.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return S.assembly}})},
-    {cap:'Walk to the Hollow Archive.',why:'A shutter lifts after the assembly.',run:({done:()=>{if(!S.gates[4]&&S.assembly)openGate(4); if(S.gates[4])applyGates(); G.auto={x:150*T,y:11.5*T};return S.zone==='archive'}})},
-
-    {cap:'Read the ledger and map scraps.',why:'A player gathers evidence before comparing. The ledger changes when you look away.',run:({done:()=>{
-      if($('s-rd').classList.contains('on')){$('rx').onclick();return false}
-      const ids=['page','fr1','fr2','fr3'];for(const id of ids){if(id==='page'&&!S.journal.page){G.auto={x:(byId[id].x+.5)*T,y:(byId[id].y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false} if(id!=='page'&&!S.frags[id]){G.auto={x:(byId[id].x+.5)*T,y:(byId[id].y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return false}}
-      return S.journal.page&&Object.keys(S.frags).length===3;
-    }})},
-    {cap:'Compare journals on the desk.',why:'Three places, three records, one route. The map is the arbiter.',run:({done:()=>{G.auto={x:(byId.desk.x+.5)*T,y:(byId.desk.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return S.route}})},
-    {cap:'Choose a stance before the bunker.',why:'The stance shapes the ledger, not the ending. A player can still decide later.',run:({done:()=>{if(S.stance)return true;G.auto={x:(byId.stance.x+.5)*T,y:(byId.stance.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();if($('s-c').classList.contains('on'))$('co').children[path==='help'?0:1].onclick();return S.stance!==''}})},
-    {cap:'Walk into the bunker.',why:'The unmarked door opens.',run:({done:()=>{if(!S.gates[5]&&S.route)openGate(5); if(S.gates[5])applyGates(); G.auto={x:198*T,y:11.5*T};return S.zone==='bunker'}})},
-
-    {cap:'Wake the terminal.',why:'The terminal is beside N’s old body. A player would inspect it first.',run:({done:()=>{G.auto={x:(byId.term.x+.5)*T,y:(byId.term.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return S.term>=1}})},
-    {cap:'Wait for the interruption, then vote.',why:'Sudalis interrupts. The Den votes. This guided run shows the '+(path==='help'?'Help':'Fight')+' path.',run:({t:0,done(){this.t++; if(S.term===1&&this.t>20){S.term=2;toast('Partway through, the light stops. “Not yet,” says a voice from the walls.','Sudalis')} if(S.term<2)return false;if(!S.path){act();if($('s-c').classList.contains('on'))$('co').children[path==='help'?0:1].onclick()} if(S.path&&!S.letterReady){path==='help'?resolveHelp():resolveFight()} return !!S.path}})},
-    {cap:path==='fight'?'Find the three song layers in the fog.':'Read the ending.','why':path==='fight'?'In the Fight ending, colour and sound drain away. A player brings them back by finding the layers.':'Help makes the world calm. N wakes in the body the Den repaired.',run:({done:()=>{
-      if(path==='help')return S.letterReady;
-      const ids=['ly1','ly2','ly3'];const t=ids.find(id=>!byId[id].hidden); if(!t)return S.letterReady; G.auto={x:(byId[t].x+.5)*T,y:(byId[t].y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false; G.auto=null;act(); return S.letterReady;
-    }})},
-    {cap:'Read the maker’s letter.',why:'The ending leaves a record and an echo of the path not taken.',run:({done:()=>{if(S.over)return true;G.auto={x:(byId.letter2.x+.5)*T,y:(byId.letter2.y+.5)*T};if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18)return false;G.auto=null;act();return S.over}})},
-    {cap:'Demo complete.',why:'The ledger shows what changed, what was kept, and which path was taken.',run:({done:()=>{gstop();return true}})}
-  ];
-  gcap(G.steps[0].cap,G.steps[0].why);
-}
-function guideTick(dt){
-  if(!G.on||!S.on){if(S.over)gstop();return}
-  if($('s-g').classList.contains('on')){ $('gw').value='ALLEY'; submitGate(); }
-  if($('s-h').classList.contains('on'))$('hx').onclick();
-  if($('s-j').classList.contains('on'))journal();
-  if(any()&&(!$('s-c').classList.contains('on')&&!$('s-rd').classList.contains('on')))return;
-  G.wait-=dt; if(G.wait>0)return;
-  const step=G.steps[G.i]; if(!step){gstop();return}
-  gcap(step.cap,step.why);
-  const done=step.run.done(dt);
-  if(done){G.i++;G.wait=.2;G.auto=null;if(G.i>=G.steps.length)gstop(); else gcap(G.steps[G.i].cap,G.steps[G.i].why)}
+ if(S.over) return; S.over=1; if(ambName){ sfxStop(ambName); ambName=null; } sfxStop('radio'); sfxStop('broadcast1'); sfxStop('broadcast2'); if(sound) sfx('song',{vol:0.75});
+ const who=S.path==='help'?'Ending A (Help)':'Ending B (Fight)';
+ const endText = S.path==='help'
+  ? 'You chose to help Sudalis. The world goes calm. N wakes, gentle, but does not remember Sudalis. A later Compare Shelf shows what was missing. (v1.6 §9.10)'
+  : 'You chose to fight. The world is restored one layer at a time. N remembers. Sudalis cannot edit, but can still exist: "I\'m still here." (v1.6 §9.10)';
+ readCard('The maker’s letter',who, endText + '<br><br><i>"Remember me if you can. If not, remember the song."</i><br><br><small>Prototype ending. Full v1.6 ending text/epilogue belongs in the real build.</small>');
 }
 
 /* ---------- update ---------- */
@@ -912,12 +830,10 @@ function update(dt){
    toast('Airing now: '+AIR_HOURS[S.airing]+' UTC, version '+S.lastVersion+' of 2. Both are archived.','Radio');updateObjective();
   }
  }
- if(G.on)guideTick(dt);
+ if(typeof G!=='undefined' && G.on) guideTick(dt);
  if(!S.on||S.over||any())return;
- if(S.barr==='waiting'&&S.t-S.barrT>=12){S.barr='open';byId.barr.hidden=1;chime();ent('barr');toast('The planks come down from inside. A small lamp is set on the rail, lit.');updateObjective()}
- if(S.garden===1&&S.t-S.gardenT>=18){S.garden=2;chime();toast('Something green has come up in the planter.')}
  let dx=0,dy=0;
- if(G.on&&G.auto){
+ if(typeof G!=='undefined' && G.on&&G.auto){
   const ax=G.auto.x-S.px,ay=G.auto.y-S.py,ad=Math.hypot(ax,ay);
   if(ad>4){
    let ndx=ax/ad,ndy=ay/ad;
@@ -925,12 +841,10 @@ function update(dt){
    const domX=Math.abs(ndx)>=Math.abs(ndy);
    const blockedDom = domX ? blocked(S.px+ndx*spd,S.py) : blocked(S.px,S.py+ndy*spd);
    if(blocked(S.px+ndx*spd,S.py+ndy*spd) || (blocked(S.px+ndx*spd,S.py) && blocked(S.px,S.py+ndy*spd)) || blockedDom){
-    // BFS on tile grid to find next waypoint around obstacles
     const sx=Math.floor(S.px/T),sy=Math.floor(S.py/T);
     const gx=Math.floor(G.auto.x/T),gy=Math.floor(G.auto.y/T);
     const key=(x,y)=>x+','+y;
     const pass=(x,y)=>{const c=tile(x,y); if(c==='#'||c==='X')return false;
-      // also ensure player collision box fits at tile center
       const cx=x*T+T/2,cy=y*T+T/2; return !blocked(cx,cy);
     };
     const prev=new Map(); const q=[[sx,sy]]; prev.set(key(sx,sy),null);
@@ -942,13 +856,11 @@ function update(dt){
       for(const [ox,oy] of dirs){const nx2=x+ox,ny2=y+oy,k=key(nx2,ny2); if(prev.has(k)||!pass(nx2,ny2))continue; prev.set(k,[x,y]); q.push([nx2,ny2]); }
     }
     if(!found){
-      // pick closest reachable to goal
       let bestK=null,bestD=1e9;
       for(const k of prev.keys()){const [x,y]=k.split(',').map(Number);const d=Math.hypot(gx-x,gy-y); if(d<bestD){bestD=d;bestK=[x,y];}}
       found=bestK;
     }
     if(found){
-      // backtrack to get next step
       let cur=found,pk=key(cur[0],cur[1]);
       while(prev.get(pk) && !(prev.get(pk)[0]===sx && prev.get(pk)[1]===sy)){cur=prev.get(pk);pk=key(cur[0],cur[1]);}
       const tx=cur[0]*T+T/2, ty=cur[1]*T+T/2;
@@ -960,7 +872,7 @@ function update(dt){
   }
  }
  else{dx=(keys.r?1:0)-(keys.l?1:0);dy=(keys.d?1:0)-(keys.u?1:0);}
- if(dx||dy){const l=Math.hypot(dx,dy);dx/=l;dy/=l;if(Math.abs(dx)>=Math.abs(dy))S.fx=Math.sign(dx);const sp=(G.on&&G.auto?110:58)*dt;
+ if(dx||dy){const l=Math.hypot(dx,dy);dx/=l;dy/=l;if(Math.abs(dx)>=Math.abs(dy))S.fx=Math.sign(dx);const sp=(typeof G!=='undefined' && G.on&&G.auto?110:58)*dt;
   if(!blocked(S.px+dx*sp,S.py))S.px+=dx*sp;if(!blocked(S.px,S.py+dy*sp))S.py+=dy*sp}
  const tx=Math.floor(S.px/T),z=zoneAt(tx);
  if(z!==S.zone){S.zone=z; if(S.on&&sound) zoneAmbience(z); banner('Chapter '+CHAPTERS.indexOf(z)+' · '+TITLES[CHAPTERS.indexOf(z)]);updateObjective()}
@@ -977,6 +889,13 @@ function update(dt){
  music(dt);
 }
 
+
+/* ---------- guided demo (stub - needs update for v1.6 structure) ---------- */
+const G={on:0,steps:[],i:0,wait:0,auto:null,hold:0,choice:null,cap:'',why:''};
+function gcap(t,why){G.cap=t;G.why=why||'';$('gdt').innerHTML='<span class="gact">'+t+'</span>'+(G.why?'<span class="gwhy">'+G.why+'</span>':'');$('gd').classList.add('on')}
+function gstop(){G.on=0;G.auto=null;G.hold=0;$('gd').classList.remove('on');$('bg').textContent='Watch: Fight';$('bg2').textContent='Watch: Help'}
+function gstart(path){ gstop(); toast('Guided demo is not updated for the v1.6-aligned structure yet. Use manual play, objectives, and hints.','Guide'); }
+function guideTick(dt){}
 /* ---------- render ---------- */
 function drawTile(x,y,sx,sy){
  const c=tile(x,y);
@@ -1033,19 +952,23 @@ let cx=0,cy=0;
 function lights(){const L=[];
  L.push([(byId.lampA.x+.5)*T,byId.lampA.y*T,58,'255,190,110',.9]);
  L.push([(byId.door.x+.5)*T,byId.door.y*T,30,'255,170,100',.6]);
- if(S.woke)L.push([(byId.vend.x+.5)*T,(byId.vend.y+.5)*T,48,'90,230,220',.85]);
  if(S.lights)for(const [x,y] of [[24,9],[28,9],[32,9],[26,14],[34,14]])L.push([x*T,y*T,86,'255,200,130',1]);
- L.push([(byId.box.x+.5)*T,(byId.box.y+.5)*T,28,'255,210,140',.5]);
+ if(byId.box) L.push([(byId.box.x+.5)*T,(byId.box.y+.5)*T,28,'255,210,140',.5]);
  if(S.zone==='market'){
-  L.push([(byId.stallW.x+.5)*T,(byId.stallW.y+.7)*T,S.shopOpen?80:34,'255,190,100',.8]);
-  if(S.garden>=2)L.push([(byId.planter.x+.5)*T,(byId.planter.y+.5)*T,36,'150,255,190',.8]);
   for(const o of O)if(o.k==='stall'&&S.stall[o.id])L.push([(o.x+.5)*T,o.y*T,34,'143,224,255',.7]);
+  if(S.shopOpen && byId.hooks) L.push([(byId.hooks.x+.5)*T,(byId.hooks.y+.5)*T,60,'255,200,120',.7]);
  }
- if(S.zone==='terrace'){for(const o of O)if(o.k==='tlamp'&&S.tl[o.id])L.push([(o.x+.5)*T,o.y*T,56,'255,210,140',.85]);if(S.litLine)L.push([(byId.radio.x+.5)*T,(byId.radio.y+.5)*T,44,'90,230,220',.8])}
- if(S.zone==='workshop'){for(const o of O)if(o.k==='npc')L.push([(o.x+.5)*T,(o.y+.5)*T,S.parts[({cog:'Servo',reel:'Core',hush:'Voice'})[o.id]]?46:20,'150,255,190',.7]);if(S.assembly)L.push([(byId.asm.x+.5)*T,(byId.asm.y+.5)*T,70,'143,227,136',.85])}
- if(S.zone==='archive'){L.push([(byId.flame.x+.5)*T,byId.flame.y*T,44,'255,170,90',.8]);if(S.route)for(let x=160;x<190;x+=5)L.push([x*T,14.5*T,22,'255,220,150',.6])}
- if(S.zone==='bunker'){L.push([(byId.term.x+.5)*T,(byId.term.y+.5)*T,S.term>=1?60:16,'90,230,220',.8]);for(const o of O)if(o.k==='layer'&&!o.hidden)L.push([(o.x+.5)*T,(o.y+.5)*T,38,'255,240,190',.9])}
- L.push([S.px,S.py,S.zone==='bunker'&&!S.fin?(S.humT>0?80:24):44,'180,220,255',.55]);
+ if(S.zone==='terrace'){
+  for(const o of O)if(o.k==='tlamp'&&S.lit&&S.lit[o.id])L.push([(o.x+.5)*T,o.y*T,56,'255,210,140',.85]);
+  if(S.broadcast && byId.radio) L.push([(byId.radio.x+.5)*T,(byId.radio.y+.5)*T,44,'90,230,220',.8]);
+ }
+ if(S.zone==='workshop'){
+  for(const o of O)if(o.k==='npc')L.push([(o.x+.5)*T,(o.y+.5)*T,30,'150,255,190',.5]);
+  if(fineParts()>=5 && byId.benchB) L.push([(byId.benchB.x+.5)*T,(byId.benchB.y+.5)*T,70,'143,227,136',.85]);
+ }
+ if(S.zone==='archive'){ if(byId.flame) L.push([(byId.flame.x+.5)*T,byId.flame.y*T,44,'255,170,90',.8]); if(S.route)for(let x=160;x<190;x+=5)L.push([x*T,14.5*T,22,'255,220,150',.6])}
+ if(S.zone==='bunker'){ if(byId.term) L.push([(byId.term.x+.5)*T,(byId.term.y+.5)*T,S.term>=1?60:16,'90,230,220',.8]); for(const o of O)if(o.k==='layer'&&!o.hidden)L.push([(o.x+.5)*T,(o.y+.5)*T,38,'255,240,190',.9])}
+ L.push([S.px,S.py,S.zone==='bunker'&&S.path==='fight'&&S.layers<3?(S.humT>0?80:24):44,'180,220,255',.55]);
  if(S.companion)L.push([S.cx2,S.cy2-4,26,'255,120,80',.8]);
  for(const r of S.ring)L.push([r.x,r.y,12+r.t*80,'120,240,230',.5*(1-r.t)]);
  return L;
@@ -1105,6 +1028,6 @@ COLS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.
 $('go').onclick=()=>{audioInit();S.on=1;S.name=($('nm').value.replace(/[<>&"'`]/g,'').trim()||'Den member');show('s-t',0);cv.focus();
  banner('Chapter 0 · Arrival');toast('WASD or arrows to move. E to interact. Tap H to hum, hold H to listen. J for your journal.')};
 
-window.__S=()=>S;window.__dbg={act,hum,listen,submitGate,nearest,tick:update,g:()=>G,blocked,tile,map,offerPage,comparePage,givePage,finalLetter,zoneAt,zoneAmbience};
+window.__S=()=>S;window.__dbg={act,hum,listen,submitGate,nearest,tick:update,g:()=>G,blocked,tile,map,offerPage,comparePage,givePage,finalLetter,zoneAt,zoneAmbience,O,byId,openGate,show,choose,readCard};
 })();
 </script></body></html>

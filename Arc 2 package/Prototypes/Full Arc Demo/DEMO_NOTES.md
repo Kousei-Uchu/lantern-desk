@@ -32,6 +32,20 @@ added because the normal objectives made the demo look oddly easy: the guided
 run shows the work behind each step while the objectives now point at clues
 rather than spell out every answer.
 
+## Structural alignment (patch 3.29, v1.6)
+
+This pass realigns the prototype's gameplay structure to `Musical Memories Arc 2- gameplay progression v1.6.md` (the playable authority). It is still a compressed, no-server prototype with simulated shared/outside behaviour.
+
+- **Ch0:** letter -> ALLEY door codeword -> alley chalk lamps first page -> simulated share opens Ballroom (v1.6 §3.1-3.4).
+- **Ch1:** lamp/chair/clock/radio/plant anomalies, simulated 2-player panel/24h gate, overnight edit, Bell keeps/compare page (v1.6 §4.2-4.7).
+- **Ch2:** Sorrel + tuning fork + 5-hook note-order puzzle (A C E E D C B A) reopens shop (v1.6 §5.5-5.7); 3 memory files are simulated outside finds; stall puzzles use v1.6 answers (Mox WICK, Ines TIE, Difty SALT THE WATER THEN SALT); gate = shop open + 3 stalls solved (v1.6 §5.8-5.10). Non-v1.6 planter/scrap/kit/Sprocket mechanics removed.
+- **Ch3:** radio broadcast (3 airings/day 05:00/13:00/21:00 UTC, 2 alternating versions, archived; OQ-34/35 decision noted) gives hidden line `SECOND BENCH GREEN LIGHT`; lamp relay lit in that glyph-letter order with out-of-turn flicker only; top-terrace terminal accepts the code; gate = relay complete + terminal accepted (v1.6 §6.0-6.2/6.5/6.10).
+- **Ch4:** five parts per v1.6 §7.3 (Energy Cell 2-4-1, Visor HEAR, Chest Plate 2&4/1&5, Ear Fins A/E, Music Box gift) with simulated waits; gate = all five built.
+- **Ch5:** Bell desk thoughts (v1.6 §8.4), map-scrap route, stance door (ledger not ending) (v1.6 §8.5-8.6).
+- **Ch6:** fog road 5 forks (v1.6 §9.1), restoration 3 slots + Sudalis interruption (v1.6 §9.6), maker-name unlock `SILAS CANTOR` (v1.6 §9.0/9.7), simulated 96h/Discord-ID vote, Help/Fight endings with 3 Fight layers (v1.6 §9.9-9.10).
+
+Still not 1:1 with every v1.6 line: outside puzzles/shared state/real-time waits/Discord IDs/Botkisser are simulated; some room/object/dialogue text is compressed; guided auto-demo is stubbed pending update. No [Draft]/[Awaiting OK] answers were invented.
+
 ## How it follows AGENTS.md and v1.6
 
 - **No tokens and no errands.** v1.6 section 5.8 says the tokens were removed
