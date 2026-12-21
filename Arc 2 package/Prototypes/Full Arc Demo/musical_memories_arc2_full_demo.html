@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>Musical Memories Arc 2: The Long Way Home</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="A self-contained, no-server design prototype of a browser ARG: one continuous world, a journal, sound, choices and two endings. Keyboard and touch controls. No external loads.">
+<meta name="description" content="A self-contained, no-server design prototype of a browser ARG: one continuous world, a journal, sound, choices and two endings. Keyboard and touch controls. Uses local audio files from the repo when available (falls back to synth).">
 <style>
 :root{--bg:#07080f;--pn:#111424;--p2:#1a1e35;--ln:#2b3052;--fg:#e9ebf7;--mu:#9aa0c0;--gold:#f2b866;--teal:#43d4c8;--rose:#ff6f91;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,sans-serif}
@@ -262,19 +262,43 @@ function fresh(){
 fresh();
 
 /* ---------- sound ---------- */
+const ABASE=(location.protocol==='file:'?'../../Audio/':'https://raw.githubusercontent.com/Kousei-Uchu/lantern-desk/main/Arc%202%20package/Audio/');
+const AF={
+  hum:ABASE+'Game Sounds/N hum ambient 40s.flac',
+  chime:ABASE+'Game Sounds/Chime.flac',
+  door:ABASE+'Game Sounds/Door unlatch.flac',
+  bell:ABASE+'Game Sounds/Counter bell.flac',
+  trap:ABASE+'Game Sounds/Trapdoor.flac',
+  radio:ABASE+'Game Sounds/Radio static loop.flac',
+  broadcast1:ABASE+'Broadcast/Broadcast 1 banister.mp3',
+  broadcast2:ABASE+'Broadcast/Broadcast 2 window.mp3',
+  song:ABASE+'Closing Song/Listen Close.mp3',
+  m1:ABASE+'01 Tuning the Dark.mp3',
+  m2:ABASE+'02 Under the Awning.mp3',
+  m3:ABASE+'03 Night Market Hum.mp3',
+  m4:ABASE+'04 Echo at Closing Time.mp3',
+  m5:ABASE+'05 Rain on Empty Stalls.mp3'
+};
+const AO={};
+function aget(name){ if(!AF[name]) return null; if(!AO[name]){ const a=new Audio(AF[name]); a.preload='auto'; AO[name]=a; } return AO[name]; }
+function sfx(name,{loop=false,vol=0.6,restart=true}={}){ if(!sound||!AF[name]) return null; try{ const a=aget(name); if(!a) return null; a.loop=!!loop; a.volume=vol; if(restart){ try{a.currentTime=0;}catch(e){} } const p=a.play(); if(p&&p.catch) p.catch(()=>{}); return a; }catch(e){ return null; } }
+function sfxStop(name){ const a=AO[name]; if(!a) return; try{ a.pause(); a.currentTime=0; }catch(e){} }
+function stopAllSfx(){ for(const k in AO) sfxStop(k); }
+let ambName=null;
+function setAmbience(name,vol=0.28){ if(ambName===name) return; if(ambName) sfxStop(ambName); ambName=name; if(name) sfx(name,{loop:true,vol,restart:true}); }
+
 function audioInit(){if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.5;mg.connect(ac.destination);
  const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
- const n=ac.createBufferSource();n.buffer=b;n.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=1000;const gg=ac.createGain();gg.gain.value=.035;n.connect(f);f.connect(gg);gg.connect(mg);n.start()}catch(e){ac=null}}
+ const n=ac.createBufferSource();n.buffer=b;n.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=1000;const gg=ac.createGain();gg.gain.value=.02;n.connect(f);f.connect(gg);gg.connect(mg);n.start(); setAmbience('hum',0.22);}catch(e){ac=null}}
 const note=(fq,t0=.0,dur=.5,type='triangle',vol=.14)=>{if(!ac||!sound||S.over)return;const o=ac.createOscillator(),e=ac.createGain(),t=ac.currentTime+t0;o.type=type;o.frequency.value=fq;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(vol,t+.03);e.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(e);e.connect(mg);o.start(t);o.stop(t+dur+.05)};
-const chime=()=>[784,988,1175].forEach((f,i)=>note(f,i*.09,.6,'sine',.07));
+const chime=()=>{ if(sfx('chime',{vol:0.55})) return; [784,988,1175].forEach((f,i)=>note(f,i*.09,.6,'sine',.07)); };
 const blip=()=>note(620,0,.07,'square',.04);
 const thud=()=>note(80,0,.25,'sine',.2);
 const MEL=[293.66,349.23,440,392,349.23,293.66];
 const playMel=()=>MEL.forEach((f,i)=>note(f,i*.5,.9,'triangle',.18));
 const playMel2=()=>[392,330,262,330,392,494].forEach((f,i)=>note(f,i*.5,.9,'triangle',.18));
 const WALTZ=[392,494,587,494,440,523,659,523,392,494,440,370];
-function music(dt){if(!S.on||S.over||!sound)return;S.mt-=dt;if(S.mt>0)return;const k=CHAPTERS.indexOf(S.zone);S.mt=.62+Math.max(0,k)*.1;S.beat=(S.beat+1)%12;if(Math.random()<Math.max(0,k)*.09)return;
- let f=WALTZ[S.beat]*(1+(Math.random()-.5)*.012*Math.max(0,k));if(k>=4)f*=.5;note(f,0,1.1,'sine',Math.max(.015,.07-Math.max(0,k)*.008));if(S.beat%6===0&&k<6)note(f/2,0,2.2,'triangle',.035)}
+function music(dt){if(!S.on||!sound)return; /* ambience handled by real audio loops; keep synth quiet */}
 
 /* ---------- ui helpers ---------- */
 const any=()=>document.querySelector('.sh.on');
@@ -288,7 +312,7 @@ function choose(l,h,op){$('cl').textContent=l;$('ch').innerHTML=h;const c=$('co'
 function journal(){if(!S.on||S.over||$('s-c').classList.contains('on'))return;const o=!$('s-j').classList.contains('on');if(o){
  $('jl').innerHTML=S.order.length?S.order.map(id=>{const edited=S.drift&&EDIT[id]&&!S.fix[id];return '<div class="en"><b>'+INFO[id].n+'</b>'+(edited?' <span class="df">does not match</span>':'')+'<br>'+hand(id)+(edited?'<br><small>was: '+INFO[id].t+'</small>':'')+'</div>'}).join(''):'<p>Nothing yet. Inspect something.</p>';
 }show('s-j',o);if(!o)cv.focus()}
-function openGate(i){if(S.gates[i])return;S.gates[i]=1;applyGates();chime();banner('Chapter '+(i+1)+' · '+NEXT[i]);toast('The way east opens onto '+NEXT[i]+'.')}
+function openGate(i){if(S.gates[i])return;S.gates[i]=1;applyGates();chime();sfx('door',{vol:0.55});banner('Chapter '+(i+1)+' · '+NEXT[i]);toast('The way east opens onto '+NEXT[i]+'.')}
 const fineParts=()=>Object.values(S.parts).filter(v=>v==='fine').length;
 const bodyText=()=>fineParts()>=2?'N sits up in a body that moves like it remembers being loved.':'N sits up in a body that creaks, and is slow, but is his.';
 
@@ -600,10 +624,13 @@ function radio(){
  if(!S.airArmed)return toast('Silent. The station stays off until the far gate opens.','Radio');
  if(S.airing<0&&!S.archives.length){
   const left=Math.max(0,Math.ceil(S.nextAir.p-S.t));
+  sfx('radio',{loop:true,vol:0.18});
   return toast('Static. Next airing in '+left+' seconds ('+AIR_HOURS[S.nextAir.i]+' UTC).','Radio');
  }
  const live=S.airing>=0;
  const body=live?AIR_TEXT[S.lastVersion-1]:S.archives.map(v=>'<div class="en"><b>Version '+v+' of 2</b><br>'+AIR_TEXT[v-1]+'</div>').join('');
+ sfx('radio',{loop:true,vol:0.16});
+ if(live) sfx(S.lastVersion===2?'broadcast2':'broadcast1',{vol:0.85});
  readCard('The station at the top of the rain',live?'Live · '+AIR_HOURS[S.airing]+' UTC · version '+S.lastVersion+' of 2':'The archive · both aired versions',
   body+'<br><br><small>The pauses hide a spectrogram line. Both versions are kept here.</small>');
  if(!S.broadcast){S.broadcast=1;
@@ -708,7 +735,7 @@ function restoreLayer(o){
  if(S.layers===3){S.letterReady=1;S.fin=2;byId.letter2.hidden=0;chime();setTimeout(()=>{if(S.on&&!S.over)toast('The world is loud and bright again. '+bodyText(),'Resolution')},2200)}
 }
 function finalLetter(){
- if(S.over)return;S.over=1;
+ if(S.over)return;S.over=1; sfxStop('radio'); sfxStop('broadcast1'); sfxStop('broadcast2'); sfx('song',{vol:0.75});
  readCard('The maker','A letter left on the table','“N is somewhere real now. I am sorry for what I built, and for what I forgot. The door is open. Whoever you are, you were here before. Thank you.”');
  setTimeout(finalCard,3600);
 }
@@ -864,8 +891,14 @@ function guideTick(dt){
 }
 
 /* ---------- update ---------- */
+function zoneAmbience(z){
+ const map={alley:'hum',ballroom:'hum',market:'m3',terrace:'m5',workshop:'m1',archive:'m2',bunker:'m4'};
+ setAmbience(map[z]||'hum', z==='market'?0.22:0.18);
+}
 function update(dt){
  if(S.on)S.t+=dt;
+ const zNow = zoneAt(S.px);
+ if(S.zone!==zNow){ S.zone=zNow; if(S.on&&sound) zoneAmbience(zNow); updateObjective(); }
  S.humT=Math.max(0,S.humT-dt);S.listenT=Math.max(0,S.listenT-dt);S.humCool=Math.max(0,S.humCool-dt);
  if(S.on&&!S.over&&S.airArmed){
   if(S.airing>=0&&S.t>=S.airUntil){S.airing=-1;S.nextAir=nextAiring();updateObjective()}
@@ -1053,7 +1086,7 @@ document.querySelectorAll('.pd button').forEach(b=>{const k=b.dataset.k,on=e=>{e
  b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(v=>b.addEventListener(v,off))});
 $('be').onclick=act;$('bj').onclick=journal;$('jx').onclick=journal;$('rx').onclick=()=>{show('s-rd',0);cv.focus()};
 $('bh').addEventListener('pointerdown',e=>{e.preventDefault();holdStart=performance.now()});['pointerup','pointerleave','pointercancel'].forEach(v=>$('bh').addEventListener(v,releaseHum));
-$('bs').onclick=e=>{sound=!sound;e.currentTarget.textContent=sound?'Sound on':'Sound off';if(mg)mg.gain.value=sound?.5:0};
+$('bs').onclick=e=>{sound=!sound;e.currentTarget.textContent=sound?'Sound on':'Sound off';if(mg)mg.gain.value=sound?.5:0; if(!sound){ stopAllSfx(); ambName=null; } else { zoneAmbience(S.zone||'alley'); }};
 $('gs').onclick=submitGate;
 const help=()=>show('s-h',1);$('b-help').onclick=help;$('b-help2').onclick=help;$('hx').onclick=()=>{show('s-h',0);cv.focus()};
 $('b-stuck').onclick=hintSheet;$('hn').onclick=nextHint;$('hxx').onclick=()=>{show('s-hint',0);cv.focus()};

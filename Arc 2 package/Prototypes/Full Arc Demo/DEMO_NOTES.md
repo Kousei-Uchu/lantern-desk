@@ -3,9 +3,11 @@
 A **new, standalone file** in this folder:
 `musical_memories_arc2_full_demo.html`.
 
-Open it directly in any modern browser. It is one HTML file with no external
-loads, no build step and no server. Everything is generated in the page
-(WebAudio tones, pixel canvas).
+Open it directly in any modern browser. It is one HTML file with no build step
+and no server. Visuals are generated in the page (pixel canvas). Audio uses
+local repo audio files from `Arc 2 package/Audio/` when present (ambience,
+chime/door sounds, broadcast, and closing song) and falls back to WebAudio
+tones if a file is missing.
 
 ## What it is
 
@@ -87,8 +89,9 @@ rather than spell out every answer.
   Redis or the Pi. No Botkisser file was touched.
 - The 18-second planter timer, airing countdowns and other waits were stepped
   by the harness, not timed in a browser.
-- Nobody has auditioned the generated tones; they are waypoint sounds only.
-  `make_music.py` and its rendered tracks were not touched.
+- Audio now points at local repo files under `Arc 2 package/Audio/` (ambience
+  loops, chime/door, broadcast, closing song) with synth fallback. Not
+  browser-auditioned; confirm paths/load behavior in a real browser.
 - No CSV rows, `README.md`, `README_FILE_INDEX.md` or Build Plan entry were
   changed. The index remains stale for this new folder, deliberately, because
   existing files were out of scope. The two prototype commits are on
