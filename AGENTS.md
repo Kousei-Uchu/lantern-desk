@@ -56,7 +56,9 @@ A plain folder of files that the "Lantern Desk" web app edits. It holds **design
 | `Arc 2 package/Prototypes/The Back Door/` | A playable one-file slice (about 200 lines, no external loads) covering most of chapter 1's gameplay. State lives in page variables only. |
 | `Arc 2 package/Audio/` | The audio set: music page tracks, closing song, game sounds, radio broadcast, and the scripts that render them (section 5). |
 | `Attachments/` | Uploaded files, including `Listen Close draft.mid`, the closing-song draft. |
-| `.lantern/`, `Apps Script Source/` | App bookkeeping. Do not hand-edit. |
+| `.lantern/` | App bookkeeping. Do not hand-edit. |
+| `Desk Source/Apps Script Source/` | Apps Script source copy. Do not hand-edit. |
+| `Desk Source/Vercel Port/` | Vercel/web port and local server (`node local-server.cjs`, `LOCAL_MODE=1`). |
 | `Archive/` | Superseded material kept for history. Not an authority. |
 
 ### Working in this repo

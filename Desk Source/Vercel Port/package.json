@@ -1,0 +1,11 @@
+{
+  "name": "lantern-vercel-port",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "local": "node local-server.cjs"
+  },
+  "dependencies": {
+    "@vercel/edge": "^1.2.1"
+  }
+}
