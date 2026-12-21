@@ -44,7 +44,12 @@ This pass realigns the prototype's gameplay structure to `Musical Memories Arc 2
 - **Ch5:** Bell desk thoughts (v1.6 §8.4), map-scrap route, stance door (ledger not ending) (v1.6 §8.5-8.6).
 - **Ch6:** fog road 5 forks (v1.6 §9.1), restoration 3 slots + Sudalis interruption (v1.6 §9.6), maker-name unlock `SILAS CANTOR` (v1.6 §9.0/9.7), simulated 96h/Discord-ID vote, Help/Fight endings with 3 Fight layers (v1.6 §9.9-9.10).
 
-Still not 1:1 with every v1.6 line: outside puzzles/shared state/real-time waits/Discord IDs/Botkisser are simulated; some room/object/dialogue text is compressed; guided auto-demo is stubbed pending update. No [Draft]/[Awaiting OK] answers were invented.
+Still not 1:1 with every v1.6 line: outside puzzles/shared state/real-time waits/Discord IDs/Botkisser are simulated; some room/object/dialogue text is compressed. No [Draft]/[Awaiting OK] answers were invented.
+
+## Guide modes (patch 3.30)
+
+- **Guide** (direction/objective): shows an on-screen arrow to the next target and the current objective. Can be toggled during normal play.
+- **Watch: Fight / Watch: Help**: auto-play demos that follow the v1.6-aligned structure (simulated outside/shared steps) to the corresponding ending.
 
 ## How it follows AGENTS.md and v1.6
 

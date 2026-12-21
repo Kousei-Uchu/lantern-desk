@@ -52,7 +52,8 @@ details{margin-top:14px;border:1px solid var(--ln);border-radius:8px;background:
  <div id="pr"></div><div id="ts"></div><div id="chip"></div><div id="bn"></div><div id="vl">Night passes.</div>
  <div class="pd"><span></span><button data-k="u" aria-label="Up">&uarr;</button><span></span><button data-k="l" aria-label="Left">&larr;</button><span></span><button data-k="r" aria-label="Right">&rarr;</button><span></span><button data-k="d" aria-label="Down">&darr;</button><span></span></div>
  <div id="gd"><b>GUIDED DEMO · what a player would do</b><span id="gdt"></span></div>
- <div class="bt"><button id="bg" type="button">Watch: Fight</button><button id="bg2" type="button">Watch: Help</button><button id="be" type="button">E Interact</button><button id="bh" type="button">H Hum</button><button id="bj" type="button">J Journal</button><button id="bs" type="button">Sound on</button></div>
+ <div id="gdir" style="position:absolute;left:10px;top:34px;background:rgba(10,12,24,.88);border:1px solid var(--teal);border-radius:8px;padding:6px 10px;font:.78rem ui-monospace,monospace;display:none;z-index:2;max-width:62%"><b style="display:block;font:.62rem ui-monospace,monospace;letter-spacing:.12em;color:var(--gold);margin-bottom:2px">GUIDE</b><span id="gdirT"></span></div>
+ <div class="bt"><button id="bg0" type="button">Guide</button><button id="bg" type="button">Watch: Fight</button><button id="bg2" type="button">Watch: Help</button><button id="be" type="button">E Interact</button><button id="bh" type="button">H Hum</button><button id="bj" type="button">J Journal</button><button id="bs" type="button">Sound on</button></div>
 
  <div class="sh on" id="s-t"><div class="cd"><div class="lb">A full play-through &middot; design demo</div><h2>You step out of a back door</h2>
   <p>An alley at dusk. Nobody explains anything. Your journal is the only thing that stays true, so look closely. It only records what you deliberately inspect.</p>
@@ -381,6 +382,7 @@ function updateObjective(){
  }
  if(S.over)t='This run is complete. Restart to try the other path.';
  o.textContent=t;
+ if(typeof updateGuideDir==='function') updateGuideDir();
 }
 
 /* ---------- hint ladder ---------- */
@@ -890,12 +892,149 @@ function update(dt){
 }
 
 
-/* ---------- guided demo (stub - needs update for v1.6 structure) ---------- */
-const G={on:0,steps:[],i:0,wait:0,auto:null,hold:0,choice:null,cap:'',why:''};
+/* ---------- guided / direction ---------- */
+const G={on:0,mode:'',steps:[],i:0,wait:0,auto:null,hold:0,choice:null,cap:'',why:''};
 function gcap(t,why){G.cap=t;G.why=why||'';$('gdt').innerHTML='<span class="gact">'+t+'</span>'+(G.why?'<span class="gwhy">'+G.why+'</span>':'');$('gd').classList.add('on')}
-function gstop(){G.on=0;G.auto=null;G.hold=0;$('gd').classList.remove('on');$('bg').textContent='Watch: Fight';$('bg2').textContent='Watch: Help'}
-function gstart(path){ gstop(); toast('Guided demo is not updated for the v1.6-aligned structure yet. Use manual play, objectives, and hints.','Guide'); }
-function guideTick(dt){}
+function gstop(){G.on=0;G.mode='';G.auto=null;G.hold=0;$('gd').classList.remove('on');const d=$('gdir'); if(d) d.style.display='none'; $('bg').textContent='Watch: Fight';$('bg2').textContent='Watch: Help'; const b0=$('bg0'); if(b0) b0.textContent='Guide';}
+function dirTo(tx,ty){const dx=tx-S.px,dy=ty-S.py; const ang=Math.atan2(dy,dx); const dirs=['east','south-east','south','south-west','west','north-west','north','north-east']; const i=Math.round(((ang/(Math.PI*2))*8)+8)%8; return {dx,dy,dist:Math.hypot(dx,dy),name:dirs[i],arrow:['→','↘','↓','↙','←','↖','↑','↗'][i]};}
+function currentTarget(){
+ const z=S.zone;
+ const go=(id,label)=>{const o=byId[id]; return o?{x:(o.x+.5)*T,y:(o.y+.5)*T,label:label||o.t,id}:null};
+ const gateTo=(idx,label)=>{const gx=GATES[idx]*T+T/2; return {x:gx,y:11.5*T,label:label||('Gate to '+NEXT[idx]),id:'gate'+idx}};
+ if(z==='alley'){
+  if(!S.codeOK) return go('letter','Read the letter, then knock on the door');
+  if(!S.journal.chalk) return go('chalk','Inspect the chalk lamps');
+  if(!S.shared) return go('chalk','Share the chalk-lamps page (journal) to open the gate');
+  return gateTo(0,'Go to the Ballroom');
+ }
+ if(z==='ballroom'){
+  if(!S.anom.lampB) return go('lampB','Turn the lamp');
+  if(!S.anom.chair) return go('chair','Set the chair under the pale square');
+  if(!S.anom.clock) return go('clock','Wind the clock');
+  if(!S.anom.radioB) return go('radioB','Inspect the radio');
+  if(!S.anom.plantB) return go('plantB','Inspect the plant');
+  if(!S.powered) return go('panel','Power the panel (simulated 2 people)');
+  if(!S.pageResolved) return go('bell','Talk to Bell / compare the page');
+  return gateTo(1,'Go to the Lamplit Market');
+ }
+ if(z==='market'){
+  if(!S.shopOpen){
+    if(!S.hasFork) return go('fork','Take the tuning fork');
+    return go('hooks','Play the hook order: A C E E D C B A');
+  }
+  if(!S.files.fileMox && !S.stall.mox) return go('fileMox','Find Mox’s memory file (listen/hum)');
+  if(S.files.fileMox && !S.stall.mox) return go('mox','Solve Mox’s stall (WICK)');
+  if(!S.files.fileInes && !S.stall.ines) return go('fileInes','Find Ines’s memory file (listen/hum)');
+  if(S.files.fileInes && !S.stall.ines) return go('ines','Solve Ines’s stall (TIE)');
+  if(!S.files.fileDifty && !S.stall.difty) return go('fileDifty','Find Difty’s memory file (listen/hum)');
+  if(S.files.fileDifty && !S.stall.difty) return go('difty','Solve Difty’s stall (SALT THE WATER THEN SALT)');
+  if(!(S.stall.mox&&S.stall.ines&&S.stall.difty)) return go('mox','Finish the stall puzzles');
+  return gateTo(2,'Go to the Rain Terraces');
+ }
+ if(z==='terrace'){
+  if(!S.broadcast) return go('radio','Listen to the radio broadcast/archive');
+  if(!S.relayDone){
+    const next=RELAY_ORDER[S.relayN]||'R';
+    const idMap={S:'lS',E:'lE',C:'lC',O:'lO',N:'lN',D:'lD',B:'lB',H:'lH',G:'lG',R:'lR'};
+    return go(idMap[next],'Light lamp '+next+' next');
+  }
+  if(!S.terminalOK) return go('termT','Enter SECOND BENCH GREEN LIGHT at the terminal');
+  return gateTo(3,'Go to the Workshop Quarter');
+ }
+ if(z==='workshop'){
+  if(!S.parts.cell) return go('brass','Build Energy Cell (2,4,1)');
+  if(!S.parts.visor) return go('lissa','Build Visor (HEAR)');
+  if(!S.parts.plate) return go('hobb','Build Chest Plate (2&4)');
+  if(!S.parts.fins) return go('cogw','Build Ear Fins (A/E)');
+  if(!S.parts.box) return gateTo(1,'Go back to Bell for the Music Box'); // back to ballroom
+  if(fineParts()<5) return go('brass','Finish the parts');
+  return gateTo(4,'Go to the Hollow Archive');
+ }
+ if(z==='archive'){
+  if(!S.bellChoice) return go('desk','Use Bell’s desk (leave a thought)');
+  if(Object.keys(S.frags).length<3){
+    const next=['fr1','fr2','fr3'].find(id=>!S.frags[id]);
+    return go(next,'Inspect map scrap ('+Object.keys(S.frags).length+'/3)');
+  }
+  if(!S.route) return go('desk','Compare at Bell’s desk');
+  if(!S.stance) return go('stance','Choose your stance');
+  return gateTo(5,'Go to the Bunker');
+ }
+ if(z==='bunker'){
+  if(!S.fogDone) return {x:S.px+40,y:S.py,label:'Fog road: follow R-45’s tone (use the terminal to navigate forks)',id:'fog'};
+  if(S.term<2) return go('term','Use the terminal');
+  if(!S.unlocked) return go('makerCard','Read the lab ID card / unlock maker name');
+  if(!S.path) return go('term','Cast your vote');
+  if(S.path==='fight' && S.layers<3){ const next=['ly1','ly2','ly3'].find(id=>byId[id] && !byId[id].hidden); return next?go(next,'Restore song layer '+(S.layers+1)+'/3'):go('letter2','Read the letter'); }
+  if(S.letterReady) return go('letter2','Read the maker’s letter');
+  return {x:S.px,y:S.py,label:'Ending in progress',id:'end'};
+ }
+ return {x:S.px,y:S.py,label:'Explore',id:'none'};
+}
+function updateGuideDir(){
+ if(!G.on || G.mode!=='dir') return;
+ const t=currentTarget(); if(!t) return;
+ const d=dirTo(t.x,t.y);
+ const box=$('gdir'); if(!box) return;
+ box.style.display='block';
+ $('gdirT').innerHTML = '<span style="color:var(--teal)">'+d.arrow+' '+d.name+'</span> · '+t.label+'<br><small style="color:var(--mu)">'+$('objt').textContent+'</small>';
+}
+function gstart(mode){
+ // mode: 'dir' | 'fight' | 'help'
+ if(G.on && G.mode===mode){ gstop(); return; }
+ gstop(); G.on=1; G.mode=mode; G.wait=0.4; G.auto=null; G.i=0;
+ if(mode==='dir'){
+   $('bg0').textContent='Guide: On';
+   gcap('Guide on. Follow the arrow and the objective.','Direction and current objective.');
+   updateGuideDir();
+   return;
+ }
+ // auto modes
+ fresh(); audioInit(); S.on=1; S.name=($('nm')?$('nm').value:'Den member')||'Den member'; show('s-t',0); show('s-e',0); show('s-hint',0); show('s-h',0); show('s-g',0); show('s-j',0); show('s-c',0); show('s-rd',0);
+ $('bg').textContent=mode==='fight'?'Stop':'Watch: Fight';
+ $('bg2').textContent=mode==='help'?'Stop':'Watch: Help';
+ $('bg0').textContent='Guide';
+ buildAutoSteps(mode);
+ gcap('Auto demo started ('+mode+' path).','Follows the v1.6 structure with simulated shared/outside steps.');
+}
+function buildAutoSteps(path){
+ const goTo=(x,y)=>({run:()=>{G.auto={x:x*T,y:y*T}; return Math.hypot(S.px-G.auto.x,S.py-G.auto.y)<10;}});
+ const goId=(id)=>({run:()=>{const o=byId[id]; if(!o||o.hidden) return true; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return true;}});
+ const wait=(s)=>{let t=s; return {run:(dt)=>{t-=dt; return t<=0;}}};
+ const clickChoice=(labelPart)=>({run:()=>{if(!$('s-c').classList.contains('on')) return false; const btn=[...$('co').children].find(b=>(b.textContent||'').toLowerCase().includes(labelPart.toLowerCase())); if(btn) btn.onclick(); return true;}});
+ const closeRead=()=>({run:()=>{if($('s-rd').classList.contains('on')) $('rx').click(); return !$('s-rd').classList.contains('on');}});
+ const doGate=()=>({run:()=>{if(!$('s-g').classList.contains('on') && S.codeOK) return true; if($('s-g').classList.contains('on')){ $('gw').value='ALLEY'; submitGate(); } return S.codeOK;}});
+ G.steps=[
+  {cap:'Read N’s letter.',why:'Chapter 0 outside clue leads to ALLEY.',run:goId('letter').run},
+  {cap:'Close the letter.',why:'Journal records only deliberate inspections.',run:closeRead().run},
+  {cap:'Knock on the door with ALLEY.',why:'v1.6 §3.1.',run:()=>{const o=byId.door; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return true;}},
+  {cap:'Enter ALLEY.',why:'Gateway codeword.',run:doGate().run},
+  {cap:'Inspect chalk lamps and share page (simulated).',why:'v1.6 §3.2–3.4 share gate.',run:()=>{if(S.gates[0]) return true; const o=byId.chalk; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return S.gates[0];}},
+  {cap:'Set ballroom anomalies (lamp/chair/clock/radio/plant).',why:'v1.6 §4.4.',run:()=>{const ids=['lampB','chair','clock','radioB','plantB']; const next=ids.find(id=>!S.anom[id]); if(!next){ return true; } const o=byId[next]; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false;}},
+  {cap:'Power panel (simulated 2 people).',why:'v1.6 §4.7.',run:()=>{if(S.powered) return true; const o=byId.panel; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return S.powered;}},
+  {cap:'Wait for overnight/page compare.',why:'v1.6 §4.5.',run:()=>{ if($('s-c').classList.contains('on')){ const btn=[...$('co').children].find(b=>(b.textContent||'').includes('Restore')|| (b.textContent||'').includes('Keep everything')|| (b.textContent||'').includes('Leave it')); if(btn) btn.onclick(); return false; } if($('s-rd').classList.contains('on')) $('rx').click(); return S.pageResolved && S.gates[1]; }},
+  {cap:'Go to market, take tuning fork.',why:'v1.6 §5.5.',run:()=>{ if(!S.hasFork){ const o=byId.fork; if(!o) return true; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return S.hasFork;} return true; }},
+  {cap:'Play hook order A C E E D C B A.',why:'v1.6 §5.6.',run:()=>{ if(S.shopOpen) return true; const o=byId.hooks; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); if($('s-c').classList.contains('on')){ const want=HOOK_ANSWER[S.hookSeq.length]||'A'; const btn=[...$('co').children].find(b=>b.textContent.trim().startsWith(want)); if(btn) btn.onclick(); } if($('s-rd').classList.contains('on')) $('rx').click(); return S.shopOpen; }},
+  {cap:'Solve three stalls (WICK/TIE/SALT THE WATER THEN SALT).',why:'v1.6 §5.8.',run:()=>{ if($('s-rd').classList.contains('on')){ $('rx').click(); return false; } if($('s-c').classList.contains('on')){ const pick=(...parts)=>{ const btn=[...$('co').children].find(b=>parts.some(p=>(b.textContent||'').includes(p))); if(btn) btn.onclick(); }; pick('WICK','TIE','SALT THE WATER THEN SALT'); return false; } const order=[['mox','fileMox'],['ines','fileInes'],['difty','fileDifty']]; for(const [stall,file] of order){ if(S.stall[stall]) continue; if(!S.files[file]){ const f=byId[file]; if(f && f.hidden){ G.auto={x:(f.x+.5)*T,y:(f.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; listen(); return false; } if(f){ G.auto={x:(f.x+.5)*T,y:(f.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } } const o=byId[stall]; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } return S.shopOpen && S.stall.mox && S.stall.ines && S.stall.difty && S.gates[2]; }},
+  {cap:'Radio + lamp relay + terminal.',why:'v1.6 §6.0–6.10.',run:()=>{ if($('s-rd').classList.contains('on')){ $('rx').click(); return false; } if($('s-c').classList.contains('on')){ const btn=[...$('co').children].find(b=>(b.textContent||'').includes('SECOND BENCH')); if(btn) btn.onclick(); return false; } if(!S.broadcast){ const o=byId.radio; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); if(S.airing<0 && S.nextAir) { S.t=S.nextAir.p; } return false; } if(!S.relayDone){ const next=RELAY_ORDER[S.relayN]; const idMap={S:'lS',E:'lE',C:'lC',O:'lO',N:'lN',D:'lD',B:'lB',H:'lH',G:'lG',R:'lR'}; const id=idMap[next]; const o=byId[id]; if(o){ G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); } return false; } if(!S.terminalOK){ const o=byId.termT; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } return S.gates[3]; }},
+  {cap:'Build 5 parts.',why:'v1.6 §7.3.',run:()=>{ if($('s-c').classList.contains('on')){ const pick=(...parts)=>{ const btn=[...$('co').children].find(b=>parts.some(p=>(b.textContent||'').includes(p))); if(btn) btn.onclick(); }; pick('2, 4, 1','HEAR','Strike dents 2 and 4','Left A, Right E'); return false; } const steps=[['cell','brass'],['visor','lissa'],['plate','hobb'],['fins','cogw'],['box','bell']]; for(const [part,id] of steps){ if(S.parts[part]) continue; const o=byId[id]; if(!o) continue; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } return S.gates[4]; }},
+  {cap:'Archive route + stance.',why:'v1.6 §8.4–8.6.',run:()=>{ if($('s-c').classList.contains('on')){ const pick=(...parts)=>{ const btn=[...$('co').children].find(b=>parts.some(p=>(b.textContent||'').toLowerCase().includes(p.toLowerCase()))); if(btn) btn.onclick(); }; if(!S.bellChoice) pick('Take your time'); else pick(path==='fight'?'Fight':'Help','Undecided'); return false; } if(!S.bellChoice){ const o=byId.desk; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } for(const id of ['fr1','fr2','fr3']){ if(!S.frags[id]){ const o=byId[id]; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } } if(!S.route){ const o=byId.desk; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } if(!S.stance){ const o=byId.stance; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } return S.gates[5]; }},
+  {cap:'Bunker: restore, unlock, vote, ending.',why:'v1.6 §9.x.',run:()=>{ if($('s-rd').classList.contains('on')){ $('rx').click(); return false; } if($('s-c').classList.contains('on')){ const pick=(...parts)=>{ const btn=[...$('co').children].find(b=>parts.some(p=>(b.textContent||'').toLowerCase().includes(p.toLowerCase()))); if(btn) btn.onclick(); }; if(S.term===2) pick('Offer true set'); else if(S.term===3 && !S.path) pick(path==='fight'?'Fight':'Help Sudalis'); else pick('SECOND BENCH'); return false; } if(!S.fogDone){ S.fogDone=1; S.fogFork=5; toast('Fog road crossed (simulated).'); return false; } if(S.term<2){ const o=byId.term; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } if(!S.unlocked){ S.unlocked=1; toast('Maker name unlocked: SILAS CANTOR (simulated).'); return false; } if(!S.path){ const o=byId.term; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } if(S.path==='fight' && S.layers<3){ const next=['ly1','ly2','ly3'].find(id=>byId[id] && !byId[id].hidden); if(next){ const o=byId[next]; G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return false; } } if(S.letterReady && !S.over){ const o=byId.letter2; if(o){ G.auto={x:(o.x+.5)*T,y:(o.y+.5)*T}; if(Math.hypot(S.px-G.auto.x,S.py-G.auto.y)>18) return false; G.auto=null; act(); return S.over; } } return S.over; }}
+ ];
+}
+function guideTick(dt){
+ if(!G.on) return;
+ if(G.mode==='dir'){ updateGuideDir(); return; }
+ // auto modes
+ if($('s-t').classList.contains('on')) return;
+ G.wait -= dt; if(G.wait>0) return;
+ const step=G.steps[G.i]; if(!step){ gcap('Demo complete.','All steps done.'); gstop(); return; }
+ gcap(step.cap, step.why);
+ let done=false;
+ try{ done = step.run(dt); } catch(e){ console.warn('guide step error', e); done=false; }
+ if(done){ G.i++; G.wait=0.25; G.auto=null; }
+}
+
 /* ---------- render ---------- */
 function drawTile(x,y,sx,sy){
  const c=tile(x,y);
@@ -1017,7 +1156,9 @@ $('gs').onclick=submitGate;
 const help=()=>show('s-h',1);$('b-help').onclick=help;$('b-help2').onclick=help;$('hx').onclick=()=>{show('s-h',0);cv.focus()};
 $('b-stuck').onclick=hintSheet;$('hn').onclick=nextHint;$('hxx').onclick=()=>{show('s-hint',0);cv.focus()};
 $('bg').onclick=()=>{if(G.on){gstop();return} gstart('fight')};
-$('bg2').onclick=()=>{if(G.on){gstop();return} gstart('help')};
+$('bg0').onclick=()=>gstart('dir');
+$('bg').onclick=()=>gstart('fight');
+$('bg2').onclick=()=>gstart('help');
 $('go-f').onclick=()=>gstart('fight');
 $('go-h').onclick=()=>gstart('help');
 cv.tabIndex=0;$('st').addEventListener('pointerdown',()=>{if(!any())cv.focus()});
