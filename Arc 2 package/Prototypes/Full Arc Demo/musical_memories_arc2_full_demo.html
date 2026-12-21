@@ -242,6 +242,7 @@ const jtext=id=>(S.drift&&EDIT[id]&&!S.fix[id])?EDIT[id]:((INFO[id]||{}).t||'');
 /* ---------- state ---------- */
 let S,col='#43d4c8',keys={},holdStart=0,toastT=0,bnT=0,ac=null,mg=null,sound=true;
 function fresh(){
+ try{ stopAllSfx(); ambName=null; }catch(e){}
  S={on:0,name:'Den member',t:0,px:4.5*T,py:11.5*T,fx:1,cx:0,cy:0,zone:'alley',gates:[0,0,0,0,0,0],
   journal:{},order:[],fix:{},drift:0,
   codeOK:0,woke:0,tag:0,companion:0,cx2:5*T,cy2:11.5*T,hop:0,
@@ -287,9 +288,13 @@ function stopAllSfx(){ for(const k in AO) sfxStop(k); }
 let ambName=null;
 function setAmbience(name,vol=0.28){ if(ambName===name) return; if(ambName) sfxStop(ambName); ambName=name; if(name) sfx(name,{loop:true,vol,restart:true}); }
 
-function audioInit(){if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.5;mg.connect(ac.destination);
- const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
- const n=ac.createBufferSource();n.buffer=b;n.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=1000;const gg=ac.createGain();gg.gain.value=.02;n.connect(f);f.connect(gg);gg.connect(mg);n.start(); setAmbience('hum',0.22);}catch(e){ac=null}}
+function audioInit(){try{
+ if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=sound?.5:0;mg.connect(ac.destination);
+  const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const n=ac.createBufferSource();n.buffer=b;n.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=1000;const gg=ac.createGain();gg.gain.value=.02;n.connect(f);f.connect(gg);gg.connect(mg);n.start();}
+ if(mg) mg.gain.value=sound?.5:0;
+ if(sound) setAmbience('hum',0.22);
+}catch(e){ /* keep going with file audio even if WebAudio fails */ }}
 const note=(fq,t0=.0,dur=.5,type='triangle',vol=.14)=>{if(!ac||!sound||S.over)return;const o=ac.createOscillator(),e=ac.createGain(),t=ac.currentTime+t0;o.type=type;o.frequency.value=fq;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(vol,t+.03);e.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(e);e.connect(mg);o.start(t);o.stop(t+dur+.05)};
 const chime=()=>{ if(sfx('chime',{vol:0.55})) return; [784,988,1175].forEach((f,i)=>note(f,i*.09,.6,'sine',.07)); };
 const blip=()=>note(620,0,.07,'square',.04);
@@ -624,7 +629,7 @@ function radio(){
  if(!S.airArmed)return toast('Silent. The station stays off until the far gate opens.','Radio');
  if(S.airing<0&&!S.archives.length){
   const left=Math.max(0,Math.ceil(S.nextAir.p-S.t));
-  sfx('radio',{loop:true,vol:0.18});
+  sfx('radio',{loop:false,vol:0.18});
   return toast('Static. Next airing in '+left+' seconds ('+AIR_HOURS[S.nextAir.i]+' UTC).','Radio');
  }
  const live=S.airing>=0;
@@ -735,7 +740,7 @@ function restoreLayer(o){
  if(S.layers===3){S.letterReady=1;S.fin=2;byId.letter2.hidden=0;chime();setTimeout(()=>{if(S.on&&!S.over)toast('The world is loud and bright again. '+bodyText(),'Resolution')},2200)}
 }
 function finalLetter(){
- if(S.over)return;S.over=1; sfxStop('radio'); sfxStop('broadcast1'); sfxStop('broadcast2'); sfx('song',{vol:0.75});
+ if(S.over)return;S.over=1; if(ambName){ sfxStop(ambName); ambName=null; } sfxStop('radio'); sfxStop('broadcast1'); sfxStop('broadcast2'); if(sound) sfx('song',{vol:0.75});
  readCard('The maker','A letter left on the table','“N is somewhere real now. I am sorry for what I built, and for what I forgot. The door is open. Whoever you are, you were here before. Thank you.”');
  setTimeout(finalCard,3600);
 }
@@ -897,11 +902,9 @@ function zoneAmbience(z){
 }
 function update(dt){
  if(S.on)S.t+=dt;
- const zNow = zoneAt(S.px);
- if(S.zone!==zNow){ S.zone=zNow; if(S.on&&sound) zoneAmbience(zNow); updateObjective(); }
  S.humT=Math.max(0,S.humT-dt);S.listenT=Math.max(0,S.listenT-dt);S.humCool=Math.max(0,S.humCool-dt);
  if(S.on&&!S.over&&S.airArmed){
-  if(S.airing>=0&&S.t>=S.airUntil){S.airing=-1;S.nextAir=nextAiring();updateObjective()}
+  if(S.airing>=0&&S.t>=S.airUntil){S.airing=-1;S.nextAir=nextAiring();sfxStop('broadcast1');sfxStop('broadcast2');sfxStop('radio');updateObjective()}
   else if(S.airing<0&&S.nextAir&&S.t>=S.nextAir.p){
    S.airing=S.nextAir.i;S.lastVersion=(S.airCount%2)+1;S.airCount++;
    if(!S.archives.includes(S.lastVersion))S.archives.push(S.lastVersion);
@@ -960,7 +963,7 @@ function update(dt){
  if(dx||dy){const l=Math.hypot(dx,dy);dx/=l;dy/=l;if(Math.abs(dx)>=Math.abs(dy))S.fx=Math.sign(dx);const sp=(G.on&&G.auto?110:58)*dt;
   if(!blocked(S.px+dx*sp,S.py))S.px+=dx*sp;if(!blocked(S.px,S.py+dy*sp))S.py+=dy*sp}
  const tx=Math.floor(S.px/T),z=zoneAt(tx);
- if(z!==S.zone){S.zone=z;banner('Chapter '+CHAPTERS.indexOf(z)+' · '+TITLES[CHAPTERS.indexOf(z)]);updateObjective()}
+ if(z!==S.zone){S.zone=z; if(S.on&&sound) zoneAmbience(z); banner('Chapter '+CHAPTERS.indexOf(z)+' · '+TITLES[CHAPTERS.indexOf(z)]);updateObjective()}
  const a=nearest(),pr=$('pr');
  if(a){pr.innerHTML='<kbd>E</kbd> '+(VERB[a.k]||'Inspect')+(a.k==='npc'?'':' · '+a.t);pr.classList.add('on')}else pr.classList.remove('on');
  if(S.companion){let tx2=S.px-S.fx*14,ty2=S.py+4;if(S.hop>0){tx2=S.px;ty2=S.py+8}
@@ -1102,6 +1105,6 @@ COLS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.
 $('go').onclick=()=>{audioInit();S.on=1;S.name=($('nm').value.replace(/[<>&"'`]/g,'').trim()||'Den member');show('s-t',0);cv.focus();
  banner('Chapter 0 · Arrival');toast('WASD or arrows to move. E to interact. Tap H to hum, hold H to listen. J for your journal.')};
 
-window.__S=()=>S;window.__dbg={act,hum,listen,submitGate,nearest,tick:update,g:()=>G,blocked,tile,map};
+window.__S=()=>S;window.__dbg={act,hum,listen,submitGate,nearest,tick:update,g:()=>G,blocked,tile,map,offerPage,comparePage,givePage,finalLetter,zoneAt,zoneAmbience};
 })();
 </script></body></html>
