@@ -1,4 +1,4 @@
-"""Render the Tuner's closing song, "Listen Close" (gameplay progression v1.6, section 5.7).
+"""Render the Tuner's closing song, "Listen Close" (gameplay progression v1.7, section 5.7).
 
 Needs: python3, numpy, scipy, mido, ffmpeg (with libmp3lame). Run from the repository root:
     python3 "Arc 2 package/Audio/make_song.py"
@@ -10,7 +10,7 @@ Output, in "Arc 2 package/Audio/Closing Song/":
     Listen Close lyric timing.json    every line and word with its start time, for the on-screen lyrics
 
 The melody, accompaniment and timing are read from Attachments/Listen Close draft.mid, so the song
-follows the draft exactly (about 72 seconds). The lyric lines are checked against the lyrics in v1.6.
+follows the draft exactly (about 94 seconds with the tail). The lyric lines are checked against the lyrics in v1.7.
 The voice is a sung stem when one exists, first choice "Listen Close vocal stem (SoulX).flac" from make_vocal_soulx.py
 (SoulX-Singer, run on a GPU), then "Listen Close vocal stem (DiffSinger).flac" from
 make_vocal_ds.py (a neural singing-voice model), then "Listen Close vocal stem.flac" from make_vocal.py (a speech
@@ -32,7 +32,7 @@ from scipy.io import wavfile
 from make_music import MIDI, ROOT, SR, Mix, bandpass, hum, hz, lowpass, pad, piano, reverb, reseed, rng
 
 OUT = Path(__file__).resolve().parent / "Closing Song"
-SCRIPT = ROOT / "Arc 2 package" / "Story" / "Musical Memories Arc 2- gameplay progression v1.6.md"
+SCRIPT = ROOT / "Arc 2 package" / "Story" / "Musical Memories Arc 2- gameplay progression v1.7.md"
 JOIN_FIX = {"stallcloths": "stall-cloths"}  # the one real hyphen in the lyrics
 
 VOWELS = {  # (centre Hz, gain, bandwidth Hz)
@@ -112,13 +112,13 @@ def lyric_lines(mel):
 
 
 def check_against_script(lines):
-    """The generated lines must match the lyric block in v1.6 section 5.7."""
+    """The generated lines must match the lyric block in v1.7 section 5.7."""
     text = SCRIPT.read_text(encoding="utf-8")
-    block = text.split("original lyrics from v4.0:")[1].split("About 72 seconds")[0]
+    block = text.split("original lyrics from v4.0:")[1].split("About 94 seconds")[0]
     want = [re.sub(r"[^a-z' -]", "", ln[1:].strip().lower()) for ln in block.splitlines()
             if ln.startswith(">") and ln[1:].strip()]
     got = [re.sub(r"[^a-z' -]", "", " ".join(w["w"] for w in ln["words"]).lower()) for ln in lines]
-    assert want == got, f"lyrics differ from v1.6:\n{want}\n{got}"
+    assert want == got, f"lyrics differ from v1.7:\n{want}\n{got}"
 
 
 def brighten(x):
@@ -239,7 +239,7 @@ def main():
             "note": "Times are seconds from the start of the file."}
     (OUT / "Listen Close lyric timing.json").write_text(
         json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("lyrics match v1.6:", len(lines), "lines")
+    print("lyrics match v1.7:", len(lines), "lines")
 
 
 if __name__ == "__main__":

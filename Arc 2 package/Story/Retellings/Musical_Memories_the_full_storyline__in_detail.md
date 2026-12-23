@@ -376,7 +376,7 @@ This scene is the lesson of the design: keeping a memory is different from forci
 
 **The gate: three places agree.** Several players’ pinned journals must agree on the three places and their bearings. “Several” scales from 2 to 5 players and is never shown. Pinned pages count even when their owners are away, so a quiet server can reach it. The map’s cross glows and becomes a door icon, and beyond the Archive the sky thickens into pale fog. R-45 says, “Fog. I will lead. You listen.”
 
-**Sudalis in this chapter.** His edits now happen mid-sentence, and his notes begin to speak to the Den as a group: “You have been very busy. I only wanted things to be quieter,” “Whatever you decide about her pages, I only ever did what she asked,” and “If something hurts, put it down.” That last line is the only place he uses the word “hurt,” and it comes in a warning, not a record. It is meant to land.
+**Sudalis in this chapter.** His edits now happen mid-sentence, and his notes begin to speak to the Den as a group: “You have been very busy. I only wanted things to be quieter,” “Whatever you decide about her pages, I only ever did what she asked,” and “If something hurts, put it down.” That last line (`SUD-010`) uses the word “hurt,” which the script’s own consistency table says his notes avoid. The sources disagree, and the question is open (OQ-37).
 
 ### Chapter 6: Static Fog and the Bunker
 
@@ -510,8 +510,8 @@ Arc 3 finishes the series and leaves no door open. It is a plan with decisions o
 
 - The exact words Sudalis says when he is heard, and the day-by-day schedule of Arc 3.
 - Arc 3’s title and the puzzle techniques it will reuse.
-- Gameplay progression v1.6 still says the closing song runs about 72 seconds with a soft voice, but the current render is about 94 seconds in an eSpeak robot voice. The fix is on the list for v1.7.
-- Where and when players learn that the Arc 1 memories were the Maker’s. Gameplay progression v1.6 has no scene for it, so it needs placing in the maker reveal, the sixth drawer recordings in Arc 3, or both. It also needs a decision on what exactly Sudalis changed, for example who the memories were about and which hurts he reassigned, within the non-graphic rule.
+- The closing song runs about 94 seconds in an eSpeak robot voice, a stand-in for a human singer. Gameplay progression v1.7 records this (v1.6 said about 72 seconds and a soft voice).
+- Where and when players learn that the Arc 1 memories were the Maker’s. Gameplay progression v1.7 records the decision but has no scene for it, so it needs placing in the maker reveal, the sixth drawer recordings in Arc 3, or both. It also needs a decision on what exactly Sudalis changed (OQ-36), for example who the memories were about and which hurts he reassigned, within the non-graphic rule.
 - Draft items in chapters 4 to 6 marked as such in the sources, such as the Ear Fins answer (left A, right E), the second maker and Sudalis planted cards and the notes SUD-021 to SUD-023.
 
 **The calendar at a typical pace.** Day 0 is Thursday 24 December 2026 at 13:00 UTC.

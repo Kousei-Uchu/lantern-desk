@@ -1,6 +1,6 @@
 # Outside Puzzle Platform Map
 
-Accepted map, updated 18 Dec 2026 to follow gameplay progression v1.6, which takes precedence over story and progression v4.0. **Accepted by the creator on 18 Dec 2026** (OQ-10, D-17). Change a row only if a platform falls through.
+Accepted map, updated 18 Dec 2026 to follow gameplay progression v1.6 (unchanged in v1.7), which takes precedence over story and progression v4.0. **Accepted by the creator on 18 Dec 2026** (OQ-10, D-17). Change a row only if a platform falls through.
 
 ## How to read it
 

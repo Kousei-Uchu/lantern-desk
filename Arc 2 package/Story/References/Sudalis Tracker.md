@@ -2,7 +2,7 @@
 
 Every historical clue about Sudalis, oldest first. This is a clue log, not a second story outline.
 
-**Current interpretation:** story and progression v4.0 (17 Dec 2026) is the story-level outline for the intended Arc 2 explanation, and gameplay progression v1.6 (18 Dec 2026) is newer and takes precedence where the two differ. That explanation remains proposed, not canon in play. Historical clue wording below is preserved as it appeared; where old clue threads (the Ms, browns, “nuclear fusion”, Rebirth) are not used by v4.0, they remain parked rather than being silently forced into the new plot.
+**Current interpretation:** story and progression v4.0 (17 Dec 2026) is the story-level outline for the intended Arc 2 explanation, and gameplay progression v1.7 (23 Dec 2026) is newer and takes precedence where the two differ. That explanation remains proposed, not canon in play. Historical clue wording below is preserved as it appeared; where old clue threads (the Ms, browns, “nuclear fusion”, Rebirth) are not used by v4.0, they remain parked rather than being silently forced into the new plot.
 
 Where the Sudalis arc stands: In canon Sudalis is named but not defined. What the players know: he was a puppeteer, “sudo” was confirmed as Super User, and he “never left”. The creator has since clarified that the M-count thread was a decoy, “browns” is dropped, and “nuclear fusion” is retired. Ivycomb’s “Rebirth” is a bridge between arcs and alludes to restoring Nyvix’s physical form. In the Arc 2 design, settled on 17 Dec 2026 and not yet canon: Sudalis is the maker’s first creation, made to hold memories and originally named Cantor One. He renamed himself after sudo and cursed N to forget. Play stalled on 6 January 2026 with “sudalis comes later”.
 

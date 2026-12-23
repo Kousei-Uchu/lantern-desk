@@ -32,13 +32,13 @@ It deliberately contains **no story spoilers and no puzzle answers**. Those live
 
 When documents disagree, follow this order:
 
-1. `Arc 2 package/Story/Musical Memories Arc 2- gameplay progression v1.6.md` is the playable script: rooms, puzzles, dialogue, timings, calendar, and the status of every decision (Appendix F). It wins over v4.0. It has no open questions; the creator's next answers would produce v1.7. Do not edit it casually.
-2. `Arc 2 package/Story/Musical Memories Arc 2- story and progression v4.0.md` is the story outline. It stands where v1.6 is silent.
+1. `Arc 2 package/Story/Musical Memories Arc 2- gameplay progression v1.7.md` is the playable script: rooms, puzzles, dialogue, timings, calendar, and the status of every decision (Appendix F). It wins over v4.0. It has two open questions (OQ-36 and OQ-37); the creator's next answers would produce v1.8. Do not edit it casually.
+2. `Arc 2 package/Story/Musical Memories Arc 2- story and progression v4.0.md` is the story outline. It stands where v1.7 is silent.
 3. `Arc 2 package/Planning/` (Arc 2 Planning, Open Questions, Outside Puzzle Platform Map, Build Plan) covers production. It cannot overrule 1 or 2 on story or sequence. The Outside Puzzle Platform Map is **accepted** (OQ-10). The Build Plan is a **proposal**.
-4. Derived sheets (`Project Data/`, `Characters/`) follow v1.6 first, then v4.0.
+4. Derived sheets (`Project Data/`, `Characters/`) follow v1.7 first, then v4.0.
 5. Historical canon (the ARG synopsis in `Story/History/`) records what players were actually told. Preserve it; flag player-facing conflicts instead of rewriting history.
 
-Items marked **[Draft]** or **[Awaiting OK]** in v1.6 are not settled. **Do not invent answers to open questions.** Ask the creator.
+Items marked **[Draft]** or **[Awaiting OK]** in v1.7 are not settled. **Do not invent answers to open questions.** Ask the creator.
 
 ---
 
@@ -49,7 +49,7 @@ A plain folder of files that the "Lantern Desk" web app edits. It holds **design
 | Path | What it is |
 | --- | --- |
 | `README.md` | Project index and current spine. |
-| `Arc 2 package/Story/` | v1.6 script, v4.0 outline, history, references. |
+| `Arc 2 package/Story/` | v1.7 script, v4.0 outline, history, references. |
 | `Arc 2 package/Planning/` | Planning, Open Questions (CSV), Build Plan, Outside Puzzle Platform Map, Arc 3 scaffold. |
 | `Arc 2 package/Project Data/` | CSV ledgers (puzzles, memories, characters, timeline, companion backlog, and so on). |
 | `Arc 2 package/Characters/`, `Fonts/` | Character sheets and the five custom fonts. |
@@ -125,12 +125,12 @@ instruments (`make_music.py`) and run from the repository root. Needs python3, n
 
 ### The music page
 - **Track 4** is read from `Attachments/Listen Close arrangement.mid` (the draft retimed by `make_arrangement.py`: same pitches, lyrics, line starts and refrain rhythm), so it follows the song's melody exactly, without words. The other four are original, instrumental, in the same key and mood.
-- **Constraints (v1.6 section 5.0 and 5.6):** titles and order follow the music page spec; **only track 4** may contain the refrain note order (A C E E D C B A); the script asserts both. If the melody or arrangement changes, re-run it and **retest the note-order puzzle** (OQ-17).
+- **Constraints (v1.7 section 5.0 and 5.6):** titles and order follow the music page spec; **only track 4** may contain the refrain note order (A C E E D C B A); the script asserts both. If the melody or arrangement changes, re-run it and **retest the note-order puzzle** (OQ-17).
 - 192 kbps MP3, about -16 LUFS, tagged.
 
 ### The closing song, game sounds and broadcast
-- **The closing song** is the draft retimed by `make_arrangement.py` (pitches, lyrics and refrain rhythm unchanged): a 4-bar intro, two verses, refrain, a 4-bar instrumental interlude, two more verses and a held last note, about 94 s with the tail. The lyric lines are checked against v1.6 section 5.7 by the script. The lead voice is the eSpeak stem (a robot voice, deliberately, in the spirit of the first computer-sung songs); the instrumental is for a human singer to replace it. v1.6 still says about 72 s and a soft voice: update it in v1.7.
-- **Game sounds** are checked against the spec by measurement (the refrain, the six-note music box tune, key and hook pitches). Each entry in `manifest.json` names the v1.6 section it serves. Loops (`N hum ambient 40s`, `Radio static loop`) start and end cleanly.
+- **The closing song** is the draft retimed by `make_arrangement.py` (pitches, lyrics and refrain rhythm unchanged): a 4-bar intro, two verses, refrain, a 4-bar instrumental interlude, two more verses and a held last note, about 94 s with the tail. The lyric lines are checked against v1.7 section 5.7 by the script. The lead voice is the eSpeak stem (a robot voice, deliberately, in the spirit of the first computer-sung songs); the instrumental is for a human singer to replace it. v1.7 records the 94 s length and the robot-voice stand-in.
+- **Game sounds** are checked against the spec by measurement (the refrain, the six-note music box tune, key and hook pitches). Each entry in `manifest.json` names the v1.7 section it serves. Loops (`N hum ambient 40s`, `Radio static loop`) start and end cleanly.
 - **The broadcast** has no voice yet: no text-to-speech engine runs in the build environment, so the committed build is a placeholder murmur. The hidden words measure about 8 to 9 dB above the static in the finished MP3 and read clearly in the spectrogram. The script stops if a voice line runs into the next event.
 - The three-airings-a-day schedule, voice playback and the stop command are Botkisser work, not audio work (section 6).
 
@@ -177,7 +177,7 @@ Discord Activity wrapper, audio score, shared evidence board and newcomer briefi
 
 ## 7. How to work
 
-1. Read the relevant v1.6 section **before** building a feature. Build what it says, not what you remember.
+1. Read the relevant v1.7 section **before** building a feature. Build what it says, not what you remember.
 2. Prefer the smallest change that satisfies the chapter. Chapter 0 is a letter and one room; do not gold-plate it.
 3. Keep answers and story text **server-side**, following `winter.py`. Anything the browser can read, a solver can read.
 4. State what you did **not** verify. Say so plainly, for example "not tested on the Pi" or "nobody has listened".
@@ -191,7 +191,7 @@ Discord Activity wrapper, audio score, shared evidence board and newcomer briefi
 Run through this before you hand work back. Tick only what you actually checked, and say how.
 
 ### A. Understanding
-- [ ] I read the v1.6 section for what I built, and the Open Questions rows it touches.
+- [ ] I read the v1.7 section for what I built, and the Open Questions rows it touches.
 - [ ] Nothing I built depends on an item marked [Draft] or [Awaiting OK] unless I flagged it.
 - [ ] I did not invent an answer to an open question.
 
@@ -219,7 +219,7 @@ Run through this before you hand work back. Tick only what you actually checked,
 
 ### E. Audio
 - [ ] `make_music.py` still runs end to end and its assertions pass.
-- [ ] Titles and order match the v1.6 music page, and only track 4 contains the refrain order.
+- [ ] Titles and order match the v1.7 music page, and only track 4 contains the refrain order.
 - [ ] Levels are about -16 LUFS with no clipping, and tags are present.
 - [ ] If the melody changed, the note-order puzzle was retested, and the closing song, hum and music box files were re-rendered.
 - [ ] I listened, or I said that nobody has.

@@ -147,7 +147,7 @@ Still not 1:1 with every v1.6 line: outside puzzles/shared state/real-time waits
 
 OQ-34 and OQ-35 record a creator decision of 18 December 2026 for **three**
 daily broadcasts at 05:00, 13:00 and 21:00 UTC, alternating versions across
-days, while v1.6 §6.0 still describes two airings marked `[Draft]`. The demo
+days, while v1.6 §6.0 described two airings; v1.7 §6.0 now carries the decided three. The demo
 follows the creator decision, not the stale script line. The script itself is
 still unchanged and needs v1.7 before the real scheduler is built.
 
