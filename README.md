@@ -1,6 +1,6 @@
 # Musical Memories — project index
 
-**Updated:** 18 December 2026  
+**Updated:** 23 December 2026  
 **Arc 2 sequence and puzzle authority:** `Musical Memories Arc 2: gameplay progression v1.6` (18 December 2026). It is newer than v4.0 and takes precedence where the two differ. Earlier versions are kept in `Archive/Design history/`; section numbers are unchanged.  
 **Arc 2 story outline:** `Musical Memories Arc 2: story and progression v4.0` (17 December 2026), still the story-level reference for everything v1.6 does not change.  
 **Status:** Working outline, not player-facing canon. Contains spoilers.

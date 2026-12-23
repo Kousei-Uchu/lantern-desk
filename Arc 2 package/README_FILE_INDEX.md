@@ -10,6 +10,8 @@
 | Story and progression v4.0 | `Story/` | Arc 2 story-level outline. Carries a banner listing what the gameplay progression changes; otherwise kept unchanged. |
 | ARG synopsis and timeline | `Story/History/` | Historical record of Arc 1, epilogue, pause and The Hearthwild. |
 | Sudalis Tracker | `Story/References/` | Historical clue log plus current interpretations; does not replace v1.6 or v4.0. |
+| Full storyline, in detail | `Story/Retellings/` | Arc 1 to Arc 3 retold in order, with the puzzles and people kept in (23 Dec 2026). Derived from v1.6, v4.0, the synopsis and the Arc 3 note; v1.6 wins where they differ. Ends with what is decided and what is open. |
+| Lore, told in-universe | `Story/Retellings/` | The same story as the world might tell it, as a lamplighters' handover. Connecting scenes are invented and not canon; both Arc 2 endings are told. |
 | Arc 2 Planning | `Planning/` | Production decisions, risks, hosting, autonomy and build requirements. |
 | Open Questions | `Planning/` | Current decision register. The outside-puzzle map (OQ-10) is accepted. |
 | Outside Puzzle Platform Map | `Planning/` | The accepted chapter-by-chapter map (18 Dec 2026). |
