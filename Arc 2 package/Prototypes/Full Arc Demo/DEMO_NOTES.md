@@ -138,18 +138,18 @@ Still not 1:1 with every v1.6 line: outside puzzles/shared state/real-time waits
 - Audition the demo in a browser on a phone-sized screen.
 - Confirm the `[Draft]` letter wording and replace placeholder demo dialogue
   with final story text.
-- Put the OQ-34/35 timing into v1.7, replacing the `[Draft]` two-airing line
-  in v1.6 §6.0, before the real Botkisser scheduler is built.
-- Update the README and file index if this prototype is to be kept in the
-  public index.
+- Nothing is waiting on the OQ-34/35 timing any more: v1.7 §6.0 carries it
+  (patch 3.35). The real Botkisser scheduler can be built from v1.7.
+- Decide whether this prototype stays in the public index. It is listed in
+  `README_FILE_INDEX.md` as a design prototype, not a player page.
 
-## Document conflict, resolved for the demo only
+## Document conflict, now resolved
 
 OQ-34 and OQ-35 record a creator decision of 18 December 2026 for **three**
 daily broadcasts at 05:00, 13:00 and 21:00 UTC, alternating versions across
-days, while v1.6 §6.0 described two airings; v1.7 §6.0 now carries the decided three. The demo
-follows the creator decision, not the stale script line. The script itself is
-still unchanged and needs v1.7 before the real scheduler is built.
+days. Gameplay progression v1.6 §6.0 still described two airings, so the demo
+followed the creator decision instead. Patch 3.35 carried the decision into
+v1.7 §6.0, so the demo and the script now agree.
 
 ## Audio audit and repair (patch 3.33, 21 December 2026)
 
