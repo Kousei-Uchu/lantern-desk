@@ -857,6 +857,7 @@ function openItem(id, force) {
   const s = V.settings; if (!s.tabs.includes(id)) s.tabs.push(id);
   if (s.active === id && !force) { renderTabs(); return; }
   s.active = id; dirty();
+  if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} if (reader.btn) { reader.btn.textContent='Read aloud'; reader.btn=null; } }
   if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; }
   const main = $('#main'); main.innerHTML = ''; renderTabs(); renderTree();
   $$('#views .nav-view').forEach(b => b.classList.toggle('on', b.dataset.view === id));
@@ -1265,6 +1266,28 @@ function edTable(host, it, ctx) {
   paint(); return () => { };
 }
 regType('table', { label: 'Table', icon: 'table', color: 'var(--c5)', make: () => ({ desc: '', cols: [{ id: uid('c'), name: 'Name', type: 'text' }, { id: 'cs', name: 'Status', type: 'select', opts: [{ v: 'Open', c: 'c1' }, { v: 'Doing', c: 'c3' }, { v: 'Done', c: 'c4' }] }, { id: uid('c'), name: 'Notes', type: 'long' }], rows: [], view: { q: '', sort: null, mode: 'grid', filters: {}, hidden: [] } }), render: edTable });
+/* ================= Read aloud ================= */
+const reader={u:null,btn:null};
+function plainTextForSpeech(md){
+  return String(md||'')
+    .replace(/```[\s\S]*?```/g,' code block. ')
+    .replace(/`([^`]+)`/g,'$1')
+    .replace(/!\[[^\]]*\]\([^\)]*\)/g,' image. ')
+    .replace(/\[([^\]]+)\]\([^\)]*\)/g,'$1')
+    .replace(/^>\s?/gm,'')
+    .replace(/^#{1,6}\s+/gm,'')
+    .replace(/[*_~>-]+/g,' ')
+    .replace(/\s+/g,' ').trim().slice(0,20000);
+}
+function readAloud(text, btn){
+  const syn=window.speechSynthesis; if(!syn){ alert('Read aloud is not supported in this browser.'); return; }
+  if(syn.speaking||syn.paused){ syn.cancel(); if(reader.btn) reader.btn.textContent='Read aloud'; const same = reader.btn===btn; reader.btn=null; if(same) return; }
+  const t=plainTextForSpeech(text); if(!t) return;
+  const u=new SpeechSynthesisUtterance(t);
+  u.onend=u.onerror=()=>{ if(reader.btn) reader.btn.textContent='Read aloud'; reader.btn=null; };
+  reader.u=u; reader.btn=btn; btn.textContent='Stop reading'; syn.cancel(); syn.speak(u);
+}
+
 /* ================= Notes & docs ================= */
 function edNote(host, it, ctx) {
   const d = it.data; d.mode = d.mode || (it.type === 'doc' ? 'split' : 'split'); d.text = d.text || '';
@@ -1280,7 +1303,8 @@ function edNote(host, it, ctx) {
     btn('Table', '', () => { const s = ta.selectionStart; ta.setRangeText('\n| Column | Column |\n| --- | --- |\n|  |  |\n', s, s, 'end'); changed(); }, 'ghost sm'),
     btn('Embed file', 'img', async () => { const id = await pickAsset(); if (id) insertAsset(id); }, 'ghost sm'), btn('Callout', '', () => { const s = ta.selectionStart; ta.setRangeText('\n> [!note] Title\n> Text\n', s, s, 'end'); changed(); }, 'ghost sm'),
     h('span', { class: 'sp' }), h('span', { class: 'mut tiny', id: 'wc' }), seg);
-  host.append(h('div', { class: 'vhead' }, title, h('span', { class: 'sp' }), btn('', 'undo', () => undo(it, -1), 'sm ghost', 'Undo'), btn('', 'redo', () => undo(it, 1), 'sm ghost', 'Redo'), btn('Export .md', 'dl', () => saveFile(it.title + '.md', '# ' + it.title + '\n\n' + d.text, 'text/markdown'), 'sm'), it.type === 'doc' ? btn('Export .html', 'dl', () => saveFile(it.title + '.html', `<!doctype html><meta charset="utf-8"><title>${esc(it.title)}</title><body style="font:16px/1.6 system-ui;max-width:760px;margin:40px auto;padding:0 16px"><h1>${esc(it.title)}</h1>${mdToHtml(d.text)}`, 'text/html'), 'sm') : null), tb, h('div', { style: 'flex:1;min-height:0;position:relative' }, wrap));
+  const readBtn = btn('Read aloud', 'play', () => readAloud((it.title?it.title+'.\n\n':'') + (d.text||''), readBtn), 'sm');
+  host.append(h('div', { class: 'vhead' }, title, h('span', { class: 'sp' }), btn('', 'undo', () => undo(it, -1), 'sm ghost', 'Undo'), btn('', 'redo', () => undo(it, 1), 'sm ghost', 'Redo'), readBtn, btn('Export .md', 'dl', () => saveFile(it.title + '.md', '# ' + it.title + '\n\n' + d.text, 'text/markdown'), 'sm'), it.type === 'doc' ? btn('Export .html', 'dl', () => saveFile(it.title + '.html', `<!doctype html><meta charset="utf-8"><title>${esc(it.title)}</title><body style="font:16px/1.6 system-ui;max-width:760px;margin:40px auto;padding:0 16px"><h1>${esc(it.title)}</h1>${mdToHtml(d.text)}`, 'text/html'), 'sm') : null), tb, h('div', { style: 'flex:1;min-height:0;position:relative' }, wrap));
   wrap.style.cssText = 'position:absolute;inset:0';
   function insertAsset(id) { const a = V.assets[id]; if (!a) return; it.attachments = [...new Set([...(it.attachments || []), id])]; const s = ta.selectionStart; ta.setRangeText(`\n![[${a.name}]]\n`, s, s, 'end'); changed(); }
   const paintPrev = debounce(() => { const st = prev.scrollTop; renderMd(mdEl, d.text, (n, on) => { let k = -1; d.text = d.text.replace(/^(\s*[-*+]\s+)\[( |x|X)\]/gm, (m, a) => (++k === n ? a + (on ? '[x]' : '[ ]') : m)); ta.value = d.text; commit(it, 'task'); }); prev.scrollTop = st; $('#wc') && ($('#wc').textContent = (d.text.trim() ? d.text.trim().split(/\s+/).length : 0) + ' words'); if (ctx.id === V.settings.active && V.settings.rtab === 'details') refreshRight(); }, 120);
